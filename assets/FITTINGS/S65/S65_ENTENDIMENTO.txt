@@ -1,0 +1,34 @@
+Vou te mandar um desenho de cotas da imagem principal que é da conexão no fundo branco de estudio, só que é uma visão de planta vista por cima. Ele tem algumas cotas de engenharia, que a gente precisa transformar na mesma orientação que está nessa imagem de fundo branco de referencia que estou te envinado. Ela está num fundo branco com a conexão na diagonal. Eu quero que você siga exatamente a mesma orientação, somente adicione as cotas. Nesse 3D quero que você corte a peça ao meio para que a gente consiga ver o que tem dentro dela, mas sem movê-la de posição, nem mudar a orientação dela e colocar as cotas dela numa distribuição 3D. Então primeiro vou te mandar o desenho de cotas numa visão de planta abaixo tem um entendimento para que a gente acerte as cotas na hora de passar para o 3D.
+Segue entendimento:
+
+Entendi o desenho e a lógica das cotas da S65. Um detalhe técnico importante: ela está representada em corte longitudinal, atravessando o eixo dos dois braços, o que permite ver o interior: as duas passagens de compressão que se encontram na curva a 90°.
+
+A S65 é um cotovelo de união (union elbow) a 90°: um corpo em L com duas extremidades de compressão SK-LOK iguais, mudando a direção do tubing em ângulo reto. Cada extremidade tem porca, anilha dianteira e anilha traseira.
+
+Na imagem 3D que faremos, a orientação segue a imagem de estúdio (o cotovelo na mesma diagonal e no mesmo enquadramento). Não giramos nem reposicionamos a peça; a referência é sempre a foto de fundo branco.
+
+Interpretação das cotas
+A — entrada do tubo
+Diâmetro da abertura em cada extremidade de compressão, por onde entra o tubing. Medido atravessando verticalmente a abertura de uma das porcas.
+E — comprimento de um braço (centro à face)
+Distância do centro da curva até a face externa da porca de um dos braços.
+D — passagem interna
+Diâmetro do furo interno das passagens. Aparece dentro da região cortada, medindo a altura da passagem central, e não o diâmetro externo.
+W — medida da chave / sextavado
+Dimensão entre faces do sextavado do corpo/porcas, usada para selecionar a chave.
+E1 — comprimento do outro braço (centro à face)
+Distância do centro da curva até a face externa da porca do braço perpendicular.
+
+Como será o corte 3D
+A peça não será girada, espelhada ou reposicionada. Mantemos a mesma câmera, o mesmo ângulo diagonal, a mesma escala, o mesmo fundo branco e o mesmo reflexo inferior. O corte será feito longitudinalmente pelo eixo, removendo visualmente metade do material. Assim conseguiremos mostrar: as passagens internas dos dois braços encontrando-se na curva a 90°; as roscas internas das porcas; as regiões cônicas de assentamento; e as anilhas dianteiras e traseiras. A metade inferior continua apoiada no fundo; as superfícies cortadas devem ter acabamento mais fosco que o inox externo.
+
+Distribuição das cotas no nosso ângulo
+A: junto à abertura de uma das porcas.
+E: acompanhando um dos braços, do centro à face da porca.
+E1: acompanhando o braço perpendicular, do centro à face da porca.
+D: no interior exposto pelo corte, ao longo do furo.
+W: sobre o sextavado do corpo.
+As linhas de cota devem parecer integradas ao espaço 3D, com linhas auxiliares, setas técnicas e letras pretas, mas sem poluir a imagem premium. A peça continuará sendo o elemento principal; as cotas terão aparência de desenho de engenharia sobre uma renderização de catálogo.
+
+Agora faz pra mim a imagem na mesma orientação da imagem de lá porque a ideia é que a gente vai usar essas duas imagens em um splitter. Então elas têm que estar com a conexão exatamente na mesma posição e a imagem na exata proporção e tamanho.
+Então ajusta isso pra mim e coloca certinho as cotas de engenharia. Eu quero que o estilo seja um estilo meio de desenho, como eu vou te mandar agora na inspiração. Mas eu quero que você só se inspire e não copie nada da imagem de inspiração (NÃO COPIAR NADA A INSPIRAÇÃO, APENAS ENTENDER COMO DEVE SER FEITO A DISTRIBUIÇÃO DAS COTAS NA IMAGEM). Eu quero que você utilize as cotas que você fez entendimento posteriormente.

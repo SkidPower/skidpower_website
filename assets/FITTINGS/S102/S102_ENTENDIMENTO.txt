@@ -1,0 +1,31 @@
+Vou te mandar um desenho de cotas da imagem principal que é da conexão no fundo branco de estudio, só que é uma visão de planta vista por cima. Ele tem algumas cotas de engenharia, que a gente precisa transformar na mesma orientação que está nessa imagem de fundo branco de referencia que estou te envinado. Ela está num fundo branco com a conexão na diagonal. Eu quero que você siga exatamente a mesma orientação, somente adicione as cotas. Nesse 3D quero que você corte a peça ao meio para que a gente consiga ver o que tem dentro dela, mas sem movê-la de posição, nem mudar a orientação dela e colocar as cotas dela numa distribuição 3D. Então primeiro vou te mandar o desenho de cotas numa visão de planta abaixo tem um entendimento para que a gente acerte as cotas na hora de passar para o 3D.
+Segue entendimento:
+
+Entendi o desenho e a lógica das cotas da S102. Um detalhe técnico importante: ela está representada em corte longitudinal, atravessando o eixo dos braços, o que permite ver o interior — as quatro passagens de compressão que se encontram no cruzamento central da peça.
+
+A S102 é uma cruzeta de união (cross): um corpo com quatro extremidades de compressão SK-LOK a 90° entre si, formando uma junção de quatro vias para tubing. Cada extremidade recebe um tubo, com porca, anilha dianteira e anilha traseira.
+
+Na imagem 3D que faremos, a orientação segue a imagem de estúdio (a cruz na mesma diagonal e no mesmo enquadramento). Não giramos nem reposicionamos a peça; a referência é sempre a foto de fundo branco.
+
+Interpretação das cotas
+A — entrada do tubo
+Diâmetro da abertura em cada extremidade de compressão, por onde entra o tubing. Fica indicada na boca de uma das porcas, atravessando verticalmente a abertura.
+E — comprimento do centro à face (um par de braços)
+Distância do centro do cruzamento até a face externa da porca, medida ao longo de um dos eixos.
+D — comprimento do centro à face (o outro eixo)
+Distância do centro do cruzamento até a face externa da porca no eixo perpendicular ao anterior.
+W — medida da chave / sextavado
+Dimensão entre faces do sextavado do corpo (ou das porcas), usada para selecionar a chave.
+
+Como será o corte 3D
+A peça não será girada, espelhada ou reposicionada. Mantemos a mesma câmera, o mesmo ângulo diagonal, a mesma escala, o mesmo fundo branco e o mesmo reflexo inferior. O corte será feito longitudinalmente pelo eixo, removendo visualmente metade do material. Assim conseguiremos mostrar: as passagens internas dos quatro braços encontrando-se no centro; as roscas internas das porcas; as regiões cônicas de assentamento; as anilhas dianteiras e traseiras; e os batentes internos do tubo. A metade inferior continua apoiada no fundo; as superfícies cortadas devem ter acabamento mais fosco que o inox externo, para separar "superfície externa" e "material seccionado".
+
+Distribuição das cotas no nosso ângulo
+A: junto à abertura de uma das porcas.
+E: acompanhando um dos eixos, do centro até a face da porca.
+D: acompanhando o eixo perpendicular, do centro até a face da porca.
+W: sobre um dos sextavados.
+As linhas de cota devem parecer integradas ao espaço 3D, com linhas auxiliares, setas técnicas e letras pretas, mas sem poluir a imagem premium. A peça continuará sendo o elemento principal; as cotas terão aparência de desenho de engenharia sobre uma renderização de catálogo.
+
+Agora faz pra mim a imagem na mesma orientação da imagem de lá porque a ideia é que a gente vai usar essas duas imagens em um splitter. Então elas têm que estar com a conexão exatamente na mesma posição e a imagem na exata proporção e tamanho.
+Então ajusta isso pra mim e coloca certinho as cotas de engenharia. Eu quero que o estilo seja um estilo meio de desenho, como eu vou te mandar agora na inspiração. Mas eu quero que você só se inspire e não copie nada da imagem de inspiração (NÃO COPIAR NADA A INSPIRAÇÃO, APENAS ENTENDER COMO DEVE SER FEITO A DISTRIBUIÇÃO DAS COTAS NA IMAGEM). Eu quero que você utilize as cotas que você fez entendimento posteriormente.

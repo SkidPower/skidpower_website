@@ -1,0 +1,25 @@
+Vou te mandar um desenho de cotas da imagem principal que é da conexão no fundo branco de estudio, só que é uma visão de planta vista por cima. Ele tem algumas cotas de engenharia, que a gente precisa transformar na mesma orientação que está nessa imagem de fundo branco de referencia que estou te envinado. Ela está num fundo branco com a conexão na diagonal. Eu quero que você siga exatamente a mesma orientação, somente adicione as cotas. Nesse 3D quero que você corte a peça ao meio para que a gente consiga ver o que tem dentro dela, mas sem movê-la de posição, nem mudar a orientação dela e colocar as cotas dela numa distribuição 3D. Então primeiro vou te mandar o desenho de cotas numa visão de planta abaixo tem um entendimento para que a gente acerte as cotas na hora de passar para o 3D.
+Segue entendimento:
+
+Entendi o desenho e a lógica das cotas da S121. Um detalhe técnico importante: ela está representada como uma vista lateral em corte longitudinal, atravessando o eixo. Isso permite ver o interior: a rosca/assento que recebe a peça a ser tamponada e o fundo fechado que veda a passagem.
+
+A S121 é uma tampa (cap) sextavada de fechamento: uma extremidade tem o assento/rosca de compressão que se encaixa sobre a ponta a ser vedada e a outra é fechada, bloqueando a linha. É uma peça curta, de fechamento, sem furo passante.
+
+Na imagem 3D que faremos, a orientação segue a imagem de estúdio (peça na diagonal, no mesmo enquadramento), com a boca de encaixe de um lado e o topo sextavado fechado do outro. A referência de posição é sempre a imagem de fundo branco.
+
+Interpretação das cotas
+W — medida da chave / sextavado
+Dimensão entre faces do sextavado, usada para apertar a tampa com a chave. É a cota mais evidente da peça.
+A — abertura de encaixe
+Diâmetro da abertura por onde a tampa recebe a ponta a ser vedada (tubing ou corpo macho). Fica na boca aberta da peça.
+
+Como será o corte 3D
+A peça não será girada, espelhada ou reposicionada. Mantemos a mesma câmera, o mesmo ângulo diagonal, a mesma escala, o mesmo fundo branco e o mesmo reflexo inferior. O corte será feito longitudinalmente pelo eixo, removendo visualmente metade do material. Assim conseguiremos mostrar: o assento/rosca interna; a região de vedação; e o fundo cego que fecha a passagem (característica da tampa). A metade inferior continua apoiada no fundo; as superfícies cortadas devem ter acabamento mais fosco que o inox externo.
+
+Distribuição das cotas no nosso ângulo
+A: à boca de encaixe, atravessando a abertura.
+W: sobre o sextavado da tampa.
+As linhas de cota devem parecer integradas ao espaço 3D, com linhas auxiliares, setas técnicas e letras pretas, mas sem poluir a imagem premium. A peça continuará sendo o elemento principal; as cotas terão aparência de desenho de engenharia sobre uma renderização de catálogo.
+
+Agora faz pra mim a imagem na mesma orientação da imagem de lá porque a ideia é que a gente vai usar essas duas imagens em um splitter. Então elas têm que estar com a conexão exatamente na mesma posição e a imagem na exata proporção e tamanho.
+Então ajusta isso pra mim e coloca certinho as cotas de engenharia. Eu quero que o estilo seja um estilo meio de desenho, como eu vou te mandar agora na inspiração. Mas eu quero que você só se inspire e não copie nada da imagem de inspiração (NÃO COPIAR NADA A INSPIRAÇÃO, APENAS ENTENDER COMO DEVE SER FEITO A DISTRIBUIÇÃO DAS COTAS NA IMAGEM). Eu quero que você utilize as cotas que você fez entendimento posteriormente.

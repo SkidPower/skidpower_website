@@ -1,0 +1,28 @@
+Vou te mandar um desenho de cotas da imagem principal que é da conexão no fundo branco de estudio, só que é uma visão de planta vista por cima. Ele tem algumas cotas de engenharia, que a gente precisa transformar na mesma orientação que está nessa imagem de fundo branco de referencia que estou te envinado. Ela está num fundo branco com a conexão na diagonal. Eu quero que você siga exatamente a mesma orientação, somente adicione as cotas. Nesse 3D quero que você corte a peça ao meio para que a gente consiga ver o que tem dentro dela, mas sem movê-la de posição, nem mudar a orientação dela e colocar as cotas dela numa distribuição 3D. Então primeiro vou te mandar o desenho de cotas numa visão de planta abaixo tem um entendimento para que a gente acerte as cotas na hora de passar para o 3D.
+Segue entendimento:
+
+Entendi o desenho e a lógica das cotas da S61. Um detalhe técnico importante: ela está representada em corte longitudinal, atravessando o eixo, o que permite ver o interior: a rosca fêmea que aperta sobre o corpo da conexão e o furo por onde passa o tubo.
+
+A S61 é uma porca de compressão SK-LOK: um sextavado com rosca fêmea que, ao ser apertado sobre o corpo de uma conexão, comprime as anilhas contra o tubo. É a peça de aperto do sistema (usada em conjunto com o jogo de anilhas).
+
+Na imagem 3D que faremos, a orientação segue a imagem de estúdio (a porca na mesma diagonal e no mesmo enquadramento). Não giramos nem reposicionamos a peça; a referência é sempre a foto de fundo branco.
+
+Interpretação das cotas
+A — diâmetro de passagem do tubo
+Diâmetro do furo da porca por onde passa o tubing. Medido atravessando verticalmente a abertura.
+W — medida da chave / sextavado
+Dimensão entre faces do sextavado da porca, usada para selecionar a chave.
+L — comprimento total
+Altura/comprimento da porca, da face frontal à traseira, paralelo ao eixo.
+
+Como será o corte 3D
+A peça não será girada, espelhada ou reposicionada. Mantemos a mesma câmera, o mesmo ângulo diagonal, a mesma escala, o mesmo fundo branco e o mesmo reflexo inferior. O corte será feito longitudinalmente pelo eixo, removendo visualmente metade do material. Assim conseguiremos mostrar: a rosca fêmea interna; o rebaixo/chanfro onde as anilhas assentam; e o furo de passagem do tubo. A metade inferior continua apoiada no fundo; as superfícies cortadas devem ter acabamento mais fosco que o inox externo.
+
+Distribuição das cotas no nosso ângulo
+A: atravessando o furo interno da porca.
+W: sobre o sextavado.
+L: abaixo da peça, acompanhando seu eixo diagonal.
+As linhas de cota devem parecer integradas ao espaço 3D, com linhas auxiliares, setas técnicas e letras pretas, mas sem poluir a imagem premium. A peça continuará sendo o elemento principal; as cotas terão aparência de desenho de engenharia sobre uma renderização de catálogo.
+
+Agora faz pra mim a imagem na mesma orientação da imagem de lá porque a ideia é que a gente vai usar essas duas imagens em um splitter. Então elas têm que estar com a conexão exatamente na mesma posição e a imagem na exata proporção e tamanho.
+Então ajusta isso pra mim e coloca certinho as cotas de engenharia. Eu quero que o estilo seja um estilo meio de desenho, como eu vou te mandar agora na inspiração. Mas eu quero que você só se inspire e não copie nada da imagem de inspiração (NÃO COPIAR NADA A INSPIRAÇÃO, APENAS ENTENDER COMO DEVE SER FEITO A DISTRIBUIÇÃO DAS COTAS NA IMAGEM). Eu quero que você utilize as cotas que você fez entendimento posteriormente.

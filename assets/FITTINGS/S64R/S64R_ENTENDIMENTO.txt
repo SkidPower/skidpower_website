@@ -1,0 +1,34 @@
+Vou te mandar um desenho de cotas da imagem principal que é da conexão no fundo branco de estudio, só que é uma visão de planta vista por cima. Ele tem algumas cotas de engenharia, que a gente precisa transformar na mesma orientação que está nessa imagem de fundo branco de referencia que estou te envinado. Ela está num fundo branco com a conexão na diagonal. Eu quero que você siga exatamente a mesma orientação, somente adicione as cotas. Nesse 3D quero que você corte a peça ao meio para que a gente consiga ver o que tem dentro dela, mas sem movê-la de posição, nem mudar a orientação dela e colocar as cotas dela numa distribuição 3D. Então primeiro vou te mandar o desenho de cotas numa visão de planta abaixo tem um entendimento para que a gente acerte as cotas na hora de passar para o 3D.
+Segue entendimento:
+
+Entendi o desenho e a lógica das cotas da S64R. Um detalhe técnico importante: ela está representada em corte longitudinal, atravessando o eixo da corrida e do ramal, o que permite ver o interior: as três passagens de compressão que se encontram na junção em T, com diferença de bitola.
+
+A S64R é um tê redutor (reducing tee): um corpo em T com três extremidades de compressão SK-LOK, sendo pelo menos uma delas de bitola diferente das demais (redução no ramal ou em uma das corridas). Cada extremidade tem porca, anilha dianteira e anilha traseira, dimensionadas para sua bitola.
+
+Na imagem 3D que faremos, a orientação segue a imagem de estúdio (o T na mesma diagonal e no mesmo enquadramento). Não giramos nem reposicionamos a peça; a referência é sempre a foto de fundo branco.
+
+Interpretação das cotas
+A — entrada do tubo
+Diâmetro da abertura de uma extremidade de compressão, por onde entra o tubing. Nas extremidades de bitola diferente, a abertura correspondente é menor/maior. Medido atravessando verticalmente a abertura.
+E — comprimento da corrida (centro à face)
+Distância do centro do T até a face externa da porca da corrida.
+D — passagem interna
+Diâmetro do furo interno das passagens. Aparece dentro da região cortada, medindo a altura da passagem central.
+W — medida da chave / sextavado
+Dimensão entre faces do sextavado do corpo/porcas, usada para selecionar a chave.
+E1 — comprimento do ramal (centro à face)
+Distância do centro do T até a face externa da porca do ramal (perpendicular).
+
+Como será o corte 3D
+A peça não será girada, espelhada ou reposicionada. Mantemos a mesma câmera, o mesmo ângulo diagonal, a mesma escala, o mesmo fundo branco e o mesmo reflexo inferior. O corte será feito longitudinalmente pelo eixo, removendo visualmente metade do material. Assim conseguiremos mostrar: as passagens internas de bitolas diferentes encontrando-se no centro; o degrau da redução; as roscas internas das porcas; as regiões cônicas de assentamento; e as anilhas dianteiras e traseiras. A metade inferior continua apoiada no fundo; as superfícies cortadas devem ter acabamento mais fosco que o inox externo.
+
+Distribuição das cotas no nosso ângulo
+A: junto à abertura de uma das porcas (respeitando a bitola de cada extremidade).
+E: acompanhando a corrida, do centro à face da porca.
+E1: acompanhando o ramal, do centro à face da porca perpendicular.
+D: no interior exposto pelo corte, ao longo do furo central.
+W: sobre o sextavado do corpo.
+As linhas de cota devem parecer integradas ao espaço 3D, com linhas auxiliares, setas técnicas e letras pretas, mas sem poluir a imagem premium. A peça continuará sendo o elemento principal; as cotas terão aparência de desenho de engenharia sobre uma renderização de catálogo.
+
+Agora faz pra mim a imagem na mesma orientação da imagem de lá porque a ideia é que a gente vai usar essas duas imagens em um splitter. Então elas têm que estar com a conexão exatamente na mesma posição e a imagem na exata proporção e tamanho.
+Então ajusta isso pra mim e coloca certinho as cotas de engenharia. Eu quero que o estilo seja um estilo meio de desenho, como eu vou te mandar agora na inspiração. Mas eu quero que você só se inspire e não copie nada da imagem de inspiração (NÃO COPIAR NADA A INSPIRAÇÃO, APENAS ENTENDER COMO DEVE SER FEITO A DISTRIBUIÇÃO DAS COTAS NA IMAGEM). Eu quero que você utilize as cotas que você fez entendimento posteriormente.
