@@ -6,8 +6,14 @@ export const LOCALES: { code: Locale; label: string }[] = [
   { code: "es", label: "ES" },
 ];
 
+const fittingsCatalogFiles: Record<Locale, string> = {
+  pt: "Skid Power Dupla Anilha.pdf",
+  en: "Skid Power Double Ferrule.pdf",
+  es: "Skid Power Doble Ferula.pdf",
+};
+
 export const fittingsCatalogPdf = (locale: Locale) =>
-  `/assets/catalogs/skid-power-dupla-anilha-${locale}.pdf`;
+  `/assets/catalogs/${fittingsCatalogFiles[locale]}`;
 
 export type SlideId = "hero" | "funcao" | "linha" | "vantagens" | "specs";
 
@@ -140,7 +146,7 @@ const links = {
     "https://wa.me/?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power.",
   linkedin: "https://br.linkedin.com/company/skid-power",
   inpro: "https://www.inpro-seal.com/en.html",
-  doubleFerruleCatalog: "/assets/catalogo_dupla_anilha.pdf",
+  doubleFerruleCatalog: "/assets/catalogs/Skid Power Dupla Anilha.pdf",
   valveCatalog: "/assets/catalogo_valvula_esfera.pdf",
 };
 

@@ -16,7 +16,7 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Skid Power | Excelência em engenharia industrial",
+  title: "Skid Power | Instrumentation, Fittings & Valves",
   description:
     "Site institucional e catálogo técnico da Skid Power: conexões dupla anilha, válvulas, tubings, instrumentação e soluções Inpro/Seal.",
   icons: {

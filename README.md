@@ -38,11 +38,11 @@ O posicionamento da marca é **Brazilian Engineering for Global Industry Since 2
 
 O catálogo completo de conexões dupla anilha é gerado em A4 nos três idiomas:
 
-- `output/pdf/skid-power-dupla-anilha-pt.pdf`
-- `output/pdf/skid-power-dupla-anilha-en.pdf`
-- `output/pdf/skid-power-dupla-anilha-es.pdf`
+- `output/pdf/Skid Power Dupla Anilha.pdf`
+- `output/pdf/Skid Power Double Ferrule.pdf`
+- `output/pdf/Skid Power Doble Ferula.pdf`
 
-O catálogo contém capa, sumário visual, fundamentos da dupla anilha, montagem, materiais, tabelas de pressão, desenhos técnicos, dimensões de todos os itens e contracapa institucional.
+O catálogo contém capa, página dedicada à ISO 9001:2015, sumário visual, fundamentos da dupla anilha, montagem, materiais, tabelas de pressão, desenhos técnicos, dimensões de todos os itens e contracapa institucional.
 
 ## Stack
 

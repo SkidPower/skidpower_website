@@ -105,6 +105,17 @@ const copy = {
     qualityEyebrow: "ISO 9001:2015",
     qualityTitle: "Sistema de Gestão da Qualidade",
     qualityBody: "Processos orientados à consistência, ao foco no cliente e à melhoria contínua.",
+    isoSection: "Gestão da qualidade",
+    isoKicker: "Certificação ISO 9001:2015",
+    isoTitle: "QUALIDADE QUE SE REPETE. PROCESSO QUE EVOLUI.",
+    isoIntro: "A Skid Power opera com um Sistema de Gestão da Qualidade certificado conforme a ISO 9001:2015, integrando excelência aos processos de engenharia, fabricação e atendimento.",
+    isoProofTitle: "Qualidade não termina na peça.",
+    isoProofBody: "Ela está na repetibilidade do processo, no controle da informação técnica e na capacidade de melhorar continuamente cada entrega.",
+    isoPrinciples: [
+      ["Consistência", "Processos definidos para entregar qualidade de forma repetível."],
+      ["Foco no cliente", "Requisitos técnicos e de aplicação orientam cada solução."],
+      ["Melhoria contínua", "Dados, auditorias e aprendizado fortalecem o sistema."],
+    ],
     websiteLabel: "Website",
     salesLabel: "Contato comercial",
     disclaimer: "Dados sujeitos à revisão técnica. Confirme materiais, disponibilidade e limites de aplicação antes da especificação final.",
@@ -200,6 +211,17 @@ const copy = {
     qualityEyebrow: "ISO 9001:2015",
     qualityTitle: "Quality Management System",
     qualityBody: "Processes focused on consistency, customer requirements and continual improvement.",
+    isoSection: "Quality management",
+    isoKicker: "ISO 9001:2015 certification",
+    isoTitle: "REPEATABLE QUALITY. A SYSTEM THAT EVOLVES.",
+    isoIntro: "Skid Power operates a Quality Management System certified to ISO 9001:2015, integrating excellence into engineering, manufacturing and customer support processes.",
+    isoProofTitle: "Quality does not end with the part.",
+    isoProofBody: "It lives in process repeatability, control of technical information and the ability to continually improve every delivery.",
+    isoPrinciples: [
+      ["Consistency", "Defined processes support repeatable product and service quality."],
+      ["Customer focus", "Technical and application requirements guide each solution."],
+      ["Continual improvement", "Data, audits and learning strengthen the system."],
+    ],
     websiteLabel: "Website",
     salesLabel: "Sales contact",
     disclaimer: "Data is subject to technical review. Confirm materials, availability and application limits before final specification.",
@@ -295,14 +317,26 @@ const copy = {
     qualityEyebrow: "ISO 9001:2015",
     qualityTitle: "Sistema de Gestión de la Calidad",
     qualityBody: "Procesos orientados a la consistencia, al enfoque en el cliente y a la mejora continua.",
+    isoSection: "Gestión de la calidad",
+    isoKicker: "Certificación ISO 9001:2015",
+    isoTitle: "CALIDAD REPETIBLE. UN SISTEMA QUE EVOLUCIONA.",
+    isoIntro: "Skid Power opera con un Sistema de Gestión de la Calidad certificado según ISO 9001:2015, integrando excelencia en ingeniería, fabricación y atención al cliente.",
+    isoProofTitle: "La calidad no termina en la pieza.",
+    isoProofBody: "Está en la repetibilidad del proceso, el control de la información técnica y la capacidad de mejorar continuamente cada entrega.",
+    isoPrinciples: [
+      ["Consistencia", "Procesos definidos respaldan una calidad repetible."],
+      ["Enfoque en el cliente", "Los requisitos técnicos y de aplicación guían cada solución."],
+      ["Mejora continua", "Datos, auditorías y aprendizaje fortalecen el sistema."],
+    ],
     websiteLabel: "Sitio web",
     salesLabel: "Contacto comercial",
     disclaimer: "Datos sujetos a revisión técnica. Confirme materiales, disponibilidad y límites antes de la especificación final.",
   },
 } as const;
 
-const PRODUCT_START_PAGE = 8;
-const TOTAL_PAGES = 33;
+const PRODUCT_START_PAGE = 9;
+const TOTAL_PAGES = 34;
+const WEBSITE_URL = "https://www.skidpower.com";
 const printImage = (src: string, width: 128 | 384 | 828 | 1080 = 828, quality = 78) =>
   `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
 
@@ -310,11 +344,11 @@ function PageFrame({ styles, locale, page, section, children, className = "" }: 
   return (
     <section className={`${styles.page} ${className}`} data-catalog-page={page}>
       <header className={styles.pageHeader}>
-        <img src={printImage("/assets/logo.png", 384, 86)} alt="Skid Power" />
+        <a className={styles.brandLink} href={WEBSITE_URL} aria-label="Skid Power"><img src={printImage("/assets/logo.png", 384, 86)} alt="Skid Power" /></a>
         <span className={styles.pageHeaderMeta}>{section}</span>
       </header>
       {children}
-      <footer className={styles.pageFooter}><strong>SKID POWER</strong><span>{copy[locale].line}</span><span>{String(page).padStart(2, "0")} / {TOTAL_PAGES}</span></footer>
+      <footer className={styles.pageFooter}><strong>{copy[locale].line}</strong><a href={WEBSITE_URL}>www.skidpower.com</a><span>{String(page).padStart(2, "0")} / {TOTAL_PAGES}</span></footer>
     </section>
   );
 }
@@ -402,7 +436,7 @@ export default function FittingsPrintCatalog({ locale, styles }: { locale: Local
   return (
     <>
       <section className={`${styles.page} ${styles.cover}`} data-catalog-page="1">
-        <div className={styles.coverTop}><img src={printImage("/assets/logo.png", 384, 86)} alt="Skid Power" /><span>{c.catalog} · {c.revision}</span></div>
+        <div className={styles.coverTop}><a className={styles.brandLink} href={WEBSITE_URL} aria-label="Skid Power"><img src={printImage("/assets/logo.png", 384, 86)} alt="Skid Power" /></a><span>{c.catalog} · {c.revision}</span></div>
         <div className={styles.coverStage}>
           <img className={styles.coverMark} src={printImage("/assets/marcadagua.png", 828, 80)} alt="" />
           <div className={styles.coverCopy}><span className={styles.coverKicker}>Skid Power Instrumentation</span><h1>{c.line}</h1><p className={styles.coverLead}>{c.coverLead}</p></div>
@@ -414,38 +448,47 @@ export default function FittingsPrintCatalog({ locale, styles }: { locale: Local
               </figure>
             ))}
           </div>
-          <div className={styles.coverFooter}><div><strong>Brazilian Engineering for Global Industry Since 2009</strong><br />Jundiaí · São Paulo · Brazil</div><div>{c.edition}<br />skidpower.com</div></div>
+          <div className={styles.coverFooter}><div><strong>Brazilian Engineering for Global Industry Since 2009</strong><br />Jundiaí · São Paulo · Brazil</div><a href={WEBSITE_URL}>www.skidpower.com</a></div>
         </div>
       </section>
 
-      <PageFrame styles={styles} locale={locale} page={2} section={c.contents}>
+      <PageFrame styles={styles} locale={locale} page={2} section={c.isoSection} className={styles.isoPage}>
+        <span className={styles.sectionKicker}>{c.isoKicker}</span><h1 className={styles.pageTitle}>{c.isoTitle}</h1><p className={styles.pageIntro}>{c.isoIntro}</p>
+        <div className={styles.isoStage}>
+          <div className={styles.isoSeal}><img src="/assets/iso9001.svg" alt="ISO 9001:2015" /></div>
+          <div className={styles.isoStatement}><span>ISO 9001:2015</span><strong>{c.isoProofTitle}</strong><p>{c.isoProofBody}</p></div>
+        </div>
+        <div className={styles.isoPrinciples}>{c.isoPrinciples.map(([title, body], index) => <div key={title}><b>{String(index + 1).padStart(2, "0")}</b><strong>{title}</strong><p>{body}</p></div>)}</div>
+      </PageFrame>
+
+      <PageFrame styles={styles} locale={locale} page={3} section={c.contents}>
         <span className={styles.sectionKicker}>{c.tocKicker}</span><h1 className={styles.pageTitle}>{c.tocTitle}</h1><p className={styles.pageIntro}>{c.tocBody}</p>
         <div className={styles.tocGrid}>{FITTING_PRODUCTS.map((product, index) => { const family = FITTING_FAMILIES.find((item) => item.id === product.family)!; return <a key={product.code} href={`#${product.slug}`} className={styles.tocItem}><img className={styles.tocThumb} src={printImage(product.image, 128, 74)} alt="" /><span><strong className={styles.tocCode}>{product.code}</strong><span className={styles.tocName}>{product.name[locale]}</span><small className={styles.tocFamily}>{family.label[locale]}</small></span><b className={styles.tocPage}>{PRODUCT_START_PAGE + index}</b></a>; })}</div>
       </PageFrame>
 
-      <PageFrame styles={styles} locale={locale} page={3} section={c.systemKicker}>
+      <PageFrame styles={styles} locale={locale} page={4} section={c.systemKicker}>
         <span className={styles.sectionKicker}>{c.systemLabel}</span><h1 className={styles.pageTitle}>{c.systemTitle}</h1><p className={styles.pageIntro}>{c.systemBody}</p>
         <div className={styles.anatomyStage}><figure className={styles.anatomyVisual}><img src={printImage("/assets/fittings/products/s68/drawing.png", 828, 84)} alt={c.assembled} /><figcaption className={styles.anatomyVisualLabel}>{c.assembled}</figcaption></figure><div className={styles.anatomyCopy}><h2>{c.line}</h2><p>{c.systemBody}</p><div className={styles.ferrulePair}><figure className={styles.ferrule}><img src={printImage("/assets/fittings/anilha_frente.png", 384, 84)} alt={c.front} /><figcaption><strong>{c.front}</strong>{c.frontBody}</figcaption></figure><figure className={styles.ferrule}><img src={printImage("/assets/fittings/anilha_back.png", 384, 84)} alt={c.back} /><figcaption><strong>{c.back}</strong>{c.backBody}</figcaption></figure></div></div></div>
         <div className={styles.benefitRail}>{c.benefits.map(([title, body]) => <div key={title} className={styles.benefit}><strong>{title}</strong><p>{body}</p></div>)}</div>
       </PageFrame>
 
-      <PageFrame styles={styles} locale={locale} page={4} section={c.installKicker}>
+      <PageFrame styles={styles} locale={locale} page={5} section={c.installKicker}>
         <span className={styles.sectionKicker}>{c.installLabel}</span><h1 className={styles.pageTitle}>{c.installTitle}</h1><p className={styles.pageIntro}>{c.installBody}</p>
         <div className={styles.processGrid}><div className={styles.steps}>{c.steps.map(([title, body]) => <div key={title} className={styles.step}><strong>{title}</strong><p>{body}</p></div>)}</div><figure className={styles.processFigure}><img src={printImage("/assets/fittings/products/s68/product.png")} alt={c.line} /><figcaption>{c.installCaption}</figcaption></figure></div><div className={styles.notice}>{c.installNotice}</div>
       </PageFrame>
 
-      <PageFrame styles={styles} locale={locale} page={5} section={c.selectionKicker}>
+      <PageFrame styles={styles} locale={locale} page={6} section={c.selectionKicker}>
         <span className={styles.sectionKicker}>{c.selectionLabel}</span><h1 className={styles.pageTitle}>{c.selectionTitle}</h1><p className={styles.pageIntro}>{c.selectionBody}</p>
         <div className={styles.selectionGrid}><figure className={styles.selectionFigure}><img src={printImage("/assets/tubings.png", 828, 84)} alt={c.selectionFigure} /><span>{c.selectionFigure}</span></figure><div className={styles.selectionList}>{c.selectionItems.map(([title, body], index) => <div key={title} className={styles.selectionItem}><b>{String(index + 1).padStart(2, "0")}</b><div><strong>{title}</strong><p>{body}</p></div></div>)}</div></div><div className={styles.materialBand}>{c.materials.map(([title, body]) => <div key={title}><strong>{title}</strong><span>{body}</span></div>)}</div>
       </PageFrame>
 
-      <PageFrame styles={styles} locale={locale} page={6} section={c.pressureKicker}>
+      <PageFrame styles={styles} locale={locale} page={7} section={c.pressureKicker}>
         <span className={styles.sectionKicker}>{c.pressureLabel}</span><h1 className={styles.pageTitle}>{c.pressureTitle}</h1><p className={styles.pageIntro}>{c.pressureBody}</p>
         <div className={styles.pressureLayout}><PressureTable styles={styles} table={PRESSURE_TABLES.imperial} firstLabel={c.tube} /><PressureTable styles={styles} table={PRESSURE_TABLES.metric} firstLabel={c.tube} /></div>
         <div className={styles.pressureNotes}>{c.pressureNotes.map(([title, body]) => <div key={title} className={styles.pressureNote}><strong>{title}</strong><p>{body}</p></div>)}</div>
       </PageFrame>
 
-      <PageFrame styles={styles} locale={locale} page={7} section={c.threadKicker}>
+      <PageFrame styles={styles} locale={locale} page={8} section={c.threadKicker}>
         <span className={styles.sectionKicker}>{c.threadLabel}</span><h1 className={styles.pageTitle}>{c.threadPressureTitle}</h1><p className={styles.pageIntro}>{c.threadPressureBody}</p>
         <div className={styles.pressureLayout}><PressureTable styles={styles} table={PRESSURE_TABLES.npt} firstLabel={c.threadEnds} /></div>
         <h2 className={styles.pageTitle} style={{ fontSize: "17pt", marginTop: "10mm" }}>{c.safetyTitle}</h2>
@@ -455,19 +498,30 @@ export default function FittingsPrintCatalog({ locale, styles }: { locale: Local
 
       {FITTING_PRODUCTS.map((product, index) => <div key={product.code} id={product.slug}><ProductPage styles={styles} locale={locale} product={product} index={index} /></div>)}
 
-      <section className={`${styles.page} ${styles.backCover}`} data-catalog-page="33">
-        <div className={styles.backTop}><img src={printImage("/assets/logo.png", 384, 86)} alt="Skid Power" /></div>
+      <section className={`${styles.page} ${styles.backCover}`} data-catalog-page="34">
+        <div className={styles.backTop}><a className={styles.brandLink} href={WEBSITE_URL} aria-label="Skid Power"><img src={printImage("/assets/logo.png", 384, 86)} alt="Skid Power" /></a><span>Instrumentation, Fittings &amp; Valves</span></div>
         <div className={styles.backPanel}>
-          <span className={styles.backKicker}>Brazilian Engineering · Since 2009</span>
-          <h1 className={styles.backTitle}>{c.backTitle}</h1>
-          <p className={styles.backLead}>{c.backLead}</p>
+          <div className={styles.backHero}>
+            <div className={styles.backIntro}>
+              <span className={styles.backKicker}>Brazilian Engineering for Global Industry Since 2009</span>
+              <h1 className={styles.backTitle}>{c.backTitle}</h1>
+              <p className={styles.backLead}>{c.backLead}</p>
+            </div>
+            <figure className={styles.backFacade}>
+              <img src={printImage("/assets/fachada_skid.png", 1080, 88)} alt="Skid Power em Jundiaí, São Paulo" />
+              <figcaption><span>{c.factory}</span><strong>Jundiaí · São Paulo · Brazil</strong></figcaption>
+            </figure>
+          </div>
+          <div className={styles.backPortal}>
+            <div><span>{c.websiteLabel}</span><a href={WEBSITE_URL}>www.skidpower.com</a></div>
+            <div><span>{c.salesLabel}</span><a href="mailto:vendas@skidpower.com">vendas@skidpower.com</a></div>
+          </div>
           <div className={styles.addressList}>
             <div className={styles.address}><span>{c.headOffice}</span><strong>R. Casemiro Martho, 157</strong><small>Vila Maria Luiza · Jundiaí, SP · Brazil</small></div>
             <div className={styles.address}><span>{c.factory}</span><strong>Av. Pref. Luis Latorre, 4001</strong><small>Retiro · Jundiaí, SP · Brazil</small></div>
             <div className={styles.address}><span>{c.distribution}</span><strong>66 Elmwood Av.</strong><small>Edison · New Jersey · USA</small></div>
           </div>
-          <div className={styles.backQuality}><span>{c.qualityEyebrow}</span><div><strong>{c.qualityTitle}</strong><p>{c.qualityBody}</p></div></div>
-          <div className={styles.backContacts}><div><span>{c.websiteLabel}</span><strong>skidpower.com</strong></div><div><span>{c.salesLabel}</span><strong>vendas@skidpower.com</strong></div></div>
+          <div className={styles.backAccreditation}><div><span>{c.qualityEyebrow}</span><strong>{c.qualityTitle}</strong></div><p>{c.qualityBody}</p></div>
         </div>
       </section>
     </>

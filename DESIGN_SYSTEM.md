@@ -158,7 +158,7 @@ Catálogos:
 - folhas A4 usam milímetros como unidade de layout, `@page` sem margem e a última folha nunca mantém `break-after`;
 - imagens impressas passam pelo otimizador do Next em resolução compatível com A4; desenhos recebem qualidade maior que miniaturas;
 - a geração de PT, EN e ES ocorre em processos separados para evitar retenção de memória do compositor PDF;
-- toda revisão exige contagem de 33 páginas, verificação de texto selecionável e inspeção visual das capas e páginas mais densas.
+- toda revisão exige contagem de 34 páginas, verificação de texto selecionável e inspeção visual das capas e páginas mais densas.
 
 Empresa:
 

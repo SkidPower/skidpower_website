@@ -2,7 +2,7 @@ import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const outputDir = "tmp/catalog-qa";
-const inspectedPages = [1, 2, 3, 4, 5, 6, 7, 8, 25, 32, 33];
+const inspectedPages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 26, 33, 34];
 
 await mkdir(outputDir, { recursive: true });
 

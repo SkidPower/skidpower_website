@@ -130,18 +130,19 @@ sem versões simplificadas por código.
 ## Catálogo PDF De Dupla Anilha
 
 O catálogo impresso vive em `/catalog/fittings?lang=pt|en|es` como uma composição
-A4 de 33 páginas. Os arquivos finais são gerados em `output/pdf` e publicados em
+A4 de 34 páginas. Os arquivos finais são gerados em `output/pdf` e publicados em
 `public/assets/catalogs`, com um PDF independente para PT, EN e ES.
 
-A publicação contém capa com cinco geometrias reais, sumário visual com miniaturas
-e páginas, anatomia da dupla anilha, montagem, seleção de tubing, tabelas de pressão,
+A publicação contém capa com cinco geometrias reais, página institucional dedicada à
+ISO 9001:2015, sumário visual com miniaturas e páginas, anatomia da dupla anilha,
+montagem, seleção de tubing, tabelas de pressão,
 uma ficha A4 para cada um dos 25 produtos e contracapa institucional. Cada ficha usa
 fotografia, desenho técnico e as tabelas dimensionais estruturadas já validadas pelo
 site; não converte cotas nem cria classificações ausentes.
 
 O idioma atual do site define automaticamente qual PDF é aberto nos CTAs de catálogo.
 `npm run catalog:pdf` gera os três arquivos em processos isolados para manter a
-composição de impressão estável. `scripts/verify-fitting-catalogs.py` confirma 33
+composição de impressão estável. `scripts/verify-fitting-catalogs.py` confirma 34
 páginas A4, conteúdo localizado, renders selecionados e a cópia legada em português.
 
 ## Lista De Cotação

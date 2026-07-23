@@ -69,7 +69,7 @@ Direção escolhida: **produto aberto no plano técnico**.
 
 ## Catálogo Impresso
 
-- Formato A4 vertical, 33 páginas fixas e sem conteúdo fora da área de impressão.
+- Formato A4 vertical, 34 páginas fixas e sem conteúdo fora da área de impressão.
 - Capa editorial escura com S68 dominante e quatro geometrias complementares em cards técnicos quadrados.
 - Sumário visual usa miniatura real, código, nome, família e número da página.
 - Páginas institucionais alternam superfícies brancas, carvão e dourado com a mesma identidade do site.

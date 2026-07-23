@@ -7,6 +7,11 @@ const baseUrl = process.env.CATALOG_BASE_URL ?? "http://localhost:3000";
 const outputDir = path.join(root, "output", "pdf");
 const publicDir = path.join(root, "public", "assets", "catalogs");
 const supportedLocales = ["pt", "en", "es"];
+const filenames = {
+  pt: "Skid Power Dupla Anilha.pdf",
+  en: "Skid Power Double Ferrule.pdf",
+  es: "Skid Power Doble Ferula.pdf",
+};
 const requestedLocale = process.argv[2];
 if (requestedLocale && !supportedLocales.includes(requestedLocale)) {
   throw new Error(`Unsupported locale ${requestedLocale}. Use pt, en or es.`);
@@ -34,10 +39,10 @@ for (const locale of locales) {
     });
 
     const pageCount = await page.locator("[data-catalog-page]").count();
-    if (pageCount !== 33) throw new Error(`Expected 33 catalog pages for ${locale}, received ${pageCount}`);
+    if (pageCount !== 34) throw new Error(`Expected 34 catalog pages for ${locale}, received ${pageCount}`);
 
     await page.emulateMedia({ media: "print" });
-    const filename = `skid-power-dupla-anilha-${locale}.pdf`;
+    const filename = filenames[locale];
     const outputPath = path.join(outputDir, filename);
     await page.pdf({
       path: outputPath,
