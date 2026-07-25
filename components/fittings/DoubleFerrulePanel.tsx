@@ -84,7 +84,7 @@ export default function DoubleFerrulePanel() {
   const c = content[locale];
 
   return (
-    <div className="soft-scroll grid h-full min-h-0 overflow-y-auto border border-line bg-white lg:grid-cols-[0.9fr_0.95fr_1.15fr] lg:overflow-hidden" data-wheel-lock>
+    <div className="soft-scroll grid h-full min-h-0 overflow-y-auto border border-line bg-surface-card lg:grid-cols-[0.9fr_0.95fr_1.15fr] lg:overflow-hidden" data-wheel-lock>
       <section className="flex min-h-[420px] min-w-0 flex-col p-4 sm:p-5 lg:min-h-0">
         <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-gold-deep">{c.section}</span>
         <h2 className="mt-2 max-w-[420px] text-2xl font-bold leading-[1.05] text-ink">{c.title}</h2>
@@ -99,7 +99,7 @@ export default function DoubleFerrulePanel() {
               <div className="relative min-h-[180px]">
                 <Image src={item.image} alt={item.title} fill sizes="22vw" className="scale-[1.6] object-contain" />
               </div>
-              <figcaption className="h-full border-t border-line bg-white px-3 py-2.5">
+              <figcaption className="h-full border-t border-line bg-surface-card px-3 py-2.5">
                 <strong className="block text-xs font-bold text-ink">{item.title}</strong>
                 <span className="mt-1 block text-[9px] leading-relaxed text-ink-soft">{item.detail}</span>
               </figcaption>
@@ -127,9 +127,9 @@ export default function DoubleFerrulePanel() {
           <strong className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink">{c.assembly}</strong>
           <ol className="mt-2 grid grid-cols-2 gap-2">
             {c.steps.map((step, index) => (
-              <li key={step} className="min-h-[58px] border border-line bg-white p-2">
+              <li key={step} className="min-h-[58px] border border-line bg-surface-card p-2">
                 <div className="flex items-center gap-2">
-                  <span className="grid h-6 w-6 place-items-center bg-ink font-mono text-[10px] font-bold text-gold-bright">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="grid h-6 w-6 place-items-center bg-strong font-mono text-[10px] font-bold text-gold-bright">{String(index + 1).padStart(2, "0")}</span>
                   {index < c.steps.length - 1 && <ArrowRight className="h-3.5 w-3.5 text-gold-deep" strokeWidth={1.8} />}
                 </div>
                 <p className="mt-1.5 text-[9px] font-medium leading-snug text-ink-soft sm:text-[10px]">{step}</p>
@@ -139,7 +139,7 @@ export default function DoubleFerrulePanel() {
         </div>
       </section>
 
-      <section className="relative min-h-[360px] overflow-hidden border-t border-line bg-ink lg:min-h-0 lg:border-l lg:border-t-0">
+      <section className="relative min-h-[360px] overflow-hidden border-t border-line bg-strong lg:min-h-0 lg:border-l lg:border-t-0">
         <video
           src="/assets/fittings/dupla_anilha_loop.mp4"
           aria-label={c.video}

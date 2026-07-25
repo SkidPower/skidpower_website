@@ -5,10 +5,10 @@
 Este site parte diretamente do repositório `LosChupeteiros/catalogo_skidpower`.
 A experiência principal é uma apresentação fixa, sem scroll de página, com:
 
-- placa branca sobre fundo escuro;
+- placa clara ou carbono sobre fundo escuro, conforme o tema;
 - logo, navegação, idiomas e contatos no topo;
 - conteúdo trocando à esquerda;
-- vídeo de produto grande e estável à direita;
+- vídeo industrial grande e estável à direita;
 - navegação por clique, wheel e setas do teclado;
 - selo ISO 9001 SVG persistente nas abas institucionais, sem moldura visual e no lugar do contador numérico;
 - Inpro/Seal como aba da própria home.
@@ -29,17 +29,105 @@ solução, empresa, Inpro/Seal, orçamento e catálogos/datasheets.
 - `body` usa `overflow: hidden`.
 - Nenhuma seção da home deve empilhar e gerar scroll.
 - Conteúdo muda in-place por estado.
-- O vídeo à direita permanece estável enquanto o texto troca.
+- O vídeo permanece estável enquanto o texto troca, usa `object-fit: contain`,
+  não recebe controles e roda a `0.8x` nos dois temas. O tema claro usa `background.mp4`; o
+  escuro usa `background_black.mp4`. A troca acontece por crossfade somente
+  depois que o novo master pode tocar. A nave é transparente e flutua sobre a
+  dissolução superior; uma máscara horizontal revela o filme progressivamente.
+- O tema escuro não é inversão automática: usa superfícies carbono, texto claro,
+  divisórias grafite, logo branca e desenhos dimensionais preservados em bancada
+  branca quando a leitura técnica exigir.
 - O indicador inferior nunca pode ficar embaixo de botões ou texto.
 - Em desktop, o vídeo aparece. Em telas menores, ele pode ser ocultado para manter a placa limpa.
-- A aba `Catálogos` substitui `Produtos` nesta fase, porque a experiência atual é um hub de linhas e não uma página detalhada de uma única peça.
-- A home coloca `Solicitar orçamento` e `Catálogos / Datasheets` antes dos cards visuais de famílias.
-- A aba Empresa não usa mapa embutido; usa endereços fortes, botões individuais para Maps e régua/carrossel de clientes.
-- A aba Soluções usa o feed Elfsight do LinkedIn como bloco técnico compacto.
-- `/fittings`, `/fittings/s68` e `/quote` também ocupam o viewport inteiro e não geram scroll no `body`.
+- `Produtos` vem logo após `Início`: hover abre o dropdown, a área de hover é
+  contínua até o painel e o clique fecha o menu e troca o conteúdo esquerdo para
+  `Catálogos técnicos`, sem rota institucional.
+- A tela Início não repete cards de produto: usa a tese “Engenharia que entrega
+  excelência.” em caixa mista e escala dominante, CTA preto, CTA secundário
+  branco com borda e uma faixa de clientes sem cards. A copy ocupa metade real
+  do desktop e preserva o eixo histórico alinhado à marca; a segunda linha do
+  título mantém `entrega excelência.` como uma unidade visual. A grade de oito
+  linhas pertence somente ao painel Produtos.
+- O painel de catálogos não repete CTAs de orçamento ou download sob a grade;
+  usa a altura liberada para cards quadrados maiores.
+- A aba Empresa não usa mapa embutido; usa a fotografia real da fachada como
+  palco arquitetônico amplo, recortado para manter a logo iluminada visível,
+  seguida de endereços fortes e botões individuais para Maps. O título permanece
+  em uma linha e a prova social pertence à Início.
+- A aba Soluções abre em `Capacidades`, com quatro linhas editoriais sem cards:
+  engenharia de aplicação, Painéis e SKIDs, projetos customizados e
+  confiabilidade. `Atualizações` troca o conteúdo pelo feed Elfsight; overflow
+  ocorre apenas dentro do post, nunca no `body`.
+- A aba Inpro/Seal não envia o usuário ao site externo. Ela sintetiza no próprio
+  painel Bearing Isolators, Air Mizer Shaft Seals, outras tecnologias,
+  aplicações e o suporte de engenharia da Skid Power.
+- `/fittings`, `/fittings/[slug]`, `/pipe-fittings`, `/pipe-fittings/[slug]`,
+  `/valves`, `/valves/[slug]`, `/panels`, `/skid-services`, `/tubings`,
+  `/flanges`, `/flanges/f300`,
+  `/manifolds` e `/quote` também ocupam o viewport inteiro e não geram scroll no
+  `body`.
+- Hubs técnicos calculam a quantidade de fileiras antes de renderizar a grade.
+  Uma fileira preserva cards quadrados; duas fileiras dividem a altura realmente
+  disponível e mantêm o último card integralmente dentro da placa.
+- Em desktops baixos (`820px` e, de forma mais intensa, `680px`), títulos,
+  intervalos e textos de apoio compactam progressivamente. Produtos, ações e
+  dados técnicos continuam visíveis.
 - Tabelas, seletores, listas e formulários podem rolar apenas dentro de suas áreas delimitadas.
 - Wheel, swipe e setas mudam famílias ou painéis; interações iniciadas em controles e áreas roláveis ficam isoladas.
 - No mobile, o catálogo pagina os itens em grupos de quatro e a cotação alterna entre Lista e Mensagem.
+
+## Painéis
+
+- A rota `/panels` usa uma bancada de engenharia assimétrica: narrativa e ações
+  à esquerda, fotografia real do painel em escala dominante à direita.
+- A visão geral oferece três ações no mesmo nível: `Construir meu painel`,
+  `Ver Planos API` e `Falar com engenharia`.
+- `Construa seu painel` é um briefing estruturado, não um formulário genérico.
+- `Planos API` usa índice filtrável à esquerda e uma leitura funcional própria à
+  direita; no mobile, o índice vira um seletor compacto.
+- Referências de planos são entradas iniciais para engenharia e nunca uma
+  declaração automática de conformidade.
+
+## Serviços SKID
+
+- `/skid-services` é uma rota própria e não aparece como aba de Painéis.
+- O título `Serviços Skid Power` e a abertura editorial comunicam coengenharia,
+  projetos especiais e disponibilidade para discutir qualquer novo escopo.
+- Serviços documentados ocupam um palco de catálogo próprio sem limitar a
+  proposta da área. `Corte de tubo` usa `corte_tubo_banner.png`, informa apenas
+  os dados publicados e oferece uma ação direta para a Lista de cotação.
+- `corte_tubo_icon.png` representa a área de Serviços Skid Power na grade de
+  Produtos, sem transformar o serviço em uma nova família de componentes.
+
+## Tubings, Flanges E Manifolds
+
+- `/tubings` prioriza configuração TU1, matriz dimensional e seleção direta para
+  cotação. A equivalência `1 unidade = 1 barra completa de 6 m` aparece como
+  faixa de fornecimento dentro do configurador e como parte do código resolvido.
+  A imagem ocupa o plano direito apenas quando a altura comporta; o cabeçalho usa
+  tabs distribuídas para facilitar descoberta em telas largas.
+- `/flanges` replica a lógica de hub técnico com um único F300, preservando
+  espaço editorial sem criar produtos fictícios.
+- `/manifolds` é uma página de linha em preparação, com contato e solicitação de
+  especificação; não simula catálogo sem dados técnicos.
+
+## Válvulas
+
+- `/valves` usa o mesmo sistema de descoberta dos hubs técnicos, com quatro
+  famílias comerciais e cards quadrados de fotografia preta.
+- Todas as famílias usam a mesma largura de card da família S6800 em uma malha de
+  cinco colunas. No mobile, os produtos são paginados em grupos de quatro para
+  manter todos os cards dentro da placa.
+- `/valves/[slug]` preserva a hierarquia da ficha S68: contexto e tabs no topo,
+  configuração à esquerda, splitter dominante à direita e relacionados na base.
+- Visão geral, Dimensões, Construção e Pressão são painéis técnicos distintos.
+  Tabelas e listas rolam somente dentro de suas superfícies.
+- No mobile, o splitter permanece visível dentro do painel rolável da Visão
+  geral; ele nunca é removido apenas para ganhar altura.
+- Código, conexão, sistema, material, padrão de rosca e quantidade formam uma
+  configuração única para a Lista de cotação.
+- Válvulas roscadas exibem NPT como dado fixo. A pressão publicada fica dentro do
+  configurador, reage ao tamanho selecionado quando aplicável e acompanha a RFQ.
 
 ## Ficha De Produto S68
 
@@ -77,6 +165,21 @@ Direção escolhida: **produto aberto no plano técnico**.
 - Tabelas densas reduzem escala de forma controlada, mas preservam unidades, códigos e valores como texto selecionável.
 - PT, EN e ES compartilham a mesma paginação para facilitar referência entre engenharia, comercial e clientes.
 - O HTML de pré-visualização pode rolar entre folhas; essa rota é uma exceção deliberada ao contrato sem scroll das experiências interativas.
+
+## Pipe Fittings
+
+- A rota `/pipe-fittings` usa cards quadrados, imagem preta dominante, código K
+  dourado e famílias em navegação lateral ou faixa móvel.
+- A ficha mantém o produto aberto no plano branco: identidade e configuração à
+  esquerda, splitter amplo à direita e relacionados em uma linha na base.
+- O painel Dimensões separa `in` e `mm`, preserva o tamanho nominal da rosca em
+  polegada e fixa a ação `+` no final de cada linha.
+- Pressão usa uma tabela técnica única, não cards decorativos, e exibe contexto
+  de aplicação ao lado.
+- Especificação combina uma imagem de produto escura com linhas documentais
+  claras; não repete promessas genéricas de qualidade.
+- NPT e BSPT são opções funcionais do pedido. Não apresentar BSP como BSPT nem
+  converter automaticamente tamanhos nominais de rosca.
 
 ## Prioridade Visual
 

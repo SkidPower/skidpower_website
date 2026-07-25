@@ -10,15 +10,17 @@
   --color-ink: #1b1b1d;
   --color-ink-soft: #54555a;
   --color-ink-faint: #8b8d93;
+  --color-strong: #151517;
 
   --color-surface: #f5f6f8;
   --color-surface-card: #ffffff;
   --color-page: #0b0b0d;
 
-  --color-gold: #c2982f;
-  --color-gold-bright: #e3bd5a;
-  --color-gold-deep: #9c7a1f;
-  --color-gold-wash: #fbf7ec;
+  --color-gold: #f0b90b;
+  --color-gold-bright: #ffe37d;
+  --color-gold-deep: #a86700;
+  --color-gold-text: #b17200;
+  --color-gold-wash: #fff7da;
 
   --color-success: #26734d;
   --color-danger: #a23a3a;
@@ -31,6 +33,29 @@
 
 :root {
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #f3f3f0;
+  --color-ink-soft: #c1c2c4;
+  --color-ink-faint: #8f9297;
+  --color-strong: #080809;
+
+  --color-surface: #1a1b1e;
+  --color-surface-card: #101113;
+  --color-page: #030304;
+
+  --color-gold: #ffc21c;
+  --color-gold-bright: #ffe68c;
+  --color-gold-deep: #f0b51a;
+  --color-gold-text: #ffd76a;
+  --color-gold-wash: #302507;
+
+  --color-success: #43a674;
+  --color-danger: #e37a7a;
+  --color-danger-surface: #2e1718;
+  --color-line: #303237;
 }
 
 html,
@@ -48,6 +73,72 @@ body {
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Metallic emphasis copied from the original S6800 product presentation. */
+.text-gold-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-gold) 0%,
+    #ffd04a 30%,
+    var(--color-gold-bright) 54%,
+    #ffd45a 74%,
+    var(--color-gold) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold-text {
+  color: var(--color-gold-text);
+}
+
+.home-plate,
+.site-plate,
+.home-video-frame,
+.home-header,
+.theme-toggle {
+  transition:
+    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms ease;
+}
+
+:root[data-theme="dark"] .company-client-image {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+:root[data-theme="dark"] .client-petrobras-logo {
+  filter: none;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .iso-theme-mark {
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
+}
+
+:root[data-theme="dark"] .inpro-brand-mark {
+  width: fit-content;
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 6px 10px;
+}
+
+:root[data-theme="dark"] .hero-primary-cta {
+  background: var(--color-gold);
+  color: #111111;
+}
+
+:root[data-theme="dark"] .hero-primary-cta:hover {
+  background: var(--color-gold-bright);
+}
+
+:root[data-theme="dark"] .technical-drawing-surface {
+  background: #ffffff;
 }
 
 /* Thin, unobtrusive scrollbar for the rare overflow inside spec/feature panels. */
@@ -95,7 +186,7 @@ body {
   grid-area: quote;
   border: 1px solid var(--color-line);
   border-radius: 6px;
-  background: rgb(255 255 255 / 0.88);
+  background: color-mix(in srgb, var(--color-surface-card) 88%, transparent);
   padding: 18px;
 }
 
@@ -131,7 +222,902 @@ body {
   filter: saturate(6) brightness(1.22) contrast(1.28);
 }
 
+.valves-card-grid {
+  align-content: start;
+}
+
+.valves-card-grid > div {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.valve-related-grid > a {
+  flex-basis: 150px;
+}
+
+.valve-product-stage .s68-comparison-image {
+  transform: translateY(-1%) scale(var(--comparison-scale, 1.13));
+}
+
+.tubings-header [role="tablist"] {
+  width: 100%;
+}
+
+.skid-service-stage {
+  box-shadow: 0 18px 52px rgb(8 9 11 / 0.09);
+}
+
+/* Institutional one-page */
+.home-stage-grid,
+.home-copy-stage,
+.home-video-stage {
+  min-height: 0;
+}
+
+.home-header nav button:focus {
+  outline: none;
+}
+
+.home-header nav button:focus-visible {
+  border-radius: 3px;
+  box-shadow: inset 0 -2px 0 var(--color-gold);
+}
+
+.home-header {
+  background: transparent;
+}
+
+.home-hero-content {
+  padding-top: clamp(22px, 5vh, 54px);
+}
+
+.home-hero-content h1 {
+  max-width: 650px;
+  font-size: clamp(58px, 5.6vw, 82px);
+  font-weight: 760;
+  line-height: 0.96;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.home-hero-title-line {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-primary-cta {
+  background: #000000;
+}
+
+.hero-primary-cta:hover {
+  background: var(--color-gold);
+  color: #111111;
+}
+
+.home-background-video {
+  object-position: 100% 50%;
+  transform: none;
+  transform-origin: center;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 0.5) 5%,
+    #000 13%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 0.5) 5%,
+    #000 13%
+  );
+}
+
+.home-video-frame {
+  position: absolute;
+  top: -96px;
+  right: 0;
+  bottom: 0;
+  width: calc(100vw - 32px);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 31%,
+    rgb(0 0 0 / 0.5) 39%,
+    #000 49%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 31%,
+    rgb(0 0 0 / 0.5) 39%,
+    #000 49%,
+    #000 100%
+  );
+}
+
+.home-product-grid {
+  width: min(100%, 650px);
+}
+
+.home-products-content,
+.home-company-content,
+.home-solutions-content {
+  width: 100%;
+}
+
+.home-product-card {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.company-client-mark {
+  width: clamp(76px, 6.2vw, 98px);
+  height: clamp(44px, 4.4vw, 58px);
+}
+
+.company-client-image {
+  max-height: clamp(38px, 3.5vw, 48px);
+}
+
+.company-client-more {
+  width: clamp(96px, 7.6vw, 120px);
+  height: clamp(44px, 4.4vw, 58px);
+}
+
+.company-clients-title {
+  font-size: clamp(17px, 1.15vw, 19px);
+}
+
+.company-facade-stage {
+  height: clamp(180px, 28vh, 220px);
+}
+
+.company-facade-image {
+  object-position: 62% 29%;
+}
+
+.solutions-intro {
+  display: block;
+}
+
+.solutions-view-switch button {
+  position: relative;
+  min-width: 112px;
+  padding: 9px 14px 11px;
+  color: var(--color-ink-faint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: left;
+  transition: color 180ms ease;
+}
+
+.solutions-view-switch button:first-child {
+  padding-left: 0;
+}
+
+.solutions-view-switch button::after {
+  position: absolute;
+  right: 14px;
+  bottom: -1px;
+  left: 14px;
+  height: 2px;
+  background: transparent;
+  content: "";
+  transition: background-color 180ms ease;
+}
+
+.solutions-view-switch button:first-child::after {
+  left: 0;
+}
+
+.solutions-view-switch button:hover,
+.solutions-view-switch button.is-active {
+  color: var(--color-ink);
+}
+
+.solutions-view-switch button.is-active::after {
+  background: var(--color-gold);
+}
+
+.solution-capability-row {
+  min-height: 62px;
+}
+
+.inpro-pillar + .inpro-pillar {
+  border-top: 1px solid var(--color-line);
+}
+
+.linkedin-feed-stage {
+  height: min(360px, calc(100vh - 330px));
+}
+
+.linkedin-feed-stage > div {
+  min-height: 100%;
+}
+
+@media (min-width: 1024px) and (max-height: 840px) {
+  .home-header {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .home-header-logo {
+    height: 46px;
+  }
+
+  .home-video-frame {
+    top: -70px;
+  }
+
+  .home-copy-stage {
+    padding-top: 10px;
+    padding-bottom: 48px;
+  }
+
+  .home-hero-content > span:first-child,
+  .home-products-content > span:first-child,
+  .home-company-content > span:first-child,
+  .home-solutions-content > span:first-child {
+    margin-bottom: 10px;
+  }
+
+  .home-hero-content h1 {
+    font-size: clamp(52px, 5vw, 66px);
+  }
+
+  .home-hero-content p {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .home-hero-content > div {
+    margin-top: 16px;
+  }
+
+  .home-client-proof {
+    margin-top: 22px !important;
+    padding-top: 16px;
+  }
+
+  .home-client-proof .company-client-mark,
+  .home-client-proof .company-client-more {
+    height: 52px;
+  }
+
+  .home-client-proof .company-client-image {
+    max-height: 41px;
+  }
+
+  .home-client-proof .company-clients-title {
+    margin-bottom: 8px;
+  }
+
+  .home-products-content h1,
+  .home-company-content h1,
+  .home-solutions-content h1 {
+    font-size: clamp(30px, 3.2vw, 42px);
+  }
+
+  .home-product-grid {
+    width: min(100%, 650px);
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .home-product-card > span:last-child {
+    padding: 11px;
+  }
+
+  .home-products-actions {
+    margin-top: 10px;
+  }
+
+  .home-company-content > p {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .home-company-content > div {
+    margin-top: 12px;
+  }
+
+  .home-company-content > div:nth-of-type(1) > div {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .company-facade-stage {
+    margin-top: 10px;
+    height: clamp(160px, 24vh, 190px);
+  }
+
+  .company-client-mark,
+  .company-client-more {
+    height: 46px;
+  }
+
+  .company-client-image {
+    max-height: 36px;
+  }
+
+  .home-solutions-content > p {
+    margin-top: 9px;
+  }
+
+  .solution-capability-row {
+    min-height: 60px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .linkedin-feed-stage {
+    height: min(330px, calc(100vh - 320px));
+  }
+
+  .home-inpro-content .inpro-brand-mark {
+    margin-bottom: 12px;
+  }
+
+  .home-inpro-content > h1 {
+    font-size: 40px;
+  }
+
+  .home-inpro-content > p {
+    margin-top: 12px;
+    line-height: 1.55;
+  }
+
+  .home-inpro-content .inpro-action,
+  .home-inpro-content .inpro-pillars {
+    margin-top: 14px;
+  }
+
+  .home-inpro-content .inpro-action a {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  .home-inpro-content .inpro-pillar {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .home-inpro-content .inpro-facts {
+    margin-top: 8px;
+  }
+
+  .home-inpro-content .inpro-facts > div {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .tubings-overview {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .tubings-image-stage {
+    display: none;
+  }
+
+  .generic-line-layout {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 14px;
+    overflow: hidden;
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .skid-services-layout {
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 14px;
+    overflow: hidden;
+    padding-top: 14px;
+    padding-bottom: 10px;
+  }
+
+  .skid-service-stage {
+    grid-template-rows: minmax(180px, 1fr) auto;
+  }
+
+  .home-copy-stage {
+    overflow: hidden;
+  }
+
+  .home-product-grid {
+    width: min(100%, 540px);
+  }
+
+  .company-client-rail {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .company-client-rail::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .company-client-rail {
+    width: 100%;
+    max-width: 620px;
+    overflow: visible;
+  }
+
+  .company-client-rail > div {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(96px, 1.2fr);
+    gap: 8px;
+  }
+
+  .company-client-mark,
+  .company-client-more {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1320px) and (max-height: 780px) {
+  .home-hero-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .home-hero-content .hero-primary-cta,
+  .home-hero-content .hero-products-link {
+    padding: 12px 20px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1151px) {
+  .home-client-proof {
+    width: calc(100% + clamp(24px, 3vw, 48px));
+    max-width: 620px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1150px) and (max-height: 700px) {
+  .home-copy-stage {
+    padding-right: 32px;
+  }
+
+  .home-hero-content {
+    padding-top: 8px;
+  }
+
+  .home-hero-content h1 {
+    font-size: 44px;
+  }
+
+  .home-hero-content p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .home-video-frame {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      transparent 35%,
+      rgb(0 0 0 / 0.42) 46%,
+      #000 58%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      transparent 35%,
+      rgb(0 0 0 / 0.42) 46%,
+      #000 58%,
+      #000 100%
+    );
+  }
+
+  .home-hero-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .home-hero-content .hero-primary-cta {
+    padding: 11px 14px;
+    font-size: 12px;
+  }
+
+  .home-hero-content .hero-products-link {
+    gap: 8px;
+    padding: 11px 14px;
+    font-size: 12px;
+  }
+
+  .home-client-proof {
+    margin-top: 14px !important;
+    padding-top: 10px;
+  }
+
+  .home-client-proof .company-client-mark,
+  .home-client-proof .company-client-more {
+    height: 30px;
+  }
+
+  .home-client-proof .company-client-image {
+    max-height: 24px;
+  }
+
+  .home-client-proof .company-client-more span {
+    font-size: 7px;
+  }
+
+  .home-client-proof .company-clients-title {
+    display: none;
+  }
+
+  .company-facade-stage {
+    margin-top: 8px;
+    height: 120px;
+  }
+
+  .company-address-list {
+    margin-top: 8px;
+  }
+
+  .company-contact-strip {
+    margin-top: 5px;
+  }
+
+  .company-contact-strip a {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .company-intro,
+  .solutions-intro {
+    display: none;
+  }
+
+  .home-company-content > div:nth-of-type(1) > div {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .home-company-content > div:nth-of-type(1) > div p.mt-2 {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 639px) {
+  .generic-line-workbench {
+    padding-bottom: 10px;
+  }
+
+  .generic-line-workbench > header {
+    padding-bottom: 9px;
+  }
+
+  .generic-line-workbench > header h1 {
+    font-size: 30px;
+  }
+
+  .generic-line-layout > div:first-child > p:first-child {
+    font-size: 9px;
+  }
+
+  .generic-line-title {
+    margin-top: 8px;
+    font-size: 40px;
+    line-height: 0.94;
+  }
+
+  .generic-line-body {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .generic-line-action,
+  .generic-line-actions {
+    margin-top: 14px;
+  }
+
+  .skid-services-workbench {
+    padding-bottom: 10px;
+  }
+
+  .skid-services-workbench > header h1 {
+    font-size: 29px;
+  }
+
+  .skid-services-title {
+    margin-top: 8px;
+    font-size: 38px;
+  }
+
+  .skid-services-body {
+    margin-top: 11px;
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .skid-services-action {
+    margin-top: 13px;
+  }
+
+  .skid-service-stage > div:last-child {
+    padding: 12px 14px;
+  }
+
+  .skid-service-stage > div:last-child > div {
+    gap: 10px;
+  }
+
+  .generic-line-stage > div.relative {
+    padding: 20px;
+  }
+
+  .generic-line-stage [class*="py-4"] {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .generic-line-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .generic-line-actions a {
+    min-width: 0;
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 11px;
+  }
+
+  .home-copy-stage {
+    padding-bottom: 50px;
+  }
+
+  .home-hero-content h1 {
+    font-size: clamp(27px, calc((100vw - 48px) * 0.102), 35px);
+    line-height: 0.98;
+  }
+
+  .home-hero-content {
+    padding-top: 10px;
+  }
+
+  .home-hero-content p {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+  .home-client-proof {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  .home-client-proof .company-clients-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .home-client-proof .company-client-mark,
+  .home-client-proof .company-client-more {
+    height: 42px;
+  }
+
+  .home-client-proof .company-client-image {
+    max-height: 32px;
+  }
+
+  .home-client-proof .company-client-rail {
+    overflow: visible;
+  }
+
+  .home-client-proof .company-client-rail > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 10px;
+  }
+
+  .home-client-proof .company-client-mark,
+  .home-client-proof .company-client-more {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+  }
+
+  .home-client-proof .company-client-image {
+    max-height: 27px;
+  }
+
+  .home-products-content h1,
+  .home-company-content h1,
+  .home-solutions-content h1 {
+    font-size: 34px;
+  }
+
+  .home-company-content h1 {
+    font-size: clamp(25px, calc((100vw - 48px) * 0.092), 32px);
+  }
+
+  .home-company-content > p {
+    display: none;
+  }
+
+  .company-facade-stage {
+    height: clamp(140px, 20vh, 160px);
+  }
+
+  .company-address-list {
+    margin-top: 10px;
+  }
+
+  .company-contact-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company-contact-strip a {
+    gap: 8px;
+    min-width: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .company-contact-strip a + a {
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+    padding-left: 12px;
+  }
+
+  .company-contact-strip a span span:first-child {
+    font-size: 7px;
+  }
+
+  .company-contact-strip a span span:last-child {
+    font-size: 11px;
+  }
+
+  .home-product-grid {
+    gap: 7px;
+  }
+
+  .home-product-card > span:last-child {
+    padding: 9px;
+  }
+
+  .home-product-card > span:last-child > span:first-child {
+    font-size: 12px;
+  }
+
+  .home-products-actions a,
+  .home-products-actions button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .company-client-mark {
+    min-width: 72px;
+  }
+
+  .company-client-more {
+    min-width: 94px;
+  }
+
+  .linkedin-feed-stage {
+    height: min(390px, calc(100vh - 310px));
+  }
+
+  .solutions-view-switch {
+    margin-top: 16px;
+  }
+
+  .solutions-view-switch button {
+    min-width: 104px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .solutions-view-switch button:first-child {
+    padding-left: 0;
+  }
+
+  .solution-capability-row {
+    min-height: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .solutions-actions {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .solutions-actions a,
+  .solutions-actions button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .inpro-pillars {
+    margin-top: 14px;
+  }
+
+  .inpro-pillar {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+
+  .inpro-facts {
+    margin-top: 10px;
+  }
+
+}
+
 @media (min-width: 1024px) {
+  .valves-card-grid {
+    grid-auto-rows: auto;
+  }
+
+  .valves-card-grid > div {
+    height: auto;
+    max-height: 100%;
+  }
+
+  .valve-overview-grid {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .valve-product-stage {
+    margin-inline: clamp(-12px, -0.7vw, -5px);
+  }
+
+  .valve-related-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(190px, 1.4fr);
+    overflow: visible;
+  }
+
+  .valve-related-grid > a {
+    min-width: 0;
+  }
+
+  .home-plate[data-slide="hero"] .home-stage-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .home-plate[data-slide="linha"] .home-video-frame {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      transparent 41%,
+      rgb(0 0 0 / 0.42) 50%,
+      #000 59%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      transparent 41%,
+      rgb(0 0 0 / 0.42) 50%,
+      #000 59%,
+      #000 100%
+    );
+  }
+
+  .home-plate[data-slide="funcao"] .home-stage-grid {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  }
+
+  .home-plate[data-slide="linha"] .home-stage-grid,
+  .home-plate[data-slide="vantagens"] .home-stage-grid,
+  .home-plate[data-slide="specs"] .home-stage-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  }
+
   .s68-context-row {
     display: grid;
     grid-template-columns: clamp(365px, 31vw, 430px) minmax(0, 1fr);
@@ -184,6 +1170,18 @@ body {
   }
 }
 
+@media (min-height: 900px) {
+  .linkedin-feed-stage {
+    height: min(460px, calc(100vh - 340px));
+  }
+}
+
+@media (min-width: 640px) {
+  .inpro-pillar + .inpro-pillar {
+    border-top: 0;
+  }
+}
+
 @media (min-width: 1024px) and (min-height: 900px) {
   .s68-comparison-image {
     transform: translateY(-1%) scale(var(--comparison-scale, 1.3));
@@ -191,6 +1189,241 @@ body {
 }
 
 @media (min-width: 1024px) and (max-height: 820px) {
+  .valve-workbench {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+
+  .valve-context-row {
+    padding-bottom: 8px;
+  }
+
+  .valve-overview-grid,
+  .valve-technical-panel,
+  .valve-construction-grid,
+  .valve-pressure-grid {
+    padding-top: 8px;
+  }
+
+  .valve-identity h1 {
+    font-size: 46px;
+  }
+
+  .valve-identity > p {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .valve-config-card {
+    margin-top: 8px;
+    padding: 11px 13px;
+  }
+
+  .valve-config-card .mt-3 {
+    margin-top: 8px;
+  }
+
+  .valve-pressure-readout {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .valve-related-section {
+    padding-top: 8px;
+  }
+
+  .valve-related-grid > a {
+    height: 92px;
+  }
+
+  .tubings-workbench {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+
+  .tubings-workbench > header {
+    padding-bottom: 8px;
+  }
+
+  .tubings-workbench > header h1 {
+    font-size: 30px;
+  }
+
+  .tubings-overview {
+    gap: 16px;
+    padding-top: 10px;
+    padding-bottom: 0;
+  }
+
+  .tubings-overview-copy {
+    justify-content: flex-start;
+  }
+
+  .tubings-headline {
+    margin-top: 6px;
+    font-size: clamp(30px, 3.2vw, 46px);
+  }
+
+  .skid-services-workbench {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+
+  .skid-services-workbench > header {
+    padding-bottom: 8px;
+  }
+
+  .skid-services-layout {
+    gap: 18px;
+    padding-top: 10px;
+    padding-bottom: 0;
+  }
+
+  .skid-services-title {
+    margin-top: 7px;
+    font-size: clamp(38px, 4vw, 58px);
+  }
+
+  .skid-services-body {
+    margin-top: 11px;
+    font-size: 12px;
+  }
+
+  .skid-services-action {
+    margin-top: 13px;
+  }
+
+  .skid-service-stage > div:last-child {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .tubings-body {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .tubings-config {
+    margin-top: 10px;
+    padding: 12px;
+  }
+
+  .tubings-config > div {
+    margin-top: 8px;
+  }
+
+  .tubings-config > div:first-child {
+    margin-top: 0;
+  }
+
+  .panels-workbench {
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+
+  .panels-context {
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .panels-context h1 {
+    font-size: 32px;
+  }
+
+  .panels-overview-copy {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .panels-overview-title {
+    margin-top: 8px;
+    font-size: clamp(34px, 3.2vw, 46px);
+  }
+
+  .panels-overview-body {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .panels-hero-actions {
+    margin-top: 13px;
+  }
+
+  .panels-hero-actions > * {
+    min-height: 40px;
+    padding-right: 12px;
+    padding-left: 12px;
+    font-size: 12px;
+  }
+
+  .panels-anatomy {
+    margin-top: 13px;
+    padding-top: 9px;
+  }
+
+  .panel-plan-guide {
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .panel-plan-detail {
+    padding: 20px;
+  }
+
+  .panel-plan-detail h3 {
+    margin-top: 14px;
+  }
+
+  .technical-hub-page {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .technical-hub-title {
+    margin-top: 6px;
+    font-size: 32px;
+  }
+
+  .technical-hub-intro {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .technical-hub-layout {
+    margin-top: 14px;
+    gap: 12px;
+  }
+
+  .technical-hub-family-button {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .technical-hub-description {
+    display: none;
+  }
+
+  .technical-hub-family-heading h2 {
+    font-size: 16px;
+  }
+
+  .technical-hub-cards {
+    margin-top: 8px;
+  }
+
+  .technical-hub-card-grid {
+    gap: 8px;
+  }
+
+  .technical-hub-card-content {
+    padding: 9px;
+  }
+
   .s68-product-layout {
     row-gap: 8px;
   }
@@ -217,6 +1450,340 @@ body {
   .s68-related-card,
   .s68-related-all {
     height: 116px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 760px) {
+  .tubings-body {
+    display: none;
+  }
+
+  .tubings-config {
+    margin-top: 8px;
+    padding: 9px 11px;
+  }
+
+  .tubings-config .mt-3 {
+    margin-top: 6px;
+  }
+
+  .tubings-config select {
+    height: 35px;
+  }
+
+  .tubings-config > div:first-child {
+    margin-bottom: 6px;
+  }
+
+  .tubings-config > div:last-child > * {
+    min-height: 35px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 680px) {
+  .valve-workbench {
+    padding-top: 5px;
+    padding-bottom: 7px;
+  }
+
+  .valve-context-row {
+    padding-bottom: 5px;
+  }
+
+  .valve-context-row nav button {
+    min-height: 34px;
+  }
+
+  .valve-overview-grid,
+  .valve-technical-panel,
+  .valve-construction-grid,
+  .valve-pressure-grid {
+    padding-top: 5px;
+  }
+
+  .valve-identity h1 {
+    font-size: 38px;
+  }
+
+  .valve-identity > div p {
+    padding-bottom: 2px;
+    font-size: 14px;
+  }
+
+  .valve-identity > p {
+    display: none;
+  }
+
+  .valve-config-card {
+    margin-top: 5px;
+    padding: 8px 11px;
+  }
+
+  .valve-config-card > div:first-child p:last-child {
+    display: none;
+  }
+
+  .valve-config-card .mt-3 {
+    margin-top: 6px;
+  }
+
+  .valve-config-card select {
+    height: 34px;
+  }
+
+  .valve-config-card > button:last-child {
+    height: 36px;
+  }
+
+  .valve-pressure-readout {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .valve-pressure-readout span span {
+    display: none;
+  }
+
+  .valve-related-section {
+    padding-top: 5px;
+  }
+
+  .valve-related-section > p {
+    display: none;
+  }
+
+  .valve-related-grid > a {
+    height: 78px;
+  }
+
+  .valve-construction-grid h2,
+  .valve-pressure-grid h2 {
+    margin-top: 6px;
+    font-size: 34px;
+  }
+
+  .valve-construction-grid h2 + p,
+  .valve-pressure-grid h2 + p {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .valve-construction-grid .mt-6 {
+    margin-top: 10px;
+  }
+
+  .valve-construction-grid .mt-5 {
+    margin-top: 8px;
+  }
+
+  .tubings-supply-band {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .tubings-workbench {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+
+  .tubings-workbench > header h1 {
+    font-size: 27px;
+  }
+
+  .tubings-overview {
+    padding-top: 7px;
+  }
+
+  .tubings-overview-copy > p:first-child {
+    display: none;
+  }
+
+  .tubings-headline {
+    margin-top: 0;
+    font-size: 36px;
+  }
+
+  .tubings-body {
+    display: none;
+  }
+
+  .tubings-config {
+    margin-top: 7px;
+    padding: 8px 10px;
+  }
+
+  .tubings-config .mt-3 {
+    margin-top: 5px;
+  }
+
+  .tubings-config .mt-5 {
+    margin-top: 9px;
+  }
+
+  .tubings-config .h-12 {
+    height: 40px;
+  }
+
+  .tubings-config .h-10 {
+    height: 34px;
+  }
+
+  .tubings-config > div:first-child {
+    margin-bottom: 6px;
+  }
+
+  .tubings-config > div:last-child > * {
+    min-height: 34px;
+  }
+
+  .skid-services-workbench {
+    padding-top: 5px;
+    padding-bottom: 7px;
+  }
+
+  .skid-services-workbench > header {
+    padding-bottom: 5px;
+  }
+
+  .skid-services-workbench > header h1 {
+    font-size: 28px;
+  }
+
+  .skid-services-layout {
+    gap: 15px;
+    padding-top: 6px;
+  }
+
+  .skid-services-title {
+    margin-top: 4px;
+    font-size: 40px;
+  }
+
+  .skid-services-body {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .skid-services-action {
+    margin-top: 9px;
+    min-height: 36px;
+  }
+
+  .skid-service-stage {
+    grid-template-rows: minmax(180px, 1fr) auto;
+  }
+
+  .skid-service-stage > div:last-child {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .skid-service-stage > div:last-child p {
+    display: none;
+  }
+
+  .panels-workbench {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+
+  .panels-context {
+    padding-bottom: 5px;
+  }
+
+  .panels-context > div:first-child > p:first-child {
+    display: none;
+  }
+
+  .panels-context h1 {
+    font-size: 27px;
+  }
+
+  .panels-overview-copy {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .panels-overview-title {
+    margin-top: 5px;
+    font-size: 36px;
+  }
+
+  .panels-overview-body {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .panels-hero-actions {
+    margin-top: 9px;
+  }
+
+  .panels-hero-actions > * {
+    min-height: 36px;
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 11px;
+  }
+
+  .panels-anatomy {
+    display: none;
+  }
+
+  .panel-plan-guide {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .panel-plan-detail {
+    padding: 16px;
+  }
+
+  .panel-plan-detail strong {
+    font-size: 54px;
+  }
+
+  .panel-plan-detail h3 {
+    margin-top: 10px;
+    font-size: 22px;
+  }
+
+  .technical-hub-page {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .technical-hub-heading > div > p:first-child,
+  .technical-hub-intro {
+    display: none;
+  }
+
+  .technical-hub-title {
+    margin-top: 0;
+    font-size: 27px;
+  }
+
+  .technical-hub-layout {
+    margin-top: 9px;
+  }
+
+  .technical-hub-family-button {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .technical-hub-card-content {
+    padding: 7px;
+  }
+
+  .technical-hub-card-content > span:first-child > span:first-child {
+    font-size: 12px;
+  }
+
+  .technical-hub-card-content > span:first-child > span:nth-child(2) {
+    margin-top: 2px;
+    font-size: 7px;
   }
 }
 

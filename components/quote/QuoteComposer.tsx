@@ -17,8 +17,14 @@ import {
 import SiteShell from "@/components/layout/SiteShell";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useQuote } from "@/components/providers/QuoteProvider";
-import { formatFittingVariant, getVariantById } from "@/lib/fittings-catalog";
 import { getFittingMaterialLabel } from "@/lib/fittings-materials";
+import {
+  formatQuoteQuantity,
+  formatQuoteVariant,
+  getQuoteVariantById,
+  getQuoteVariantDetails,
+  getQuoteVariantSystem,
+} from "@/lib/quote-catalog";
 import { EMPTY_QUOTE_DRAFT, type QuoteDraft } from "@/lib/quote-types";
 
 const DRAFT_KEY = "skidpower-quote-draft";
@@ -191,7 +197,7 @@ type Status = "idle" | "sending" | "sent" | "error" | "copied";
 export default function QuoteComposer() {
   const { locale } = useLocale();
   const c = copy[locale];
-  const { items, itemCount, totalQuantity, updateQuantity, removeItem, clearItems } = useQuote();
+  const { items, itemCount, updateQuantity, removeItem, clearItems } = useQuote();
   const [draft, setDraft] = useState<QuoteDraft>(() => ({ ...EMPTY_QUOTE_DRAFT, startedAt: Date.now() }));
   const [mobilePanel, setMobilePanel] = useState<"items" | "compose">("items");
   const [status, setStatus] = useState<Status>("idle");
@@ -213,7 +219,10 @@ export default function QuoteComposer() {
   const subject = `${c.subjectValue}${draft.company ? ` · ${draft.company}` : ""} · ${itemCount} ${c.count}`;
 
   const resolvedItems = useMemo(
-    () => items.map((item) => ({ ...item, variant: getVariantById(item.variantId) })).filter((item) => item.variant),
+    () => items.flatMap((item) => {
+      const resolved = getQuoteVariantById(item.variantId);
+      return resolved ? [{ ...item, resolved }] : [];
+    }),
     [items],
   );
 
@@ -221,10 +230,15 @@ export default function QuoteComposer() {
     setDraft((current) => ({ ...current, [field]: value }));
 
   const buildText = () => {
-    const lines = resolvedItems.map(
-      (item, index) =>
-        `${index + 1}. ${formatFittingVariant(item.variant!, item.threadStandard)} | ${getFittingMaterialLabel(item.material, locale)} | ${item.quantity} ${c.unit} | ${c[item.variant!.system]}`,
-    );
+    const lines = resolvedItems.map((item, index) => {
+      const name = formatQuoteVariant(item.resolved, item.threadStandard, locale);
+      const quantity = formatQuoteQuantity(item.resolved, item.quantity, locale);
+      const details = getQuoteVariantDetails(item.resolved, locale);
+      if (item.resolved.kind === "service") {
+        return `${index + 1}. ${name} | ${quantity} | ${details}`;
+      }
+      return `${index + 1}. ${name} | ${getFittingMaterialLabel(item.material, locale)} | ${quantity} | ${c[getQuoteVariantSystem(item.resolved)]} | ${details}`;
+    });
     return [
       subject,
       "",
@@ -308,12 +322,12 @@ export default function QuoteComposer() {
             <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.15em] text-gold-deep">{c.eyebrow}</p>
             <h1 className="mt-1 text-2xl font-bold leading-none text-ink sm:text-3xl">{c.title}</h1>
           </div>
-          <span className="font-mono text-[10px] text-ink-faint">{itemCount} {c.count} · {totalQuantity} {c.unit}</span>
+          <span className="font-mono text-[10px] text-ink-faint">{itemCount} {c.count}</span>
         </div>
 
         <div className="mt-3 grid h-10 shrink-0 grid-cols-2 border border-line lg:hidden">
-          <button type="button" onClick={() => setMobilePanel("items")} className={`text-xs font-semibold ${mobilePanel === "items" ? "bg-ink text-white" : "text-ink-soft"}`}>{c.list}</button>
-          <button type="button" onClick={() => setMobilePanel("compose")} className={`text-xs font-semibold ${mobilePanel === "compose" ? "bg-ink text-white" : "text-ink-soft"}`}>{c.compose}</button>
+          <button type="button" onClick={() => setMobilePanel("items")} className={`text-xs font-semibold ${mobilePanel === "items" ? "bg-strong text-white" : "text-ink-soft"}`}>{c.list}</button>
+          <button type="button" onClick={() => setMobilePanel("compose")} className={`text-xs font-semibold ${mobilePanel === "compose" ? "bg-strong text-white" : "text-ink-soft"}`}>{c.compose}</button>
         </div>
 
         <div className="mt-3 grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(300px,0.72fr)_minmax(0,1.28fr)]">
@@ -327,25 +341,30 @@ export default function QuoteComposer() {
                 <Clipboard className="h-7 w-7 text-ink-faint" strokeWidth={1.5} />
                 <h2 className="mt-3 text-base font-bold text-ink">{c.empty}</h2>
                 <p className="mt-1 max-w-xs text-xs leading-relaxed text-ink-soft">{c.emptyBody}</p>
-                <Link href="/fittings" className="mt-4 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-xs font-bold text-white hover:bg-gold">{c.browse}<ArrowRight className="h-3.5 w-3.5" /></Link>
+                <Link href="/#products" className="mt-4 inline-flex items-center gap-2 rounded-md bg-strong px-4 py-2.5 text-xs font-bold text-white hover:bg-gold">{c.browse}<ArrowRight className="h-3.5 w-3.5" /></Link>
               </div>
             ) : (
               <div className="soft-scroll min-h-0 flex-1 overflow-y-auto p-2" data-wheel-lock>
                 {resolvedItems.map((item) => (
-                  <article key={item.lineId} className="mb-2 grid grid-cols-[1fr_auto] gap-3 border border-line bg-white p-3">
+                  <article key={item.lineId} className="mb-2 grid grid-cols-[1fr_auto] gap-3 border border-line bg-surface-card p-3">
                     <div className="min-w-0">
-                      <strong className="block truncate font-mono text-xs text-ink">{formatFittingVariant(item.variant!, item.threadStandard)}</strong>
+                      <strong className="block truncate font-mono text-xs text-ink">{formatQuoteVariant(item.resolved, item.threadStandard, locale)}</strong>
                       <p className="mt-1 text-[10px] leading-relaxed text-ink-faint">
-                        {c.material} {getFittingMaterialLabel(item.material, locale)} · {c[item.variant!.system]} · {c.tube} {item.variant!.tubeOD}{item.variant!.system === "metric" ? " mm" : ""}
-                        {item.variant!.secondaryOD ? ` X ${item.variant!.secondaryOD}${item.variant!.system === "metric" ? " mm" : ""}` : ""}
-                        {item.variant!.flangeNPS ? ` · ${c.flangeNPS} ${item.variant!.flangeNPS}` : ""}
-                        {item.variant!.flangeClass ? ` · ${c.flangeClass} ${item.variant!.flangeClass}` : ""}
-                        {item.variant!.threadSize ? ` · ${c.thread} ${item.variant!.threadSize}${item.threadStandard ? ` ${item.threadStandard}` : ""}` : ""}
+                        {item.resolved.kind === "service"
+                          ? getQuoteVariantDetails(item.resolved, locale)
+                          : `${c.material} ${getFittingMaterialLabel(item.material, locale)} · ${c[getQuoteVariantSystem(item.resolved)]} · ${getQuoteVariantDetails(item.resolved, locale)}`}
                       </p>
-                      <div className="mt-2 inline-flex h-8 items-center border border-line">
-                        <button type="button" onClick={() => updateQuantity(item.lineId, item.quantity - 1)} className="grid h-full w-8 place-items-center text-ink-faint hover:text-ink" aria-label="Diminuir"><Minus className="h-3 w-3" /></button>
-                        <input value={item.quantity} onChange={(event) => updateQuantity(item.lineId, Number(event.target.value))} inputMode="numeric" aria-label="Quantidade" className="h-full w-12 border-x border-line text-center font-mono text-xs font-bold outline-none" />
-                        <button type="button" onClick={() => updateQuantity(item.lineId, item.quantity + 1)} className="grid h-full w-8 place-items-center text-ink-faint hover:text-ink" aria-label="Aumentar"><Plus className="h-3 w-3" /></button>
+                      <div className="mt-2 flex items-center gap-2">
+                        <div className="inline-flex h-8 items-center border border-line">
+                          <button type="button" onClick={() => updateQuantity(item.lineId, item.quantity - 1)} className="grid h-full w-8 place-items-center text-ink-faint hover:text-ink" aria-label="Diminuir"><Minus className="h-3 w-3" /></button>
+                          <input value={item.quantity} onChange={(event) => updateQuantity(item.lineId, Number(event.target.value))} inputMode="numeric" aria-label="Quantidade" className="h-full w-12 border-x border-line text-center font-mono text-xs font-bold outline-none" />
+                          <button type="button" onClick={() => updateQuantity(item.lineId, item.quantity + 1)} className="grid h-full w-8 place-items-center text-ink-faint hover:text-ink" aria-label="Aumentar"><Plus className="h-3 w-3" /></button>
+                        </div>
+                        {(item.resolved.kind === "tubing" || item.resolved.kind === "service") && (
+                          <span className="text-[10px] font-semibold text-ink-faint">
+                            {formatQuoteQuantity(item.resolved, item.quantity, locale).replace(/^\d+\s/, "")}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <button type="button" onClick={() => removeItem(item.lineId)} className="grid h-8 w-8 place-items-center rounded-md text-ink-faint hover:bg-danger-surface hover:text-danger" aria-label={c.remove} title={c.remove}><Trash2 className="h-4 w-4" /></button>
@@ -355,7 +374,7 @@ export default function QuoteComposer() {
             )}
           </section>
 
-          <section className={`${mobilePanel === "compose" ? "flex" : "hidden"} min-h-0 flex-col overflow-hidden border border-line bg-white lg:flex`}>
+          <section className={`${mobilePanel === "compose" ? "flex" : "hidden"} min-h-0 flex-col overflow-hidden border border-line bg-surface-card lg:flex`}>
             <div className="shrink-0 border-b border-line bg-surface/35">
               <MailRow label={c.from} value={draft.email || c.email} muted={!draft.email} />
               <MailRow label={c.to} value={TO_EMAIL} />
@@ -403,7 +422,7 @@ export default function QuoteComposer() {
                     return (
                       <label key={note} className={`flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 text-[10px] font-semibold ${checked ? "border-gold bg-gold/8 text-ink" : "border-line text-ink-soft"}`}>
                         <input type="checkbox" checked={checked} onChange={() => setField("notes", checked ? draft.notes.filter((item) => item !== note) : [...draft.notes, note])} className="sr-only" />
-                        <span className={`grid h-3.5 w-3.5 place-items-center border ${checked ? "border-gold bg-gold text-white" : "border-line bg-white"}`}>{checked && <Check className="h-2.5 w-2.5" />}</span>
+                        <span className={`grid h-3.5 w-3.5 place-items-center border ${checked ? "border-gold bg-gold text-white" : "border-line bg-surface-card"}`}>{checked && <Check className="h-2.5 w-2.5" />}</span>
                         {note}
                       </label>
                     );
@@ -412,7 +431,7 @@ export default function QuoteComposer() {
               </div>
             </div>
 
-            <div className="shrink-0 border-t border-line bg-white p-3 sm:px-5">
+            <div className="shrink-0 border-t border-line bg-surface-card p-3 sm:px-5">
               {status === "sent" ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div><strong className="text-xs text-success">{c.sent}</strong><p className="text-[10px] text-ink-faint">{reference} · {c.sentBody}</p></div>
@@ -427,7 +446,7 @@ export default function QuoteComposer() {
                     {(status === "error" || status === "copied") && (
                       <button type="button" onClick={openMailFallback} className="inline-flex h-10 items-center gap-2 rounded-md border border-line px-3 text-xs font-semibold text-ink hover:border-gold"><Mail className="h-3.5 w-3.5" />{c.fallback}</button>
                     )}
-                    <button type="button" disabled={status === "sending"} onClick={sendQuote} className="inline-flex h-10 items-center gap-2 rounded-md bg-ink px-4 text-xs font-bold text-white hover:bg-gold disabled:opacity-55"><Send className="h-3.5 w-3.5" />{status === "sending" ? c.sending : c.send}</button>
+                    <button type="button" disabled={status === "sending"} onClick={sendQuote} className="inline-flex h-10 items-center gap-2 rounded-md bg-strong px-4 text-xs font-bold text-white hover:bg-gold disabled:opacity-55"><Send className="h-3.5 w-3.5" />{status === "sending" ? c.sending : c.send}</button>
                   </div>
                 </div>
               )}

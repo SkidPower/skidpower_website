@@ -30,7 +30,8 @@ export interface CatalogLine {
   name: string;
   description: string;
   note: string;
-  href: string;
+  href?: string;
+  target?: SlideId;
   image: string;
   primary?: boolean;
 }
@@ -80,6 +81,7 @@ export interface Dictionary {
   hero: {
     eyebrow: string;
     titleLead: string;
+    titleBridge: string;
     titleAccent: string;
     subtitle: string;
     quote: string;
@@ -96,39 +98,51 @@ export interface Dictionary {
   };
   linha: {
     eyebrow: string;
-    title: string;
+    titleLead: string;
+    titleAccent: string;
     body: string;
     mapTitle: string;
     mapAction: string;
+    facilityLabel: string;
+    facilityMeta: string;
     locations: CompanyLocation[];
+    salesLabel: string;
+    phoneLabel: string;
     clientsTitle: string;
     clients: ClientLogo[];
   };
   vantagens: {
     eyebrow: string;
-    title: string;
+    titleLead: string;
+    titleAccent: string;
     body: string;
-    solutionsTitle: string;
     solutionRows: SolutionRow[];
+    capabilitiesTab: string;
+    updatesTab: string;
+    cta: string;
+    inproCta: string;
     linkedinCta: string;
     post: SocialPost;
   };
   specs: {
     eyebrow: string;
-    title: string;
+    titleLead: string;
+    titleAccent: string;
     body: string;
     pillars: InproPillar[];
     rows: SpecRow[];
     cta: string;
-    secondary: string;
   };
 }
 
 const productImages = {
   fittings: "/assets/s68-realistic.png",
+  pipeFittings: "/assets/pipe-fittings/products/k110/black.png",
   valves: "/assets/valves.png",
   tubings: "/assets/tubings.png",
-  solutions: "/assets/solutions.png",
+  solutions: "/assets/painel.png",
+  skids: "/assets/skid-services/corte_tubo_icon.png",
+  manifolds: "/assets/marcadagua.png",
   seal: "/assets/selagem.webp",
   inproLogo: "/assets/inpro_png.png",
   flange: "/assets/flange.png",
@@ -145,7 +159,6 @@ const links = {
   whatsapp:
     "https://wa.me/?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power.",
   linkedin: "https://br.linkedin.com/company/skid-power",
-  inpro: "https://www.inpro-seal.com/en.html",
   doubleFerruleCatalog: "/assets/catalogs/Skid Power Dupla Anilha.pdf",
   valveCatalog: "/assets/catalogo_valvula_esfera.pdf",
 };
@@ -163,7 +176,7 @@ export const dictionary: Record<Locale, Dictionary> = {
   pt: {
     nav: {
       valvula: "Início",
-      funcao: "Catálogos",
+      funcao: "Produtos",
       linha: "Empresa",
       vantagens: "Soluções",
       specs: "Inpro/Seal",
@@ -171,12 +184,13 @@ export const dictionary: Record<Locale, Dictionary> = {
     social: { youtube: "YouTube", linkedin: "LinkedIn", whatsapp: "WhatsApp" },
     hero: {
       eyebrow: "Brazilian Engineering for Global Industry Since 2009",
-      titleLead: "Excelência e",
-      titleAccent: "qualidade",
+      titleLead: "Engenharia que",
+      titleBridge: "entrega",
+      titleAccent: "excelência.",
       subtitle:
-        "A Skid Power desenvolve e fabrica Conexões, Válvulas e Tubings no Brasil. Em conjunto com a Inpro-Seal, difundimos novas tecnologias de selagem para elevar a confiabilidade industrial.",
+        "Conexões, válvulas e tubings desenvolvidos e fabricados no Brasil para instrumentação, controle de fluidos e confiabilidade industrial.",
       quote: "Solicitar orçamento",
-      datasheet: "Catálogos / Datasheets",
+      datasheet: "Conhecer produtos",
       productLinks: [
         {
           label: "Conexões Dupla Anilha",
@@ -190,12 +204,14 @@ export const dictionary: Record<Locale, Dictionary> = {
           meta: "Bloqueio e controle",
           image: productImages.valves,
           target: "funcao",
+          href: "/valves",
         },
         {
-          label: "Instrumentação",
-          meta: "Montagens e skids",
+          label: "Painéis",
+          meta: "Instrumentação montada",
           image: productImages.solutions,
-          target: "vantagens",
+          target: "funcao",
+          href: "/panels",
         },
         {
           label: "Selagem Inpro/Seal",
@@ -208,50 +224,81 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
     funcao: {
       eyebrow: "Catálogos técnicos",
-      title: "Documentação técnica por família.",
+      title: "Escolha uma linha de produto.",
       body:
-        "Escolha uma família para abrir a documentação técnica, validar medidas e encaminhar uma cotação com contexto para a engenharia comercial.",
+        "Acesse as famílias Skid Power para consultar produtos, dimensões e documentação técnica.",
       catalogLines: [
         {
           name: "Conexões Dupla Anilha",
-          description: "Família principal para instrumentação, vedação superior e resistência à vibração.",
-          note: "Ver catálogo",
+          description: "Vedação superior e resistência à vibração para linhas de instrumentação.",
+          note: "Explorar conexões",
           href: "/fittings",
           image: productImages.fittings,
           primary: true,
         },
         {
+          name: "Conexões Roscadas",
+          description: "Pipe fittings por geometria, dimensão nominal e padrão de rosca.",
+          note: "Explorar conexões",
+          href: "/pipe-fittings",
+          image: productImages.pipeFittings,
+        },
+        {
           name: "Válvulas",
-          description: "Bloqueio, controle e aplicações industriais com caminho direto para orçamento.",
-          note: "Ver catálogo",
-          href: links.valveCatalog,
+          description: "Bloqueio e controle para aplicações industriais e de instrumentação.",
+          note: "Explorar válvulas",
+          href: "/valves",
           image: productImages.valves,
         },
         {
-          name: "Tubings e acessórios",
-          description: "Tubos, adaptadores, conexões roscadas e componentes complementares.",
-          note: "Ver catálogo",
-          href: links.whatsapp,
+          name: "Tubings",
+          description: "Tubos para instrumentação, fornecidos conforme a aplicação e o material.",
+          note: "Configurar TU1",
+          href: "/tubings",
           image: productImages.tubings,
         },
         {
-          name: "Flanges e montagens",
-          description: "Componentes para sistemas de instrumentação, painéis e skids sob demanda.",
-          note: "Ver catálogo",
-          href: links.whatsapp,
+          name: "Flanges",
+          description: "Interfaces flangeadas e componentes para integração de sistemas.",
+          note: "Explorar flanges",
+          href: "/flanges",
           image: productImages.flange,
+        },
+        {
+          name: "Painéis",
+          description: "Instrumentação montada e organizada sob as condições de cada aplicação.",
+          note: "Construir um painel",
+          href: "/panels",
+          image: productImages.solutions,
+        },
+        {
+          name: "Serviços Skid Power",
+          description: "Coengenharia, projetos especiais e serviços industriais desenvolvidos sob consulta.",
+          note: "Explorar serviços",
+          href: "/skid-services",
+          image: productImages.skids,
+        },
+        {
+          name: "Manifolds",
+          description: "Soluções compactas para distribuição, bloqueio e instrumentação de fluidos.",
+          note: "Consultar linha",
+          href: "/manifolds",
+          image: productImages.manifolds,
         },
       ],
       quote: "Solicitar orçamento",
-      catalog: "Abrir catálogo principal",
+      catalog: "Catálogos / Datasheets",
     },
     linha: {
       eyebrow: "Empresa",
-      title: "Onde a Skid Power atende.",
+      titleLead: "Presença",
+      titleAccent: "Skid Power.",
       body:
-        "Escritório, fábrica e hub de distribuição organizados para responder com agilidade a projetos industriais no Brasil e no exterior.",
+        "Sede, fábrica e distribuição internacional conectadas para atender projetos industriais com agilidade.",
       mapTitle: "Abrir no mapa",
       mapAction: "Abrir no Google Maps",
+      facilityLabel: "Fábrica Skid Power",
+      facilityMeta: "Jundiaí · São Paulo",
       locations: [
         {
           region: "São Paulo, Brazil",
@@ -272,36 +319,46 @@ export const dictionary: Record<Locale, Dictionary> = {
           map: maps.newJersey,
         },
       ],
-      clientsTitle: "Alguns clientes que operam com tecnologia Skid Power",
+      salesLabel: "E-mail de vendas",
+      phoneLabel: "Telefone e WhatsApp · Brasil",
+      clientsTitle: "Empresas que operam com tecnologia Skid Power",
       clients: [
         { name: "Petrobras", image: productImages.clients.petrobras },
         { name: "UFRJ", image: productImages.clients.ufrj },
         { name: "Siemens", image: productImages.clients.siemens },
         { name: "Suzano", image: productImages.clients.suzano },
         { name: "Nitrotec", image: productImages.clients.nitrotec },
-        { name: "Outros clientes", text: "+73 outros clientes" },
+        { name: "Outros clientes", text: "+421 outros clientes" },
       ],
     },
     vantagens: {
       eyebrow: "Soluções",
-      title: "Engenharia aplicada em campo.",
+      titleLead: "Do componente ao",
+      titleAccent: "sistema.",
       body:
-        "Soluções Skid Power unem produto, montagem e suporte técnico para transformar especificação em sistema pronto para operar.",
-      solutionsTitle: "Frentes de atuação",
+        "A Skid Power integra engenharia, fabricação e montagem para transformar uma especificação em uma solução pronta para o processo.",
       solutionRows: [
         {
-          label: "Instrumentação",
-          text: "Painéis, skids e linhas montadas com conexões, válvulas e tubings.",
+          label: "Engenharia de aplicação",
+          text: "Seleção de materiais, medidas, roscas e componentes a partir das condições reais de operação.",
         },
         {
-          label: "Aplicação técnica",
-          text: "Seleção de família, material, medida, documentação e configuração correta.",
+          label: "Painéis e SKIDs",
+          text: "Conexões, válvulas e tubings integrados em conjuntos montados e organizados para instalação.",
         },
         {
-          label: "Confiabilidade",
-          text: "Integração com Inpro/Seal para selagem e suporte a equipamentos rotativos.",
+          label: "Projetos customizados",
+          text: "Componentes e configurações desenvolvidos para OEMs, integradores e necessidades especiais.",
+        },
+        {
+          label: "Confiabilidade e selagem",
+          text: "Proteção de rolamentos e vedação de eixos com suporte local para tecnologias Inpro/Seal.",
         },
       ],
+      capabilitiesTab: "Capacidades",
+      updatesTab: "Atualizações",
+      cta: "Falar com engenharia",
+      inproCta: "Conhecer Inpro/Seal",
       linkedinCta: "Ver LinkedIn",
       post: {
         href: links.linkedin,
@@ -310,41 +367,33 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
     specs: {
       eyebrow: "Tecnologia de selagem",
-      title: "Confiabilidade Inpro/Seal para equipamentos rotativos.",
+      titleLead: "Proteção permanente.",
+      titleAccent: "Vedação completa.",
       body:
-        "A Skid Power trabalha em conjunto com a Inpro/Seal para difundir tecnologias de proteção de rolamentos e selagem de eixos em equipamentos rotativos.",
+        "Com suporte da Skid Power no Brasil, as tecnologias Inpro/Seal protegem equipamentos rotativos contra entrada de contaminantes, perda de lubrificação e vazamentos de processo.",
       pillars: [
         {
-          label: "Extend Bearing Life",
-          text: "Proteção permanente para ampliar a vida útil de rolamentos.",
+          label: "Bearing Isolators",
+          text: "Projeto labiríntico sem contato e sem peças de desgaste, desenvolvido para reter lubrificante e bloquear contaminantes.",
         },
         {
-          label: "Eliminate Leakage",
-          text: "Soluções de selagem para reduzir vazamentos e custo operacional.",
-        },
-        {
-          label: "Application Support",
-          text: "Seleção técnica para bombas, motores, mixers, turbinas e sistemas industriais.",
-        },
-        {
-          label: "Documentation",
-          text: "Recursos técnicos e orientação para especificação segura.",
+          label: "Air Mizer Shaft Seals",
+          text: "Vedação sem desgaste para pós, líquidos, polpas e sólidos, capaz de acomodar movimento e desalinhamento do eixo.",
         },
       ],
       rows: [
-        { label: "Proteção", value: "Bearing isolators" },
-        { label: "Selagem", value: "Complete shaft seals" },
-        { label: "Aplicações", value: "Bombas, motores, misturadores e turbinas" },
+        { label: "Outras tecnologias", value: "Smart Shaft Grounding · Sentinel FBS" },
+        { label: "Aplicações", value: "Bombas, motores, redutores, misturadores, transportadores e turbinas" },
+        { label: "Engenharia local", value: "Seleção, aplicação e suporte com a Skid Power" },
       ],
       cta: "Falar com engenharia",
-      secondary: "Site Inpro/Seal",
     },
   },
 
   en: {
     nav: {
       valvula: "Home",
-      funcao: "Catalogs",
+      funcao: "Products",
       linha: "Company",
       vantagens: "Solutions",
       specs: "Inpro/Seal",
@@ -352,66 +401,81 @@ export const dictionary: Record<Locale, Dictionary> = {
     social: { youtube: "YouTube", linkedin: "LinkedIn", whatsapp: "WhatsApp" },
     hero: {
       eyebrow: "Brazilian Engineering for Global Industry Since 2009",
-      titleLead: "Excellence and",
-      titleAccent: "quality",
+      titleLead: "Engineering built",
+      titleBridge: "for",
+      titleAccent: "excellence.",
       subtitle:
-        "Skid Power develops and manufactures fittings, valves and tubings in Brazil. Together with Inpro-Seal, we bring new sealing technologies to industrial reliability.",
+        "Fittings, valves and tubings developed and manufactured in Brazil for instrumentation, fluid control and industrial reliability.",
       quote: "Request a quote",
-      datasheet: "Catalogs / Datasheets",
+      datasheet: "Discover products",
       productLinks: [
         { label: "Double Ferrule Fittings", meta: "Superior sealing", image: productImages.fittings, target: "funcao", href: "/fittings" },
-        { label: "Valves", meta: "Shut-off and control", image: productImages.valves, target: "funcao" },
-        { label: "Instrumentation", meta: "Assemblies and skids", image: productImages.solutions, target: "vantagens" },
+        { label: "Valves", meta: "Shut-off and control", image: productImages.valves, target: "funcao", href: "/valves" },
+        { label: "Panels", meta: "Assembled instrumentation", image: productImages.solutions, target: "funcao", href: "/panels" },
         { label: "Inpro/Seal Sealing", meta: "Bearing protection", image: productImages.seal, logo: productImages.inproLogo, target: "specs" },
       ],
     },
     funcao: {
       eyebrow: "Technical catalogs",
-      title: "Technical documentation by family.",
+      title: "Choose a product line.",
       body:
-        "Choose a family to open technical documentation, validate dimensions and send a quote request with the right context for the commercial engineering team.",
+        "Access Skid Power families to review products, dimensions and technical documentation.",
       catalogLines: [
-        { name: "Double Ferrule Fittings", description: "Main family for instrumentation, superior sealing and vibration resistance.", note: "View catalog", href: "/fittings", image: productImages.fittings, primary: true },
-        { name: "Valves", description: "Shut-off, control and industrial applications with a direct path to quote.", note: "View datasheet", href: links.valveCatalog, image: productImages.valves },
-        { name: "Tubings and accessories", description: "Tubings, adapters, threaded fittings and complementary components.", note: "View datasheet", href: links.whatsapp, image: productImages.tubings },
-        { name: "Flanges and assemblies", description: "Components for instrumentation systems, panels and custom skids.", note: "View datasheet", href: links.whatsapp, image: productImages.flange },
+        { name: "Double Ferrule Fittings", description: "Superior sealing and vibration resistance for instrumentation lines.", note: "Explore fittings", href: "/fittings", image: productImages.fittings, primary: true },
+        { name: "Pipe Fittings", description: "Threaded fittings by geometry, nominal size and thread standard.", note: "Explore fittings", href: "/pipe-fittings", image: productImages.pipeFittings },
+        { name: "Valves", description: "Shut-off and control for industrial and instrumentation applications.", note: "Explore valves", href: "/valves", image: productImages.valves },
+        { name: "Tubings", description: "Instrumentation tubing selected by outside diameter and wall thickness.", note: "Configure TU1", href: "/tubings", image: productImages.tubings },
+        { name: "Flanges", description: "Flanged interfaces and components for system integration.", note: "Browse flanges", href: "/flanges", image: productImages.flange },
+        { name: "Panels", description: "Assembled instrumentation organized around each application.", note: "Build a panel", href: "/panels", image: productImages.solutions },
+        { name: "Skid Power Services", description: "Co-engineering, special projects and industrial services developed on request.", note: "Explore services", href: "/skid-services", image: productImages.skids },
+        { name: "Manifolds", description: "Compact solutions for fluid distribution, isolation and instrumentation.", note: "View product line", href: "/manifolds", image: productImages.manifolds },
       ],
       quote: "Request a quote",
-      catalog: "Open main catalog",
+      catalog: "Catalogs / Datasheets",
     },
     linha: {
       eyebrow: "Company",
-      title: "Where Skid Power operates.",
+      titleLead: "Skid Power",
+      titleAccent: "presence.",
       body:
-        "Office, factory and distribution hub organized to respond quickly to industrial projects in Brazil and abroad.",
+        "Head office, factory and international distribution connected to serve industrial projects with agility.",
       mapTitle: "Open map",
       mapAction: "Open in Google Maps",
+      facilityLabel: "Skid Power Factory",
+      facilityMeta: "Jundiaí · São Paulo",
       locations: [
         { region: "São Paulo, Brazil", address: "R. Casemiro Martho, 157 - Vila Maria Luiza, Jundiaí - SP", role: "Head Office", map: maps.headOffice },
         { region: "São Paulo, Brazil", address: "Av. Pref. Luis Latorre, 4001 - Retiro, Jundiaí - SP", role: "Factory", map: maps.factory },
         { region: "New Jersey, USA", address: "66 Elmwood Av. Edison, New Jersey", role: "Distribution Hub", map: maps.newJersey },
       ],
-      clientsTitle: "Selected clients operating with Skid Power technology",
+      salesLabel: "Sales email",
+      phoneLabel: "Phone and WhatsApp · Brazil",
+      clientsTitle: "Companies operating with Skid Power technology",
       clients: [
         { name: "Petrobras", image: productImages.clients.petrobras },
         { name: "UFRJ", image: productImages.clients.ufrj },
         { name: "Siemens", image: productImages.clients.siemens },
         { name: "Suzano", image: productImages.clients.suzano },
         { name: "Nitrotec", image: productImages.clients.nitrotec },
-        { name: "Other clients", text: "+73 other clients" },
+        { name: "Other clients", text: "+421 other clients" },
       ],
     },
     vantagens: {
       eyebrow: "Solutions",
-      title: "Applied engineering in the field.",
+      titleLead: "From component to",
+      titleAccent: "system.",
       body:
-        "Skid Power solutions combine product, assembly and technical support to turn specification into an operating-ready system.",
-      solutionsTitle: "Fields of work",
+        "Skid Power integrates engineering, manufacturing and assembly to turn a specification into a process-ready solution.",
       solutionRows: [
-        { label: "Instrumentation", text: "Panels, skids and assembled lines integrating fittings, valves and tubings." },
-        { label: "Application support", text: "Selection of family, material, size, documentation and configuration." },
-        { label: "Reliability", text: "Integration with Inpro/Seal for sealing and rotating equipment support." },
+        { label: "Application engineering", text: "Materials, sizes, threads and components selected from actual operating conditions." },
+        { label: "Panels & SKIDs", text: "Fittings, valves and tubings integrated into assembled systems organized for installation." },
+        { label: "Custom projects", text: "Components and configurations developed for OEMs, integrators and special requirements." },
+        { label: "Reliability and sealing", text: "Bearing protection and shaft sealing with local support for Inpro/Seal technologies." },
       ],
+      capabilitiesTab: "Capabilities",
+      updatesTab: "Updates",
+      cta: "Talk to engineering",
+      inproCta: "Discover Inpro/Seal",
       linkedinCta: "View LinkedIn",
       post: {
         href: links.linkedin,
@@ -420,29 +484,27 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
     specs: {
       eyebrow: "Sealing technology",
-      title: "Inpro/Seal reliability for rotating equipment.",
+      titleLead: "Permanent protection.",
+      titleAccent: "Complete sealing.",
       body:
-        "Skid Power works together with Inpro/Seal to bring bearing protection and shaft sealing technologies to rotating equipment.",
+        "With Skid Power support in Brazil, Inpro/Seal technologies protect rotating equipment against contamination ingress, lubrication loss and process leakage.",
       pillars: [
-        { label: "Extend Bearing Life", text: "Permanent protection to extend bearing service life." },
-        { label: "Eliminate Leakage", text: "Sealing solutions to reduce leaks and operating cost." },
-        { label: "Application Support", text: "Technical selection for pumps, motors, mixers, turbines and industrial systems." },
-        { label: "Documentation", text: "Technical resources and guidance for safe specification." },
+        { label: "Bearing Isolators", text: "A non-contacting compound labyrinth with no wearing parts, designed to retain lubricant and block contaminants." },
+        { label: "Air Mizer Shaft Seals", text: "A non-wearing seal for powders, liquids, slurries and bulk solids that accommodates shaft movement and misalignment." },
       ],
       rows: [
-        { label: "Protection", value: "Bearing isolators" },
-        { label: "Sealing", value: "Complete shaft seals" },
-        { label: "Applications", value: "Pumps, motors, mixers and turbines" },
+        { label: "Other technologies", value: "Smart Shaft Grounding · Sentinel FBS" },
+        { label: "Applications", value: "Pumps, motors, gearboxes, mixers, conveyors and turbines" },
+        { label: "Local engineering", value: "Selection, application and support with Skid Power" },
       ],
       cta: "Talk to engineering",
-      secondary: "Inpro/Seal website",
     },
   },
 
   es: {
     nav: {
       valvula: "Inicio",
-      funcao: "Catálogos",
+      funcao: "Productos",
       linha: "Empresa",
       vantagens: "Soluciones",
       specs: "Inpro/Seal",
@@ -450,66 +512,81 @@ export const dictionary: Record<Locale, Dictionary> = {
     social: { youtube: "YouTube", linkedin: "LinkedIn", whatsapp: "WhatsApp" },
     hero: {
       eyebrow: "Brazilian Engineering for Global Industry Since 2009",
-      titleLead: "Excelencia y",
-      titleAccent: "calidad",
+      titleLead: "Ingeniería que",
+      titleBridge: "entrega",
+      titleAccent: "excelencia.",
       subtitle:
-        "Skid Power desarrolla y fabrica conexiones, válvulas y tubings en Brasil. Junto con Inpro-Seal, difundimos nuevas tecnologías de sellado para la confiabilidad industrial.",
+        "Conexiones, válvulas y tubings desarrollados y fabricados en Brasil para instrumentación, control de fluidos y confiabilidad industrial.",
       quote: "Solicitar cotización",
-      datasheet: "Catálogos / Datasheets",
+      datasheet: "Conocer productos",
       productLinks: [
         { label: "Conexiones Doble Férula", meta: "Superior sealing", image: productImages.fittings, target: "funcao", href: "/fittings" },
-        { label: "Válvulas", meta: "Bloqueo y control", image: productImages.valves, target: "funcao" },
-        { label: "Instrumentación", meta: "Montajes y skids", image: productImages.solutions, target: "vantagens" },
+        { label: "Válvulas", meta: "Bloqueo y control", image: productImages.valves, target: "funcao", href: "/valves" },
+        { label: "Paneles", meta: "Instrumentación montada", image: productImages.solutions, target: "funcao", href: "/panels" },
         { label: "Sellado Inpro/Seal", meta: "Bearing protection", image: productImages.seal, logo: productImages.inproLogo, target: "specs" },
       ],
     },
     funcao: {
       eyebrow: "Catálogos técnicos",
-      title: "Documentación técnica por familia.",
+      title: "Elija una línea de producto.",
       body:
-        "Elija una familia para abrir la documentación técnica, validar medidas y enviar una cotización con contexto al equipo de ingeniería comercial.",
+        "Acceda a las familias Skid Power para consultar productos, dimensiones y documentación técnica.",
       catalogLines: [
-        { name: "Conexiones Doble Férula", description: "Familia principal para instrumentación, sellado superior y resistencia a la vibración.", note: "Ver catálogo", href: "/fittings", image: productImages.fittings, primary: true },
-        { name: "Válvulas", description: "Bloqueo, control y aplicaciones industriales con camino directo a cotización.", note: "Ver catálogo", href: links.valveCatalog, image: productImages.valves },
-        { name: "Tubings y accesorios", description: "Tubos, adaptadores, conexiones roscadas y componentes complementarios.", note: "Ver catálogo", href: links.whatsapp, image: productImages.tubings },
-        { name: "Bridas y montajes", description: "Componentes para instrumentación, paneles y skids personalizados.", note: "Ver catálogo", href: links.whatsapp, image: productImages.flange },
+        { name: "Conexiones Doble Férula", description: "Sellado superior y resistencia a la vibración para líneas de instrumentación.", note: "Explorar conexiones", href: "/fittings", image: productImages.fittings, primary: true },
+        { name: "Conexiones Roscadas", description: "Pipe fittings por geometría, medida nominal y estándar de rosca.", note: "Explorar conexiones", href: "/pipe-fittings", image: productImages.pipeFittings },
+        { name: "Válvulas", description: "Bloqueo y control para aplicaciones industriales y de instrumentación.", note: "Explorar válvulas", href: "/valves", image: productImages.valves },
+        { name: "Tubings", description: "Tubos de instrumentación seleccionados por diámetro exterior y espesor.", note: "Configurar TU1", href: "/tubings", image: productImages.tubings },
+        { name: "Bridas", description: "Interfaces bridadas y componentes para integración de sistemas.", note: "Explorar bridas", href: "/flanges", image: productImages.flange },
+        { name: "Paneles", description: "Instrumentación montada y organizada según cada aplicación.", note: "Construir un panel", href: "/panels", image: productImages.solutions },
+        { name: "Servicios Skid Power", description: "Coingeniería, proyectos especiales y servicios industriales desarrollados bajo consulta.", note: "Explorar servicios", href: "/skid-services", image: productImages.skids },
+        { name: "Manifolds", description: "Soluciones compactas para distribución, bloqueo e instrumentación de fluidos.", note: "Consultar línea", href: "/manifolds", image: productImages.manifolds },
       ],
       quote: "Solicitar cotización",
-      catalog: "Abrir catálogo principal",
+      catalog: "Catálogos / Datasheets",
     },
     linha: {
       eyebrow: "Empresa",
-      title: "Dónde atiende Skid Power.",
+      titleLead: "Presencia",
+      titleAccent: "Skid Power.",
       body:
-        "Oficina, fábrica y hub de distribución organizados para responder con agilidad a proyectos industriales en Brasil y en el exterior.",
+        "Sede, fábrica y distribución internacional conectadas para atender proyectos industriales con agilidad.",
       mapTitle: "Abrir mapa",
       mapAction: "Abrir en Google Maps",
+      facilityLabel: "Fábrica Skid Power",
+      facilityMeta: "Jundiaí · São Paulo",
       locations: [
         { region: "São Paulo, Brazil", address: "R. Casemiro Martho, 157 - Vila Maria Luiza, Jundiaí - SP", role: "Head Office", map: maps.headOffice },
         { region: "São Paulo, Brazil", address: "Av. Pref. Luis Latorre, 4001 - Retiro, Jundiaí - SP", role: "Factory", map: maps.factory },
         { region: "New Jersey, USA", address: "66 Elmwood Av. Edison, New Jersey", role: "Distribution Hub", map: maps.newJersey },
       ],
-      clientsTitle: "Algunos clientes que operan con tecnología Skid Power",
+      salesLabel: "Correo de ventas",
+      phoneLabel: "Teléfono y WhatsApp · Brasil",
+      clientsTitle: "Empresas que operan con tecnología Skid Power",
       clients: [
         { name: "Petrobras", image: productImages.clients.petrobras },
         { name: "UFRJ", image: productImages.clients.ufrj },
         { name: "Siemens", image: productImages.clients.siemens },
         { name: "Suzano", image: productImages.clients.suzano },
         { name: "Nitrotec", image: productImages.clients.nitrotec },
-        { name: "Otros clientes", text: "+73 otros clientes" },
+        { name: "Otros clientes", text: "+421 otros clientes" },
       ],
     },
     vantagens: {
       eyebrow: "Soluciones",
-      title: "Ingeniería aplicada en campo.",
+      titleLead: "Del componente al",
+      titleAccent: "sistema.",
       body:
-        "Las soluciones Skid Power combinan producto, montaje y soporte técnico para convertir especificación en un sistema listo para operar.",
-      solutionsTitle: "Frentes de actuación",
+        "Skid Power integra ingeniería, fabricación y montaje para convertir una especificación en una solución lista para el proceso.",
       solutionRows: [
-        { label: "Instrumentación", text: "Paneles, skids y líneas montadas integrando conexiones, válvulas y tubings." },
-        { label: "Aplicación técnica", text: "Selección de familia, material, medida, documentación y configuración." },
-        { label: "Confiabilidad", text: "Integración con Inpro/Seal para sellado y equipos rotativos." },
+        { label: "Ingeniería de aplicación", text: "Selección de materiales, medidas, roscas y componentes según las condiciones reales de operación." },
+        { label: "Paneles y SKIDs", text: "Conexiones, válvulas y tubings integrados en conjuntos montados y organizados para instalación." },
+        { label: "Proyectos personalizados", text: "Componentes y configuraciones desarrollados para OEMs, integradores y necesidades especiales." },
+        { label: "Confiabilidad y sellado", text: "Protección de rodamientos y sellado de ejes con soporte local para tecnologías Inpro/Seal." },
       ],
+      capabilitiesTab: "Capacidades",
+      updatesTab: "Actualizaciones",
+      cta: "Hablar con ingeniería",
+      inproCta: "Conocer Inpro/Seal",
       linkedinCta: "Ver LinkedIn",
       post: {
         href: links.linkedin,
@@ -518,22 +595,20 @@ export const dictionary: Record<Locale, Dictionary> = {
     },
     specs: {
       eyebrow: "Tecnología de sellado",
-      title: "Confiabilidad Inpro/Seal para equipos rotativos.",
+      titleLead: "Protección permanente.",
+      titleAccent: "Sellado completo.",
       body:
-        "Skid Power trabaja junto con Inpro/Seal para difundir tecnologías de protección de rodamientos y sellado de ejes en equipos rotativos.",
+        "Con soporte de Skid Power en Brasil, las tecnologías Inpro/Seal protegen equipos rotativos contra contaminación, pérdida de lubricación y fugas de proceso.",
       pillars: [
-        { label: "Extend Bearing Life", text: "Protección permanente para ampliar la vida útil de rodamientos." },
-        { label: "Eliminate Leakage", text: "Soluciones de sellado para reducir fugas y costo operativo." },
-        { label: "Application Support", text: "Selección técnica para bombas, motores, mezcladores, turbinas y sistemas industriales." },
-        { label: "Documentation", text: "Recursos técnicos y orientación para especificación segura." },
+        { label: "Bearing Isolators", text: "Laberinto compuesto sin contacto ni piezas de desgaste, diseñado para retener lubricante y bloquear contaminantes." },
+        { label: "Air Mizer Shaft Seals", text: "Sellado sin desgaste para polvos, líquidos, lodos y sólidos que admite movimiento y desalineación del eje." },
       ],
       rows: [
-        { label: "Protección", value: "Bearing isolators" },
-        { label: "Sellado", value: "Complete shaft seals" },
-        { label: "Aplicaciones", value: "Bombas, motores, mezcladores y turbinas" },
+        { label: "Otras tecnologías", value: "Smart Shaft Grounding · Sentinel FBS" },
+        { label: "Aplicaciones", value: "Bombas, motores, reductores, mezcladores, transportadores y turbinas" },
+        { label: "Ingeniería local", value: "Selección, aplicación y soporte con Skid Power" },
       ],
       cta: "Hablar con ingeniería",
-      secondary: "Sitio Inpro/Seal",
     },
   },
 };

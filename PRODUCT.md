@@ -9,9 +9,13 @@ aparência de e-commerce.
 A plataforma organiza as linhas:
 
 - conexões dupla anilha;
+- conexões roscadas;
 - válvulas;
-- tubings e acessórios;
-- instrumentação, skids e montagens;
+- tubings;
+- flanges;
+- painéis de instrumentação;
+- serviços SKID;
+- manifolds;
 - selagem e confiabilidade Inpro/Seal.
 
 ## Público
@@ -30,11 +34,70 @@ A home é fixa, sem scroll tradicional.
 
 Slides atuais:
 
-1. `Início` - promessa de marca, atalhos visuais para as principais famílias e CTAs para orçamento ou catálogos/datasheets.
-2. `Catálogos` - hub compacto das linhas de produto, com dupla anilha em primeiro plano e demais famílias organizadas para especificação.
-3. `Empresa` - endereços em linhas fortes, botões individuais para Google Maps e régua de clientes com Petrobras, UFRJ, Siemens, Suzano, Nitrotec e `+73 outros clientes`.
-4. `Soluções` - frentes de atuação compactas, engenharia aplicada e feed Elfsight com o último post público da Skid Power no LinkedIn.
-5. `Inpro/Seal` - conteúdo rico de selagem e confiabilidade dentro da própria experiência principal, sem rota separada.
+1. `Início` - tese editorial “Engenharia que entrega excelência.” em duas linhas semânticas, CTA de orçamento, acesso secundário a Produtos e uma régua de clientes com presença; não repete cards de famílias nem credenciais redundantes.
+2. `Produtos` - abre um painel de catálogos técnicos com oito linhas: dupla anilha, conexões roscadas, válvulas, tubings, flanges, painéis, serviços SKID e manifolds.
+3. `Empresa` - título em uma linha, fotografia arquitetônica ampliada com a marca da fachada preservada, endereços em linhas fortes e botões individuais para Google Maps.
+4. `Soluções` - capacidades de engenharia, Painéis e SKIDs, projetos customizados e confiabilidade como vista principal; o feed Elfsight fica em uma vista interna de Atualizações.
+5. `Inpro/Seal` - proteção permanente de rolamentos, vedação completa de eixos, aplicações e suporte local dentro da própria experiência principal, sem rota ou link externo.
+
+O nav coloca `Produtos` imediatamente após `Início`. Hover abre o dropdown com
+as mesmas famílias da tela e uma área transparente contínua mantém o painel
+aberto durante o deslocamento do cursor; o clique principal fecha o dropdown e
+troca para o painel `Catálogos técnicos`. Não existe uma rota institucional
+`/products`.
+
+`/panels` apresenta a frente de painéis de instrumentação em três estados:
+visão geral, construtor de briefing e biblioteca de Planos API. A biblioteca
+organiza os 26 planos de referência em categorias e usa resumos e fluxos
+funcionais próprios. O briefing organiza aplicação, referência inicial de
+plano, variáveis, montagem e material antes do contato com a engenharia.
+Referências de plano nunca devem ser tratadas como conformidade automática.
+
+`/skid-services` é uma frente independente para coengenharia, projetos especiais
+e serviços industriais sob consulta. A conversa de projeto permanece ampla; os
+serviços documentados aparecem como itens próprios de catálogo. O primeiro é
+`Corte de tubo`, apresentado com o banner e o ícone fornecidos pela Skid Power e
+adicionado à Lista de cotação como serviço, sem material ou sistema de medida
+artificiais.
+
+A visão geral de Painéis oferece três caminhos diretos e equivalentes:
+`Construir meu painel`, `Ver Planos API` e `Falar com engenharia`.
+
+## Linhas Técnicas Adicionais
+
+- `/tubings` configura o tubing `TU1` a partir das tabelas publicadas de OD,
+  espessura e pressão. Polegada é o estado inicial e cada combinação válida pode
+  entrar na mesma Lista de cotação.
+- TU1 é fornecido em barras completas de 6 m. A equivalência aparece no
+  configurador, no código resolvido, na linha da Lista de cotação e no e-mail.
+- TU1 é apresentado como tubing ASTM A269. O grau exato do aço e os certificados
+  são confirmados na proposta; o site não transforma a norma em uma promessa de
+  material não documentada.
+- `/flanges` é o hub dedicado da linha e contém, nesta fase, o flange F300.
+  `/flanges/f300` reutiliza a ficha técnica canônica e retorna ao catálogo de
+  flanges.
+- `/manifolds` estabelece a futura linha de catálogo, com contato técnico e
+  solicitação de especificação, sem publicar geometrias ou dimensões provisórias.
+
+O filme persistente à direita alterna entre `public/assets/background.mp4` no
+tema claro e `public/assets/background_black.mp4` no tema escuro. Ambos ocupam o
+palco sem controles ou overlay, rodam em loop nativo contínuo e fixam
+`playbackRate = 0.8` nos dois temas. A troca mantém o master anterior visível até o próximo
+estar pronto, evitando um quadro vazio. O master 16:9 ocupa a placa inteira por
+trás da navegação transparente e é revelado progressivamente a partir da metade
+esquerda.
+
+## Temas
+
+- Claro e escuro são expressões completas da mesma identidade.
+- A preferência acompanha o visitante em `localStorage` e respeita o tema do
+  sistema na primeira visita.
+- O tema escuro usa o master preto, `logo_branco.png`, superfícies carbono e o
+  selo ISO convertido para branco.
+- O dourado metálico é mais saturado nos dois temas e permanece restrito a
+  ênfases, estados ativos e ações importantes.
+- O seletor de tema aparece tanto no cabeçalho institucional quanto nas rotas
+  técnicas.
 
 ## Conversão
 
@@ -148,7 +211,7 @@ páginas A4, conteúdo localizado, renders selecionados e a cópia legada em por
 ## Lista De Cotação
 
 - Itens ficam em `localStorage`; dados pessoais ficam em `sessionStorage`.
-- Linhas iguais agregam por variante, padrão NPT/BSP quando aplicável e material.
+- Linhas iguais agregam por variante, padrão NPT/BSP/BSPT quando aplicável e material.
 - Quantidade válida: 1 a 9.999; limite de 50 linhas.
 - A interface usa documento/lista de cotação, nunca carrinho.
 - O corpo da mensagem é composto por campos estruturados, sem textarea livre.
@@ -157,12 +220,59 @@ páginas A4, conteúdo localizado, renders selecionados e a cópia legada em por
 - Sem credenciais ou em falha, o rascunho é preservado e há fallback `mailto:`.
 - Um envio bem-sucedido não apaga a lista sem confirmação.
 
+## Catálogo De Conexões Roscadas
+
+- `/pipe-fittings` organiza 19 códigos K em sete famílias: cotovelos, tees,
+  cruzetas, luvas e adaptadores, niples, tampões e conexões para mangueira.
+- `/pipe-fittings/[slug]` reutiliza a bancada técnica da dupla anilha sem
+  confundir os dois sistemas de produto.
+- Cada ficha possui Visão geral, Dimensões, Pressão e Especificação, comparador
+  produto/desenho, configuração, adição direta à cotação e relacionados.
+- O seletor abre em Polegada. A visualização Milímetro altera somente as cotas
+  físicas; o tamanho nominal NPT/BSPT permanece em polegada.
+- SKUs exibem o código K seguido das medidas nominais reais, como
+  `K110-1/8 X 1/16 NPT`, nunca o sufixo numérico interno do catálogo-fonte.
+- Fotografias pretas são exclusivas de cards e relacionados. Produto claro e
+  desenho técnico registrado formam o splitter.
+- Pressões são referências publicadas no catálogo atual, sempre acompanhadas
+  da regra do componente de menor capacidade.
+- Materiais da família roscada são Inox 316L, Latão e material especial sob
+  consulta. As opções próprias de dupla anilha permanecem separadas.
+- K119 e K123 usam como fonte dimensional canônica as páginas correspondentes
+  do catálogo geral Skid Power, pois as fichas individuais entregues repetem
+  tabelas de outros códigos.
+
+## Catálogo De Válvulas
+
+- `/valves` organiza quatro famílias comerciais: Retenção S400, Agulha S99,
+  Esfera S6800 e Esfera S710.
+- `/valves/[slug]` publica doze modelos físicos: S400, S400F, S400M, S99,
+  S99F, S6800, S6800A, S6800F, S6803, S6803F, S710 e S710F.
+- Cada ficha possui Visão geral, Dimensões, Construção e Pressão, além do
+  splitter produto/desenho, configuração, ação direta por linha e válvulas
+  relacionadas.
+- Fotografias `black.png` pertencem ao hub e à régua relacionada. Imagens
+  `product.png` e `drawing.png` formam o splitter e preservam o registro técnico
+  fornecido para cada modelo.
+- Polegada é o estado inicial. Modelos dupla anilha oferecem os sistemas
+  publicados pela fonte; nesta versão, todos os modelos roscados de válvula usam
+  NPT como padrão fixo e não exibem opções BSP/BSPT.
+- As tabelas dimensionais preservam os valores dos catálogos e planilhas das
+  pastas de cada família. Colunas exclusivamente métricas, como `D × E` da
+  S6800, não são duplicadas artificialmente como polegada.
+- Perfis de pressão são apresentados com a temperatura e o material de
+  referência da fonte. A pressão publicada também aparece no configurador e muda
+  com a variante quando a tabela é dependente do tamanho; o mesmo valor segue
+  para a Lista de cotação.
+- Válvulas entram na mesma Lista de cotação, com variante, material, padrão de
+  rosca e quantidade resolvidos novamente no servidor.
+
 ## Integrações Planejadas
 
 - Google Maps fica como ação direta em cada endereço; não há mapa embutido nesta fase.
-- LinkedIn usa o widget Elfsight `elfsight-app-4256be33-2d83-4918-b5c6-58d0b1566736`, carregado apenas na aba `Soluções`.
-- As logos de clientes ficam em `public/marcas` e devem aparecer como régua/carrossel em uma única linha, sem borda nos logos.
-- O selo ISO 9001 usa `public/assets/iso9001.svg`, sem moldura ou card adicional, fixo no lugar do antigo contador `01 / 05` apenas na home institucional.
+- LinkedIn usa o widget Elfsight `elfsight-app-4256be33-2d83-4918-b5c6-58d0b1566736`, carregado apenas na vista `Atualizações` dentro de `Soluções`; ele nunca domina a vista inicial.
+- As logos de clientes ficam em `public/marcas` e aparecem na Início sem cards: uma régua contínua no desktop e uma grade 3 × 2 no mobile. O `+421` permanece um dado tipográfico integrado.
+- O selo ISO 9001 usa `public/assets/iso9001.png`, sem moldura ou card adicional, fixo no lugar do antigo contador `01 / 05` apenas na home institucional; no tema escuro ele é apresentado em branco.
 
 ## Posicionamento
 

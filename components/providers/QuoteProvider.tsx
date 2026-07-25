@@ -1,12 +1,18 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { getVariantById, type ThreadStandard } from "@/lib/fittings-catalog";
+import type { ThreadStandard } from "@/lib/fittings-catalog";
 import {
   DEFAULT_FITTING_MATERIAL,
   isFittingMaterial,
   type FittingMaterial,
 } from "@/lib/fittings-materials";
+import {
+  getQuoteVariantById,
+  getQuoteVariantProductCode,
+  quoteVariantRequiresThread,
+  quoteVariantSupportsMaterial,
+} from "@/lib/quote-catalog";
 import type { QuoteItem } from "@/lib/quote-types";
 
 const STORAGE_KEY = "skidpower-quote-items";
@@ -50,18 +56,27 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
         for (const value of parsed) {
           if (!value || typeof value !== "object") continue;
           const item = value as Record<string, unknown>;
-          const variant = typeof item.variantId === "string" ? getVariantById(item.variantId) : undefined;
+          const resolved = typeof item.variantId === "string"
+            ? getQuoteVariantById(item.variantId)
+            : undefined;
           if (
             typeof item.productCode !== "string" ||
             typeof item.variantId !== "string" ||
-            !variant ||
-            (item.threadStandard !== undefined && item.threadStandard !== "NPT" && item.threadStandard !== "BSP")
+            !resolved ||
+            getQuoteVariantProductCode(resolved) !== item.productCode.toUpperCase() ||
+            (
+              item.threadStandard !== undefined &&
+              item.threadStandard !== "NPT" &&
+              item.threadStandard !== "BSP" &&
+              item.threadStandard !== "BSPT"
+            )
           ) continue;
 
-          const material = isFittingMaterial(item.material)
+          const material = isFittingMaterial(item.material) &&
+            quoteVariantSupportsMaterial(resolved, item.material)
             ? item.material
             : DEFAULT_FITTING_MATERIAL;
-          const threadStandard = variant.threadSize
+          const threadStandard = quoteVariantRequiresThread(resolved)
             ? (item.threadStandard as ThreadStandard | undefined) ?? "NPT"
             : undefined;
           const lineId = `${item.variantId}:${threadStandard ?? "none"}:${material}`;

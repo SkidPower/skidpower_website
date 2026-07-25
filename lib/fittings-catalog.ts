@@ -11,7 +11,7 @@ export type FittingFamilyId =
   | "components";
 
 export type VariantSystem = "metric" | "imperial";
-export type ThreadStandard = "NPT" | "BSP";
+export type ThreadStandard = "NPT" | "BSP" | "BSPT";
 export type FittingConnectionType = "od" | "od-reducing" | "threaded" | "weld" | "flange";
 
 export interface FittingFamily {

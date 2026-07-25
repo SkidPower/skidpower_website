@@ -1,40 +1,111 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTheme, type Theme } from "@/components/providers/ThemeProvider";
+
+const playbackRateFor = (_videoTheme: Theme) => 0.8;
 
 export default function VideoStage() {
-  const ref = useRef<HTMLVideoElement>(null);
+  const { theme } = useTheme();
+  const lightRef = useRef<HTMLVideoElement>(null);
+  const darkRef = useRef<HTMLVideoElement>(null);
+  const [visibleTheme, setVisibleTheme] = useState<Theme>(theme);
 
   useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
+    const videos = [lightRef.current, darkRef.current].filter(
+      (video): video is HTMLVideoElement => Boolean(video),
+    );
+    const applyRate = (video: HTMLVideoElement) => {
+      const expectedRate =
+        video === lightRef.current ? playbackRateFor("light") : playbackRateFor("dark");
+      if (video.defaultPlaybackRate !== expectedRate) video.defaultPlaybackRate = expectedRate;
+      if (video.playbackRate !== expectedRate) video.playbackRate = expectedRate;
+    };
+    const enforceRate = (event: Event) => applyRate(event.currentTarget as HTMLVideoElement);
+    const rateEvents = ["canplay", "loadedmetadata", "play", "ratechange"] as const;
 
-    v.muted = true;
-    const tryPlay = () => v.play().catch(() => undefined);
+    videos.forEach((video) => {
+      video.muted = true;
+      applyRate(video);
+      rateEvents.forEach((eventName) => video.addEventListener(eventName, enforceRate));
+    });
 
-    if (v.readyState >= 2) tryPlay();
-    else v.addEventListener("canplay", tryPlay, { once: true });
-
-    return () => v.removeEventListener("canplay", tryPlay);
+    return () =>
+      videos.forEach((video) =>
+        rateEvents.forEach((eventName) => video.removeEventListener(eventName, enforceRate)),
+      );
   }, []);
 
+  useEffect(() => {
+    const target = theme === "dark" ? darkRef.current : lightRef.current;
+    const previous = theme === "dark" ? lightRef.current : darkRef.current;
+    if (!target) return;
+
+    let pauseTimer: number | undefined;
+    let rateGuard: number | undefined;
+    const reveal = () => {
+      const expectedRate = playbackRateFor(theme);
+      target.defaultPlaybackRate = expectedRate;
+      target.playbackRate = expectedRate;
+      target
+        .play()
+        .then(() => {
+          target.defaultPlaybackRate = expectedRate;
+          target.playbackRate = expectedRate;
+          rateGuard = window.setInterval(() => {
+            target.defaultPlaybackRate = expectedRate;
+            target.playbackRate = expectedRate;
+          }, 250);
+          setVisibleTheme(theme);
+          pauseTimer = window.setTimeout(() => previous?.pause(), 520);
+        })
+        .catch(() => setVisibleTheme(theme));
+    };
+
+    if (target.readyState >= 2) {
+      reveal();
+    } else {
+      target.addEventListener("canplay", reveal, { once: true });
+      target.load();
+    }
+
+    return () => {
+      target.removeEventListener("canplay", reveal);
+      if (pauseTimer) window.clearTimeout(pauseTimer);
+      if (rateGuard) window.clearInterval(rateGuard);
+    };
+  }, [theme]);
+
   return (
-    <div className="pointer-events-none relative h-full w-full">
-      <video
-        ref={ref}
-        className="absolute right-[-6%] top-1/2 h-auto w-[140%] max-w-none -translate-y-1/2 sm:w-[132%] lg:right-[-11%] lg:w-[138%] xl:right-[-9%] xl:w-[131%]"
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        poster="/valve-poster.jpg"
-        disablePictureInPicture
-        controls={false}
-      >
-        <source src="/valve-loop.webm" type="video/webm" />
-        <source src="/valve-loop.mp4" type="video/mp4" />
-      </video>
+    <div className="home-video-frame pointer-events-none overflow-hidden bg-surface-card">
+      {(["light", "dark"] as const).map((videoTheme) => (
+        <video
+          key={videoTheme}
+          ref={videoTheme === "light" ? lightRef : darkRef}
+          className={`home-background-video absolute inset-0 h-full w-full select-none object-contain transition-opacity duration-500 ${
+            visibleTheme === videoTheme ? "opacity-100" : "opacity-0"
+          }`}
+          autoPlay={theme === videoTheme}
+          loop
+          muted
+          playsInline
+          preload={theme === videoTheme ? "auto" : "metadata"}
+          disablePictureInPicture
+          controls={false}
+          controlsList="nodownload noplaybackrate noremoteplayback"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <source
+            src={
+              videoTheme === "dark"
+                ? "/assets/background_black.mp4"
+                : "/assets/background.mp4"
+            }
+            type="video/mp4"
+          />
+        </video>
+      ))}
     </div>
   );
 }

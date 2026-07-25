@@ -74,7 +74,6 @@ export default function FittingsHub() {
   const linkedProduct = requestedProduct ? getProductByCode(requestedProduct) : undefined;
   const initialFamily = linkedProduct?.family ?? getFamily(searchParams.get("family")).id;
   const [activeFamily, setActiveFamily] = useState<FittingFamilyId>(initialFamily);
-  const [selectedCode, setSelectedCode] = useState(linkedProduct?.code ?? "S68");
   const [mobilePage, setMobilePage] = useState(0);
   const wheelLock = useRef(false);
   const touchStart = useRef<number | null>(null);
@@ -86,12 +85,12 @@ export default function FittingsHub() {
   const pageCount = Math.max(1, Math.ceil(products.length / 4));
   const mobileProducts = products.slice(mobilePage * 4, mobilePage * 4 + 4);
   const activeFamilyData = getFamily(activeFamily);
+  const desktopRows = Math.max(1, Math.ceil(products.length / 5));
 
   const selectFamily = useCallback(
     (family: FittingFamilyId, product?: string) => {
       setActiveFamily(family);
       setMobilePage(0);
-      if (product) setSelectedCode(product.toUpperCase());
       const params = new URLSearchParams();
       params.set("family", family);
       if (product) params.set("product", product.toLowerCase());
@@ -131,7 +130,7 @@ export default function FittingsHub() {
   return (
     <SiteShell>
       <div
-        className="flex h-full min-h-0 flex-col px-5 pb-5 pt-5 sm:px-9 sm:pb-7 sm:pt-7 lg:px-12"
+        className="technical-hub-page flex h-full min-h-0 flex-col px-5 pb-5 pt-5 sm:px-9 sm:pb-7 sm:pt-7 lg:px-12"
         onWheel={onWheel}
         onTouchStart={(event) => {
           if ((event.target as HTMLElement).closest("[data-wheel-lock], input, select, button, a")) {
@@ -147,15 +146,15 @@ export default function FittingsHub() {
           touchStart.current = null;
         }}
       >
-        <div className="flex shrink-0 items-end justify-between gap-6">
+        <div className="technical-hub-heading flex shrink-0 items-end justify-between gap-6">
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-deep sm:text-[11px]">
               {c.eyebrow}
             </p>
-            <h1 className="mt-2 text-3xl font-bold leading-none text-ink sm:text-4xl lg:text-[42px]">
+            <h1 className="technical-hub-title mt-2 text-3xl font-bold leading-none text-ink sm:text-4xl lg:text-[42px]">
               {c.title}
             </h1>
-            <p className="mt-2 hidden max-w-2xl text-sm text-ink-soft sm:block">{c.body}</p>
+            <p className="technical-hub-intro mt-2 hidden max-w-2xl text-sm text-ink-soft sm:block">{c.body}</p>
           </div>
           <a
             href={fittingsCatalogPdf(locale)}
@@ -168,7 +167,7 @@ export default function FittingsHub() {
           </a>
         </div>
 
-        <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4 lg:mt-6 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)]">
+        <div className="technical-hub-layout mt-4 flex min-h-0 flex-1 flex-col gap-4 lg:mt-6 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)]">
           <aside className="hidden min-h-0 border-r border-line pr-5 lg:flex lg:flex-col">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-ink-faint">
               {c.families}
@@ -182,8 +181,8 @@ export default function FittingsHub() {
                     key={family.id}
                     type="button"
                     onClick={() => selectFamily(family.id)}
-                    className={`group grid w-full grid-cols-[24px_1fr_auto] items-center gap-2 rounded-md px-2 py-2.5 text-left transition-colors ${
-                      active ? "bg-ink text-white" : "text-ink-soft hover:bg-surface hover:text-ink"
+                    className={`technical-hub-family-button group grid w-full grid-cols-[24px_1fr_auto] items-center gap-2 rounded-md px-2 py-2.5 text-left transition-colors ${
+                      active ? "bg-strong text-white" : "text-ink-soft hover:bg-surface hover:text-ink"
                     }`}
                   >
                     <span className={`text-[10px] font-bold ${active ? "text-gold-bright" : "text-ink-faint"}`}>
@@ -197,7 +196,7 @@ export default function FittingsHub() {
                 );
               })}
             </div>
-            <p className="mt-auto pr-3 text-xs leading-relaxed text-ink-faint">
+            <p className="technical-hub-description mt-auto pr-3 text-xs leading-relaxed text-ink-faint">
               {activeFamilyData.description[locale]}
             </p>
           </aside>
@@ -211,8 +210,8 @@ export default function FittingsHub() {
                   onClick={() => selectFamily(family.id)}
                   className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold ${
                     family.id === activeFamily
-                      ? "bg-ink text-white"
-                      : "border border-line bg-white text-ink-soft"
+                      ? "bg-strong text-white"
+                      : "border border-line bg-surface-card text-ink-soft"
                   }`}
                 >
                   {family.label[locale]}
@@ -220,7 +219,7 @@ export default function FittingsHub() {
               ))}
             </div>
 
-            <div className="mt-3 flex shrink-0 items-center justify-between lg:mt-0">
+            <div className="technical-hub-family-heading mt-3 flex shrink-0 items-center justify-between lg:mt-0">
               <div>
                 <h2 className="text-lg font-bold text-ink sm:text-xl">{activeFamilyData.label[locale]}</h2>
                 <p className="mt-0.5 text-xs text-ink-faint lg:hidden">
@@ -232,7 +231,7 @@ export default function FittingsHub() {
               </span>
             </div>
 
-            <div className="relative mt-3 min-h-0 flex-1">
+            <div className="technical-hub-cards relative mt-3 min-h-0 flex-1">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeFamily}
@@ -240,7 +239,10 @@ export default function FittingsHub() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="hidden h-full grid-cols-5 auto-rows-max content-start items-start gap-2.5 lg:grid"
+                  className="technical-hub-card-grid hidden h-full grid-cols-5 content-start items-start gap-2.5 lg:grid"
+                  style={{
+                    gridTemplateRows: `repeat(${desktopRows}, minmax(0, 1fr))`,
+                  }}
                 >
                   {products.map((item, index) => (
                     <ProductCard
@@ -248,8 +250,8 @@ export default function FittingsHub() {
                       item={item}
                       locale={locale}
                       copy={c}
-                      selected={selectedCode === item.code}
                       index={index}
+                      fitHeight={desktopRows > 1}
                       onSelect={() => selectFamily(item.family, item.code)}
                     />
                   ))}
@@ -271,7 +273,6 @@ export default function FittingsHub() {
                       item={item}
                       locale={locale}
                       copy={c}
-                      selected={selectedCode === item.code}
                       index={index}
                       onSelect={() => selectFamily(item.family, item.code)}
                     />
@@ -314,15 +315,15 @@ function ProductCard({
   item,
   locale,
   copy: c,
-  selected,
   index,
+  fitHeight = false,
   onSelect,
 }: {
   item: (typeof FITTING_PRODUCTS)[number];
   locale: "pt" | "en" | "es";
   copy: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"];
-  selected: boolean;
   index: number;
+  fitHeight?: boolean;
   onSelect: () => void;
 }) {
   const content = (
@@ -330,9 +331,7 @@ function ProductCard({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: index * 0.025 }}
-      className={`group absolute inset-0 block overflow-hidden rounded-md border bg-ink text-left transition-colors ${
-        selected ? "border-gold" : "border-line hover:border-ink/25"
-      }`}
+      className="group absolute inset-0 block overflow-hidden rounded-md border border-line bg-strong text-left transition-colors hover:border-ink/25"
     >
       <Image
         src={item.image}
@@ -343,11 +342,11 @@ function ProductCard({
       />
       <span className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/15 to-black/0" />
       {item.imageProvisional && (
-        <span className="absolute right-2 top-2 rounded-sm bg-white/90 px-1.5 py-1 text-[7px] font-bold uppercase tracking-[0.08em] text-ink-faint backdrop-blur sm:text-[8px]">
+        <span className="absolute right-2 top-2 rounded-sm bg-surface-card/90 px-1.5 py-1 text-[7px] font-bold uppercase tracking-[0.08em] text-ink-faint backdrop-blur sm:text-[8px]">
           {c.temporary}
         </span>
       )}
-      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-3.5">
+      <span className="technical-hub-card-content absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-3.5">
         <span className="min-w-0">
           <span className="flex flex-wrap items-baseline gap-x-1.5 text-sm font-extrabold leading-tight sm:text-[15px]">
             <span className="font-mono text-gold-bright">{item.code}</span>
@@ -366,7 +365,9 @@ function ProductCard({
     return (
       <Link
         href={`/fittings/${item.slug}`}
-        className="relative block aspect-square min-h-0 w-full"
+        className={`technical-hub-card relative block min-h-0 w-full ${
+          fitHeight ? "h-full" : "aspect-square"
+        }`}
         data-product-card
         onClick={onSelect}
       >
@@ -378,7 +379,9 @@ function ProductCard({
   return (
     <button
       type="button"
-      className="relative block aspect-square min-h-0 w-full"
+      className={`technical-hub-card relative block min-h-0 w-full ${
+        fitHeight ? "h-full" : "aspect-square"
+      }`}
       data-product-card
       onClick={onSelect}
       aria-label={`${item.code} - ${c.soon}`}

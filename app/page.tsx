@@ -11,7 +11,7 @@ import type { SlideId } from "@/lib/i18n";
 const ORDER: SlideId[] = ["hero", "funcao", "linha", "vantagens", "specs"];
 const HASH_BY_SLIDE: Record<SlideId, string> = {
   hero: "home",
-  funcao: "catalogs",
+  funcao: "products",
   linha: "company",
   vantagens: "solutions",
   specs: "inpro",
@@ -30,8 +30,14 @@ export default function Page() {
   }, []);
 
   useEffect(() => {
-    const hash = window.location.hash.slice(1);
-    if (SLIDE_BY_HASH[hash]) setActive(SLIDE_BY_HASH[hash]);
+    const syncFromHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (SLIDE_BY_HASH[hash]) setActive(SLIDE_BY_HASH[hash]);
+    };
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
   }, []);
 
   const go = useCallback((dir: 1 | -1) => {
@@ -57,6 +63,15 @@ export default function Page() {
 
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      const internalScroll = target?.closest<HTMLElement>("[data-internal-scroll]");
+      if (
+        internalScroll &&
+        internalScroll.scrollHeight > internalScroll.clientHeight
+      ) {
+        return;
+      }
+
       e.preventDefault();
       if (lock.current) return;
       if (Math.abs(e.deltaY) < 12) return;
@@ -74,7 +89,10 @@ export default function Page() {
 
   return (
     <main className="flex h-screen w-screen items-center justify-center overflow-hidden bg-page p-0 sm:p-3 lg:p-4">
-      <div className="relative flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl shadow-black/40 sm:rounded-[28px]">
+      <div
+        className="home-plate relative flex h-full w-full flex-col overflow-hidden bg-surface-card shadow-2xl shadow-black/40 sm:rounded-[28px]"
+        data-slide={active}
+      >
         <Header
           dict={dict}
           locale={locale}
@@ -83,8 +101,8 @@ export default function Page() {
           onLocale={setLocale}
         />
 
-        <div className="relative grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)]">
-          <section className="relative z-20 flex items-start px-6 pb-16 pt-4 sm:px-10 sm:pt-8 lg:px-12 lg:pt-10 xl:px-16">
+        <div className="home-stage-grid relative grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <section className="home-copy-stage relative z-20 flex min-h-0 items-start px-6 pb-16 pt-4 sm:px-10 sm:pt-7 lg:px-12 lg:pt-8 xl:px-16">
             <Image
               src="/marcadagua.png"
               alt=""
@@ -94,17 +112,21 @@ export default function Page() {
               priority
               className="pointer-events-none absolute bottom-0 left-0 w-[50%] max-w-[360px] select-none opacity-[0.12]"
             />
-            <div className="relative z-10 w-full">
+            <div className="relative z-10 h-full w-full">
               <Slides dict={dict} active={active} onNavigate={navigate} />
             </div>
           </section>
 
-          <section className="relative hidden lg:block">
+          <section className="home-video-stage relative hidden min-h-0 lg:block">
             <VideoStage />
           </section>
         </div>
 
-        <div className="pointer-events-none absolute bottom-6 left-6 z-20 flex items-center gap-2 sm:left-10 lg:left-12 xl:left-16">
+        <div
+          className={`pointer-events-none absolute bottom-6 left-6 z-20 items-center gap-2 sm:left-10 lg:left-12 xl:left-16 ${
+            active === "vantagens" ? "hidden" : "flex"
+          }`}
+        >
           {ORDER.map((id) => {
             const isActive = id === active;
             return (
@@ -122,13 +144,13 @@ export default function Page() {
           })}
         </div>
 
-        <div className="pointer-events-none absolute bottom-6 right-6 z-20 flex items-center">
+        <div className="pointer-events-none absolute bottom-4 right-6 z-20 flex items-center">
           <Image
-            src="/assets/iso9001.svg"
+            src="/assets/iso9001.png"
             alt="ISO 9001"
             width={112}
             height={68}
-            className="h-11 w-auto sm:h-14 lg:h-16"
+            className="iso-theme-mark h-11 w-auto object-contain sm:h-14 lg:h-16"
           />
         </div>
       </div>

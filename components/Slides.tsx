@@ -2,11 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { fittingsCatalogPdf, type CatalogLine, type ClientLogo, type Dictionary, type ProductLine, type SlideId } from "@/lib/i18n";
-import { useLocale } from "@/components/providers/LocaleProvider";
-import { ArrowRight, DownloadIcon, LinkedinIcon } from "@/components/icons";
+import { Mail, MessageCircle } from "lucide-react";
+import { type CatalogLine, type ClientLogo, type Dictionary, type SlideId } from "@/lib/i18n";
+import {
+  ArrowRight,
+  FlowIcon,
+  LinkedinIcon,
+  SealIcon,
+  ShieldIcon,
+  ValveIcon,
+} from "@/components/icons";
+import { useTheme } from "@/components/providers/ThemeProvider";
 
 interface SlidesProps {
   dict: Dictionary;
@@ -40,10 +48,10 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <motion.span
       variants={item}
-      className="mb-4 inline-flex max-w-xl items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-deep sm:text-[11px]"
+      className="mb-4 inline-flex max-w-xl items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-deep sm:text-[11px]"
     >
       <span className="h-px w-7 shrink-0 bg-gold" />
-      <span>{children}</span>
+      <span className="text-gold-text">{children}</span>
     </motion.span>
   );
 }
@@ -70,110 +78,22 @@ function Title({
 function PrimaryCta({
   href,
   children,
+  className = "",
 }: {
   href: string;
   children: React.ReactNode;
+  className?: string;
 }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-gold"
+      className={`group inline-flex items-center gap-2 rounded-full bg-strong px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-gold ${className}`}
     >
       {children}
       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
     </a>
-  );
-}
-
-function SecondaryCta({
-  href,
-  children,
-  download = false,
-}: {
-  href: string;
-  children: React.ReactNode;
-  download?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group inline-flex items-center gap-2 rounded-full border border-line bg-white/50 px-7 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:border-gold hover:text-gold"
-    >
-      {children}
-      {download ? (
-        <DownloadIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-      ) : (
-        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-      )}
-    </a>
-  );
-}
-
-function ProductTile({
-  link,
-  onNavigate,
-  featured = false,
-}: {
-  link: ProductLine;
-  onNavigate: (id: SlideId) => void;
-  featured?: boolean;
-}) {
-  const tile = (
-    <span
-      className={`group relative block h-full overflow-hidden rounded-md bg-ink px-3 py-3 text-left text-white transition-all duration-300 hover:-translate-y-0.5 sm:px-4 ${
-        featured ? "min-h-[84px] sm:min-h-[234px]" : "min-h-[70px] sm:min-h-[74px]"
-      }`}
-    >
-      <Image
-        src={link.image}
-        alt=""
-        fill
-        sizes="280px"
-        className="object-cover opacity-100 transition duration-500 group-hover:scale-[1.04]"
-      />
-      <span className="absolute inset-x-0 bottom-0 h-[78%] bg-gradient-to-t from-black/66 via-black/16 to-transparent" />
-      <span className="absolute inset-0 bg-gradient-to-r from-black/14 via-transparent to-transparent" />
-      <span className="absolute inset-x-0 bottom-0 h-px bg-gold/55" />
-
-      {link.logo && (
-        <span className="absolute right-2 top-2 z-10 rounded-sm bg-white/92 px-1.5 py-0.5">
-          <Image
-            src={link.logo}
-            alt="Inpro/Seal"
-            width={72}
-            height={18}
-            className="h-3 w-auto sm:h-3.5"
-          />
-        </span>
-      )}
-
-      <span className="relative z-10 flex h-full min-h-[46px] flex-col justify-end">
-        <span
-          className={`block max-w-[82%] font-bold leading-tight text-white ${
-            featured ? "text-[15px] sm:text-2xl" : "text-[13px] sm:text-[14px]"
-          }`}
-        >
-          {link.label}
-        </span>
-        <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.1em] text-gold-bright sm:text-[10px] sm:tracking-[0.12em]">
-          {link.meta}
-        </span>
-      </span>
-    </span>
-  );
-
-  if (link.href) {
-    return <Link href={link.href} className="block h-full">{tile}</Link>;
-  }
-
-  return (
-    <button type="button" onClick={() => onNavigate(link.target)} className="block h-full w-full">
-      {tile}
-    </button>
   );
 }
 
@@ -184,16 +104,16 @@ function HeroSlide({
   dict: Dictionary;
   onNavigate: (id: SlideId) => void;
 }) {
-  const { locale } = useLocale();
-  const [primaryProduct, ...secondaryProducts] = dict.hero.productLinks;
-
   return (
-    <>
+    <div className="home-hero-content">
       <Eyebrow>{dict.hero.eyebrow}</Eyebrow>
       <Title>
-        {dict.hero.titleLead}
+        <span className="home-hero-title-line">{dict.hero.titleLead}</span>
         <br />
-        <span className="text-gold">{dict.hero.titleAccent}</span>
+        <span className="home-hero-title-line">
+          {dict.hero.titleBridge}{" "}
+          <span className="text-gold-gradient">{dict.hero.titleAccent}</span>
+        </span>
       </Title>
       <motion.p
         variants={item}
@@ -202,102 +122,143 @@ function HeroSlide({
         {dict.hero.subtitle}
       </motion.p>
 
-      <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-3">
-        <PrimaryCta href={whatsappHref}>{dict.hero.quote}</PrimaryCta>
-        <SecondaryCta href={fittingsCatalogPdf(locale)} download>
+      <motion.div variants={item} className="home-hero-actions mt-6 flex flex-wrap items-center gap-3">
+        <PrimaryCta href={whatsappHref} className="hero-primary-cta">
+          {dict.hero.quote}
+        </PrimaryCta>
+        <button
+          type="button"
+          onClick={() => onNavigate("funcao")}
+          className="hero-products-link group inline-flex items-center gap-2 rounded-full border border-ink/20 bg-surface-card px-7 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:border-gold hover:text-gold-deep"
+        >
           {dict.hero.datasheet}
-        </SecondaryCta>
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </button>
       </motion.div>
 
-      <motion.div variants={item} className="mt-6 max-w-xl">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1.08fr_0.92fr]">
-          {primaryProduct && (
-            <ProductTile link={primaryProduct} onNavigate={onNavigate} featured />
-          )}
-          <div className="contents sm:grid sm:grid-cols-1 sm:gap-2">
-            {secondaryProducts.map((link) => (
-              <ProductTile key={link.label} link={link} onNavigate={onNavigate} />
-            ))}
-          </div>
-        </div>
+      <motion.div
+        variants={item}
+        className="home-client-proof mt-8 max-w-xl border-t border-line pt-5"
+      >
+        <p className="company-clients-title mb-3 max-w-lg text-balance font-bold leading-snug text-ink">
+          {dict.linha.clientsTitle}
+        </p>
+        <ClientRail clients={dict.linha.clients} />
       </motion.div>
-    </>
+    </div>
   );
 }
 
-function CatalogRow({ line }: { line: CatalogLine }) {
-  const external = line.href.startsWith("http") || line.href.endsWith(".pdf");
-  return (
-    <a
-      href={line.href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className="group grid grid-cols-[118px_1fr] items-center gap-3 rounded-lg bg-ink px-2 py-2 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-black sm:grid-cols-[164px_1fr_auto]"
-    >
-      <span className="relative block h-[60px] overflow-hidden rounded-md bg-white/5 sm:h-[82px]">
+function ProductFamilyCard({
+  line,
+  onNavigate,
+}: {
+  line: CatalogLine;
+  onNavigate: (id: SlideId) => void;
+}) {
+  const content = (
+    <span className="home-product-card group relative block aspect-[1.55/1] overflow-hidden rounded-md bg-strong text-left text-white sm:aspect-square">
+      <span className="absolute inset-0">
         <Image
           src={line.image}
           alt=""
           fill
-          sizes="180px"
-          className="scale-[1.24] object-cover opacity-95 transition duration-500 group-hover:scale-[1.34] group-hover:opacity-100"
+          sizes="(min-width: 1024px) 190px, 42vw"
+          className="object-cover transition duration-500 group-hover:scale-[1.045]"
         />
       </span>
-      <span className="min-w-0">
-        <span className="block text-sm font-bold leading-tight text-white">
+      <span className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-black/90 via-black/42 to-transparent" />
+      <span className="absolute inset-x-0 bottom-0 h-px bg-gold/80" />
+      <span className="absolute inset-x-0 bottom-0 z-10 p-3.5">
+        <span className="block text-[15px] font-bold leading-[1.12] text-white sm:text-base">
           {line.name}
         </span>
-        <span className="mt-1 block text-xs leading-snug text-white/68">
-          {line.description}
+        <span className="mt-1.5 block text-[9px] font-semibold uppercase tracking-[0.12em] text-gold-bright">
+          {line.note}
         </span>
       </span>
-      <span className="hidden whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-bright sm:block">
-        {line.note}
-      </span>
-    </a>
+    </span>
   );
+
+  if (line.target) {
+    return (
+      <button type="button" onClick={() => onNavigate(line.target!)} className="block w-full">
+        {content}
+      </button>
+    );
+  }
+
+  if (!line.href) return content;
+
+  const external = line.href.startsWith("http") || line.href.endsWith(".pdf");
+  if (external) {
+    return (
+      <a href={line.href} target="_blank" rel="noopener noreferrer" className="block">
+        {content}
+      </a>
+    );
+  }
+
+  return <Link href={line.href} className="block">{content}</Link>;
 }
 
-function FuncaoSlide({ dict }: { dict: Dictionary }) {
+function FuncaoSlide({
+  dict,
+  onNavigate,
+}: {
+  dict: Dictionary;
+  onNavigate: (id: SlideId) => void;
+}) {
   return (
-    <>
+    <div className="home-products-content">
       <Eyebrow>{dict.funcao.eyebrow}</Eyebrow>
       <Title compact>{dict.funcao.title}</Title>
       <motion.p
         variants={item}
-        className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-ink-soft"
+        className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-ink-soft sm:text-base"
       >
         {dict.funcao.body}
       </motion.p>
 
-      <motion.div variants={item} className="mt-6 max-w-xl space-y-2.5">
+      <motion.div variants={item} className="home-product-grid mt-5 grid max-w-[650px] grid-cols-2 gap-2.5 sm:grid-cols-4">
         {dict.funcao.catalogLines.map((line) => (
-          <CatalogRow key={line.name} line={line} />
+          <ProductFamilyCard key={line.name} line={line} onNavigate={onNavigate} />
         ))}
       </motion.div>
-    </>
+    </div>
   );
 }
 
 function ClientMark({ client }: { client: ClientLogo }) {
+  const { theme } = useTheme();
+
   if (client.image) {
+    const isPetrobras = client.name.toLowerCase() === "petrobras";
+    const source =
+      theme === "dark" && isPetrobras ? "/marcas/petrobras_white.png" : client.image;
+
     return (
-      <span className="flex h-9 w-12 shrink-0 items-center justify-center overflow-hidden sm:h-10 sm:w-16">
+      <span className="company-client-mark flex shrink-0 items-center justify-center overflow-hidden">
         <Image
-          src={client.image}
+          src={source}
           alt={client.name}
           width={170}
           height={48}
-          className="max-h-6 max-w-full object-contain sm:max-h-7"
+          className={`company-client-image max-w-full object-contain ${
+            isPetrobras ? "client-petrobras-logo" : ""
+          }`}
         />
       </span>
     );
   }
 
+  const [count, ...label] = (client.text ?? client.name).split(" ");
+
   return (
-    <span className="flex h-9 w-[68px] shrink-0 items-center justify-center rounded-md bg-ink px-2 sm:h-10 sm:w-[92px]">
-      <span className="text-center text-[8px] font-bold uppercase leading-tight tracking-[0.05em] text-white sm:text-[9px]">
-        {client.text ?? client.name}
+    <span className="company-client-more flex shrink-0 items-center gap-2 border-l border-line pl-3">
+      <strong className="text-gold-text text-lg font-bold leading-none">{count}</strong>
+      <span className="text-left text-[8px] font-bold uppercase leading-tight tracking-[0.04em] text-ink-soft">
+        {label.join(" ")}
       </span>
     </span>
   );
@@ -305,8 +266,8 @@ function ClientMark({ client }: { client: ClientLogo }) {
 
 function ClientRail({ clients }: { clients: ClientLogo[] }) {
   return (
-    <div className="max-w-xl overflow-hidden">
-      <div className="flex w-full flex-nowrap items-center gap-1.5 sm:gap-2.5">
+    <div className="company-client-rail max-w-xl overflow-hidden">
+      <div className="flex w-full flex-nowrap items-center justify-between gap-2">
         {clients.map((client) => (
           <span key={client.name}>
             <ClientMark client={client} />
@@ -340,19 +301,44 @@ function ElfsightFeed() {
 
 function LinhaSlide({ dict }: { dict: Dictionary }) {
   return (
-    <>
+    <div className="home-company-content">
       <Eyebrow>{dict.linha.eyebrow}</Eyebrow>
-      <Title compact>{dict.linha.title}</Title>
+      <Title compact>
+        <span className="whitespace-nowrap">
+          {dict.linha.titleLead}{" "}
+          <span className="text-gold-gradient">{dict.linha.titleAccent}</span>
+        </span>
+      </Title>
       <motion.p
         variants={item}
-        className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-ink-soft"
+        className="company-intro mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-ink-soft sm:text-base"
       >
         {dict.linha.body}
       </motion.p>
 
+      <motion.figure
+        variants={item}
+        className="company-facade-stage relative mt-3 max-w-2xl overflow-hidden rounded-md bg-strong"
+      >
+        <Image
+          src="/assets/fachada_skid.png"
+          alt={dict.linha.facilityLabel}
+          fill
+          sizes="(min-width: 1024px) 700px, 90vw"
+          className="company-facade-image object-cover"
+        />
+        <span className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/72 via-black/16 to-transparent" />
+        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-4 py-3 text-white">
+          <span className="text-sm font-bold">{dict.linha.facilityLabel}</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-white/80">
+            {dict.linha.facilityMeta}
+          </span>
+        </figcaption>
+      </motion.figure>
+
       <motion.div
         variants={item}
-        className="mt-6 max-w-xl divide-y divide-line border-y border-line"
+        className="company-address-list mt-3 max-w-2xl divide-y divide-line border-y border-line"
       >
         {dict.linha.locations.map((location) => (
           <div
@@ -364,7 +350,7 @@ function LinhaSlide({ dict }: { dict: Dictionary }) {
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-deep">
                   {location.region}
                 </p>
-                <span className="rounded-full bg-ink px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.06em] text-white">
+                <span className="rounded-full bg-strong px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.06em] text-white">
                   {location.role}
                 </span>
               </div>
@@ -376,7 +362,7 @@ function LinhaSlide({ dict }: { dict: Dictionary }) {
               href={location.map.replace("&output=embed", "")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-ink transition-all duration-200 hover:border-gold hover:text-gold"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface-card px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-ink transition-all duration-200 hover:border-gold hover:text-gold-deep"
             >
               {dict.linha.mapTitle}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -385,73 +371,179 @@ function LinhaSlide({ dict }: { dict: Dictionary }) {
         ))}
       </motion.div>
 
-      <motion.div variants={item} className="mt-5 max-w-xl">
-        <p className="mb-3 max-w-md text-xs font-bold leading-snug text-ink sm:text-sm">
-          {dict.linha.clientsTitle}
-        </p>
-        <ClientRail clients={dict.linha.clients} />
+      <motion.div
+        variants={item}
+        className="company-contact-strip mt-2 grid max-w-2xl grid-cols-1 border-b border-line sm:grid-cols-2 sm:divide-x sm:divide-line"
+      >
+        <a
+          href="mailto:vendas@skidpower.com"
+          className="group flex min-w-0 items-center gap-3 py-3 sm:pr-6"
+        >
+          <Mail className="h-4 w-4 shrink-0 text-gold-deep" strokeWidth={1.8} />
+          <span className="min-w-0">
+            <span className="block text-[9px] font-bold uppercase tracking-[0.1em] text-ink-faint">
+              {dict.linha.salesLabel}
+            </span>
+            <span className="mt-0.5 block truncate text-[13px] font-bold text-ink transition-colors group-hover:text-gold-deep">
+              vendas@skidpower.com
+            </span>
+          </span>
+        </a>
+        <a
+          href="https://wa.me/551145222237"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex min-w-0 items-center gap-3 border-t border-line py-3 sm:border-t-0 sm:pl-6"
+        >
+          <MessageCircle className="h-4 w-4 shrink-0 text-gold-deep" strokeWidth={1.8} />
+          <span className="min-w-0">
+            <span className="block text-[9px] font-bold uppercase tracking-[0.1em] text-ink-faint">
+              {dict.linha.phoneLabel}
+            </span>
+            <span className="mt-0.5 block text-[13px] font-bold text-ink transition-colors group-hover:text-gold-deep">
+              +55 (11) 4522-2237
+            </span>
+          </span>
+        </a>
       </motion.div>
-    </>
+    </div>
   );
 }
 
-function VantagensSlide({ dict }: { dict: Dictionary }) {
+const solutionIcons = [FlowIcon, ValveIcon, ShieldIcon, SealIcon];
+
+function VantagensSlide({
+  dict,
+  onNavigate,
+}: {
+  dict: Dictionary;
+  onNavigate: (id: SlideId) => void;
+}) {
+  const [view, setView] = useState<"capabilities" | "updates">("capabilities");
+
   return (
-    <>
+    <div className="home-solutions-content">
       <Eyebrow>{dict.vantagens.eyebrow}</Eyebrow>
-      <Title compact>{dict.vantagens.title}</Title>
+      <Title compact>
+        {dict.vantagens.titleLead}{" "}
+        <span className="text-gold-gradient">{dict.vantagens.titleAccent}</span>
+      </Title>
       <motion.p
         variants={item}
-        className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-ink-soft"
+        className="solutions-intro mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-ink-soft sm:text-base"
       >
         {dict.vantagens.body}
       </motion.p>
 
       <motion.div
         variants={item}
-        className="mt-5 max-w-xl"
+        className="solutions-actions mt-5 flex flex-wrap items-center justify-start gap-3"
       >
-        <div className="hidden items-center gap-3 border-y border-line py-3 sm:flex">
-          {dict.vantagens.solutionRows.map((row) => (
-            <span
-              key={row.label}
-              className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-ink"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              {row.label}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-3">
-          <div className="flex items-center justify-between gap-4 border-b border-line pb-2">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-deep">
-              {dict.vantagens.post.meta}
-            </p>
-            <a
-              href={dict.vantagens.post.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-gold"
-            >
-              {dict.vantagens.linkedinCta}
-              <LinkedinIcon className="h-4 w-4 shrink-0" />
-            </a>
-          </div>
-
-          <div className="mt-3 h-[246px] overflow-hidden bg-white sm:h-[302px] xl:h-[318px]">
-            <ElfsightFeed />
-          </div>
-        </div>
+        <PrimaryCta href={whatsappHref}>{dict.vantagens.cta}</PrimaryCta>
+        <button
+          type="button"
+          onClick={() => onNavigate("specs")}
+          className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface-card px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-gold hover:text-gold-deep"
+        >
+          {dict.vantagens.inproCta}
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+        </button>
       </motion.div>
-    </>
+
+      <motion.div
+        variants={item}
+        className="solutions-view-switch mt-4 inline-flex border-b border-line"
+        role="tablist"
+        aria-label={dict.vantagens.eyebrow}
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === "capabilities"}
+          onClick={() => setView("capabilities")}
+          className={view === "capabilities" ? "is-active" : ""}
+        >
+          {dict.vantagens.capabilitiesTab}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === "updates"}
+          onClick={() => setView("updates")}
+          className={view === "updates" ? "is-active" : ""}
+        >
+          {dict.vantagens.updatesTab}
+        </button>
+      </motion.div>
+
+      <AnimatePresence mode="wait" initial={false}>
+        {view === "capabilities" ? (
+          <motion.div
+            key="capabilities"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="solutions-capabilities mt-2 max-w-2xl border-y border-line"
+          >
+            {dict.vantagens.solutionRows.map((row, index) => {
+              const Icon = solutionIcons[index % solutionIcons.length];
+              return (
+                <div
+                  key={row.label}
+                  className="solution-capability-row grid grid-cols-[36px_minmax(0,1fr)] items-start gap-3 border-b border-line py-3 last:border-b-0"
+                >
+                  <Icon className="mt-0.5 h-6 w-6 text-gold-deep" />
+                  <div className="min-w-0 sm:grid sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-5">
+                    <h2 className="text-sm font-bold leading-snug text-ink">{row.label}</h2>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-soft sm:mt-0">
+                      {row.text}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </motion.div>
+        ) : (
+          <motion.div
+            key="updates"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="linkedin-feed-shell mt-3 max-w-2xl"
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-line pb-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-deep">
+                {dict.vantagens.post.meta}
+              </p>
+              <a
+                href={dict.vantagens.post.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-strong px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-gold"
+              >
+                {dict.vantagens.linkedinCta}
+                <LinkedinIcon className="h-4 w-4 shrink-0" />
+              </a>
+            </div>
+            <div
+              className="linkedin-feed-stage soft-scroll mt-2 overflow-x-hidden overflow-y-auto bg-surface-card"
+              data-internal-scroll
+            >
+              <ElfsightFeed />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
 function SpecsSlide({ dict }: { dict: Dictionary }) {
   return (
-    <>
-      <motion.div variants={item} className="mb-4">
+    <div className="home-inpro-content">
+      <motion.div variants={item} className="inpro-brand-mark mb-5">
         <Image
           src="/assets/inpro_png.png"
           alt="Inpro/Seal"
@@ -462,42 +554,47 @@ function SpecsSlide({ dict }: { dict: Dictionary }) {
       </motion.div>
       <motion.h1
         variants={item}
-        className="max-w-xl text-balance text-3xl font-bold leading-[1.04] tracking-normal text-ink sm:text-4xl xl:text-[44px]"
+        className="max-w-2xl text-balance text-3xl font-bold leading-[1.02] tracking-normal text-ink sm:text-4xl xl:text-[46px]"
       >
-        {dict.specs.title}
+        {dict.specs.titleLead}
+        <br />
+        <span className="text-gold-gradient">{dict.specs.titleAccent}</span>
       </motion.h1>
       <motion.p
         variants={item}
-        className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-ink-soft"
+        className="mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-ink-soft sm:text-base"
       >
         {dict.specs.body}
       </motion.p>
 
-      <motion.div variants={item} className="mt-5 grid max-w-xl grid-cols-2 gap-2.5">
+      <motion.div variants={item} className="inpro-action mt-5 flex flex-wrap items-center gap-3">
+        <PrimaryCta href={whatsappHref}>{dict.specs.cta}</PrimaryCta>
+      </motion.div>
+
+      <motion.div
+        variants={item}
+        className="inpro-pillars mt-5 grid max-w-2xl border-y border-line sm:grid-cols-2 sm:divide-x sm:divide-line"
+      >
         {dict.specs.pillars.map((pillar) => (
-          <div key={pillar.label} className="rounded-lg bg-white/75 p-3 ring-1 ring-line">
-            <p className="text-sm font-bold leading-tight text-ink">{pillar.label}</p>
-            <p className="mt-1 text-xs leading-snug text-ink-soft">{pillar.text}</p>
+          <div key={pillar.label} className="inpro-pillar py-4 sm:px-5 sm:first:pl-0">
+            <p className="text-base font-bold leading-tight text-ink">{pillar.label}</p>
+            <p className="mt-2 text-xs leading-relaxed text-ink-soft">{pillar.text}</p>
           </div>
         ))}
       </motion.div>
 
-      <motion.dl variants={item} className="mt-3 hidden max-w-xl flex-wrap gap-2 2xl:flex">
+      <motion.dl variants={item} className="inpro-facts mt-4 max-w-2xl divide-y divide-line">
         {dict.specs.rows.map((row) => (
-          <div key={row.label} className="rounded-full bg-surface px-3 py-1.5 ring-1 ring-line">
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-faint">
+          <div key={row.label} className="grid gap-1 py-2.5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-4">
+            <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold-deep">
               {row.label}
             </dt>
-            <dd className="text-xs font-bold leading-snug text-ink">{row.value}</dd>
+            <dd className="text-[13px] font-semibold leading-snug text-ink">{row.value}</dd>
           </div>
         ))}
       </motion.dl>
 
-      <motion.div variants={item} className="mt-4 flex flex-wrap items-center gap-3">
-        <PrimaryCta href={whatsappHref}>{dict.specs.cta}</PrimaryCta>
-        <SecondaryCta href="https://www.inpro-seal.com/en.html">{dict.specs.secondary}</SecondaryCta>
-      </motion.div>
-    </>
+    </div>
   );
 }
 

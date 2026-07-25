@@ -55,7 +55,7 @@ export default function ComparisonSlider({
         className="s68-comparison-image pointer-events-none object-contain"
       />
       <div
-        className="absolute inset-0 overflow-hidden bg-white"
+        className="absolute inset-0 overflow-hidden bg-surface-card"
         style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
       >
         <Image
@@ -80,7 +80,7 @@ export default function ComparisonSlider({
           aria-valuemax={100}
           aria-valuenow={Math.round(position)}
           tabIndex={0}
-          className="pointer-events-auto absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white outline-none ring-4 ring-white/92 transition-transform duration-200 hover:scale-105 focus-visible:ring-gold"
+          className="pointer-events-auto absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-strong text-white outline-none ring-4 ring-white/92 transition-transform duration-200 hover:scale-105 focus-visible:ring-gold"
           onKeyDown={(event) => {
             if (event.key === "ArrowLeft") setPosition((value) => Math.max(0, value - 2));
             if (event.key === "ArrowRight") setPosition((value) => Math.min(100, value + 2));

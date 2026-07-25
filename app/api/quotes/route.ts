@@ -2,8 +2,17 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
-import { formatFittingVariant, getVariantById } from "@/lib/fittings-catalog";
-import { FITTING_MATERIALS, getFittingMaterialLabel } from "@/lib/fittings-materials";
+import { getFittingMaterialLabel, QUOTE_MATERIALS } from "@/lib/fittings-materials";
+import {
+  formatQuoteQuantity,
+  formatQuoteVariant,
+  getQuoteVariantById,
+  getQuoteVariantDetails,
+  getQuoteVariantProductCode,
+  getQuoteVariantSystem,
+  quoteVariantRequiresThread,
+  quoteVariantSupportsMaterial,
+} from "@/lib/quote-catalog";
 
 export const runtime = "nodejs";
 
@@ -11,8 +20,8 @@ const itemSchema = z.object({
   lineId: z.string().max(120),
   productCode: z.string().trim().min(2).max(12),
   variantId: z.string().max(40),
-  threadStandard: z.enum(["NPT", "BSP"]).optional(),
-  material: z.enum(FITTING_MATERIALS),
+  threadStandard: z.enum(["NPT", "BSP", "BSPT"]).optional(),
+  material: z.enum(QUOTE_MATERIALS),
   quantity: z.number().int().min(1).max(9999),
 });
 
@@ -79,12 +88,28 @@ export async function POST(request: Request) {
     }
   }
 
-  const canonicalItems = items.map((item) => ({ ...item, variant: getVariantById(item.variantId) }));
-  if (canonicalItems.some((item) => !item.variant || item.variant.productCode !== item.productCode.toUpperCase())) {
+  const canonicalItems = items.map((item) => ({
+    ...item,
+    resolved: getQuoteVariantById(item.variantId),
+  }));
+  if (canonicalItems.some(
+    (item) =>
+      !item.resolved ||
+      getQuoteVariantProductCode(item.resolved) !== item.productCode.toUpperCase(),
+  )) {
     return NextResponse.json({ ok: false, error: "unknown_variant" }, { status: 400 });
   }
-  if (canonicalItems.some((item) => Boolean(item.variant?.threadSize) !== Boolean(item.threadStandard))) {
+  if (canonicalItems.some(
+    (item) =>
+      item.resolved &&
+      quoteVariantRequiresThread(item.resolved) !== Boolean(item.threadStandard),
+  )) {
     return NextResponse.json({ ok: false, error: "invalid_thread_standard" }, { status: 400 });
+  }
+  if (canonicalItems.some(
+    (item) => item.resolved && !quoteVariantSupportsMaterial(item.resolved, item.material),
+  )) {
+    return NextResponse.json({ ok: false, error: "invalid_material" }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -97,11 +122,14 @@ export async function POST(request: Request) {
   const reference = `SP-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${randomUUID().slice(0, 6).toUpperCase()}`;
   const subject = `[${reference}] Solicitação de orçamento · ${draft.company} · ${items.length} linhas`;
   const itemText = canonicalItems.map((item, index) => {
-    const variant = item.variant!;
-    const flange = variant.flangeNPS
-      ? ` | tubo OD: ${variant.tubeOD} | flange NPS: ${variant.flangeNPS} | classe: ${variant.flangeClass ?? "não informada"}`
-      : "";
-    return `${index + 1}. ${formatFittingVariant(variant, item.threadStandard)}${flange} | material: ${getFittingMaterialLabel(item.material, "pt")} | qtd. ${item.quantity} | ${variant.system}`;
+    const resolved = item.resolved!;
+    const name = formatQuoteVariant(resolved, item.threadStandard, "pt");
+    const details = getQuoteVariantDetails(resolved, "pt");
+    const quantity = formatQuoteQuantity(resolved, item.quantity, "pt");
+    if (resolved.kind === "service") {
+      return `${index + 1}. ${name} | ${details} | qtd. ${quantity}`;
+    }
+    return `${index + 1}. ${name} | ${details} | material: ${getFittingMaterialLabel(item.material, "pt")} | qtd. ${quantity} | ${getQuoteVariantSystem(resolved)}`;
   });
   const text = [
     `RFQ ${reference}`,
@@ -121,21 +149,22 @@ export async function POST(request: Request) {
   ].join("\n");
 
   const rows = canonicalItems.map((item) => {
-    const variant = item.variant!;
-    const tube = variant.flangeNPS
-      ? `${variant.tubeOD} OD X NPS ${variant.flangeNPS} · classe ${variant.flangeClass ?? "—"}`
-      : variant.secondaryOD
-        ? `${variant.tubeOD} X ${variant.secondaryOD}`
-        : variant.tubeOD;
-    const thread = variant.threadSize ? `${variant.threadSize}${item.threadStandard ? ` ${item.threadStandard}` : ""}` : "—";
-    return `<tr><td>${escapeHtml(formatFittingVariant(variant, item.threadStandard))}</td><td>${escapeHtml(getFittingMaterialLabel(item.material, "pt"))}</td><td>${escapeHtml(variant.system)}</td><td>${escapeHtml(tube)}</td><td>${escapeHtml(thread)}</td><td>${item.quantity}</td></tr>`;
+    const resolved = item.resolved!;
+    const name = formatQuoteVariant(resolved, item.threadStandard, "pt");
+    const material = resolved.kind === "service"
+      ? "Serviço sob consulta"
+      : getFittingMaterialLabel(item.material, "pt");
+    const system = resolved.kind === "service"
+      ? "Projeto"
+      : getQuoteVariantSystem(resolved);
+    return `<tr><td>${escapeHtml(name)}</td><td>${escapeHtml(material)}</td><td>${escapeHtml(system)}</td><td>${escapeHtml(getQuoteVariantDetails(resolved, "pt"))}</td><td>${escapeHtml(item.threadStandard ?? "—")}</td><td>${escapeHtml(formatQuoteQuantity(resolved, item.quantity, "pt"))}</td></tr>`;
   }).join("");
   const html = `
     <div style="font-family:Arial,sans-serif;color:#1b1b1d;line-height:1.5;max-width:760px">
       <p style="font-size:12px;color:#9c7a1f;font-weight:700;letter-spacing:.08em">SKID POWER · ${reference}</p>
       <h1 style="font-size:24px;margin:8px 0 20px">Solicitação de orçamento</h1>
       <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <thead><tr style="background:#1b1b1d;color:#fff"><th style="padding:9px;text-align:left">Código</th><th>Material</th><th>Sistema</th><th>Tubo</th><th>Rosca</th><th>Qtd.</th></tr></thead>
+        <thead><tr style="background:#1b1b1d;color:#fff"><th style="padding:9px;text-align:left">Código</th><th>Material</th><th>Sistema</th><th>Configuração</th><th>Padrão</th><th>Quantidade</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
       <div style="margin-top:22px;border-top:1px solid #e7e8ec;padding-top:16px;font-size:13px">

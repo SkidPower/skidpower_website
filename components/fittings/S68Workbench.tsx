@@ -511,7 +511,7 @@ function Segmented<T extends string>({
                 : "text-ink-faint hover:bg-surface/70 hover:text-ink"
             }`
             : `cursor-pointer rounded-[4px] px-3 py-1.5 text-xs font-semibold transition-colors sm:py-2 lg:py-0.5 ${
-              value === option.value ? "bg-white text-ink shadow-sm" : "text-ink-faint hover:text-ink"
+              value === option.value ? "bg-surface-card text-ink shadow-sm" : "text-ink-faint hover:text-ink"
             }`}
         >
           {option.label}
@@ -668,7 +668,7 @@ function OverviewPanel({
           <button
             type="button"
             onClick={() => addVariant()}
-            className={`s68-config-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-md text-sm font-bold text-white transition-colors ${justAdded ? "bg-success" : "bg-ink hover:bg-gold"}`}
+            className={`s68-config-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-md text-sm font-bold text-white transition-colors ${justAdded ? "bg-success" : "bg-strong hover:bg-gold"}`}
           >
             {justAdded ? <Check className="h-4 w-4" /> : <FileText className="h-4 w-4" />}
             {justAdded ? c.added : c.add}
@@ -716,14 +716,14 @@ function DimensionsPanel({
   };
   return (
     <div className="grid h-full min-h-0 gap-3 lg:grid-cols-[minmax(250px,0.62fr)_minmax(0,1.38fr)]">
-      <section className="hidden min-h-0 flex-col border border-line bg-white p-3 lg:flex">
+      <section className="hidden min-h-0 flex-col border border-line bg-surface-card p-3 lg:flex">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold text-ink">{c.dimensionsTitle}</h2>
             <p className="mt-1 text-xs leading-relaxed text-ink-soft">{c.dimensionsBody}</p>
           </div>
         </div>
-        <div className="relative mt-2 min-h-0 flex-1 bg-white">
+        <div className="relative mt-2 min-h-0 flex-1 bg-surface-card">
           <Image
             src="/assets/fittings/s68-draw.png"
             alt={c.drawing}
@@ -735,7 +735,7 @@ function DimensionsPanel({
         <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-faint">{c.dimensionUnit}</p>
       </section>
 
-      <section className="flex min-h-0 flex-col border border-line bg-white p-3 sm:p-4">
+      <section className="flex min-h-0 flex-col border border-line bg-surface-card p-3 sm:p-4">
         <div className="mb-3 flex shrink-0 items-center justify-between gap-4">
           <div className="max-w-[280px] flex-1">
             <Segmented
@@ -748,13 +748,13 @@ function DimensionsPanel({
         </div>
         <div className="soft-scroll min-h-0 flex-1 overflow-auto" data-wheel-lock>
           <table className="w-full min-w-[650px] border-collapse text-left text-xs">
-            <thead className="sticky top-0 z-10 bg-ink text-white">
+            <thead className="sticky top-0 z-10 bg-strong text-white">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">SKU</th>
                 <th className="px-3 py-2.5 font-semibold">{c.tubeOd}</th>
                 <th className="px-3 py-2.5 font-semibold">{c.threadSize}</th>
                 {columns.map((column) => <th key={column} className="px-3 py-2.5 font-mono font-semibold text-gold-bright">{column}</th>)}
-                <th className="sticky right-0 bg-ink px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th>
+                <th className="sticky right-0 bg-strong px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -771,11 +771,11 @@ function DimensionsPanel({
                     <td className="px-3 py-2.5">{variant.tubeOD}</td>
                     <td className="px-3 py-2.5">{variant.threadSize}</td>
                     {columns.map((column) => <td key={column} className="px-3 py-2.5 font-mono text-ink-soft">{variant.dimensions[column]}</td>)}
-                    <td className={`sticky right-0 px-2 py-1.5 ${active ? "bg-gold-wash" : "bg-white"}`}>
+                    <td className={`sticky right-0 px-2 py-1.5 ${active ? "bg-gold-wash" : "bg-surface-card"}`}>
                       <button
                         type="button"
                         onClick={(event) => { event.stopPropagation(); addRow(variant); }}
-                        className={`grid h-8 w-8 place-items-center rounded-md text-white transition-colors ${added ? "bg-success" : "bg-ink hover:bg-gold"}`}
+                        className={`grid h-8 w-8 place-items-center rounded-md text-white transition-colors ${added ? "bg-success" : "bg-strong hover:bg-gold"}`}
                         aria-label={`${c.addLine}: ${variant.code}`}
                         title={c.addLine}
                       >
@@ -796,7 +796,7 @@ function DimensionsPanel({
 function PressurePanel({ c }: { c: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"] }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="shrink-0 border border-ink bg-ink px-4 py-3 text-white">
+      <div className="shrink-0 border border-ink bg-strong px-4 py-3 text-white">
         <div className="lg:flex lg:items-end lg:justify-between lg:gap-8">
           <div>
             <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-gold-bright">{c.pressureEyebrow}</span>
@@ -830,11 +830,11 @@ function PressureTable({
   secondLabel?: string;
 }) {
   return (
-    <section className="flex min-h-[250px] flex-col overflow-hidden border border-line border-t-2 border-t-gold bg-white">
+    <section className="flex min-h-[250px] flex-col overflow-hidden border border-line border-t-2 border-t-gold bg-surface-card">
       <div className="shrink-0 border-b border-line bg-surface/40 px-3 py-3">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-[13px] font-bold leading-snug text-ink">{title}</h3>
-          <span className="shrink-0 rounded-[4px] bg-ink px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-gold-bright">
+          <span className="shrink-0 rounded-[4px] bg-strong px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-gold-bright">
             {table.unit}
           </span>
         </div>
@@ -842,7 +842,7 @@ function PressureTable({
       </div>
       <div className="soft-scroll min-h-0 flex-1 overflow-auto">
         <table className={`w-full border-collapse text-[10px] ${table.columns.length <= 2 ? "min-w-[260px]" : "min-w-[390px]"}`}>
-          <thead className="sticky top-0 z-10 bg-[#ECEEED]">
+          <thead className="sticky top-0 z-10 bg-surface">
             <tr>
               <th className="border-r border-line px-2.5 py-2.5 text-left text-[9px] font-bold uppercase tracking-[0.08em] text-ink">{firstColumn}</th>
               {table.columns.map((column) => <th key={column} className="px-2 py-2.5 text-right font-mono text-[9px] font-bold text-ink">{column}</th>)}
@@ -850,7 +850,7 @@ function PressureTable({
           </thead>
           <tbody>
             {table.rows.map((row, rowIndex) => (
-              <tr key={row[0]} className={`border-t border-line transition-colors hover:bg-gold-wash ${rowIndex % 2 ? "bg-surface/30" : "bg-white"}`}>
+              <tr key={row[0]} className={`border-t border-line transition-colors hover:bg-gold-wash ${rowIndex % 2 ? "bg-surface/30" : "bg-surface-card"}`}>
                 {row.map((cell, index) => <td key={index} className={`px-2.5 py-3 ${index === 0 ? "border-r border-line text-left font-bold text-ink" : "text-right font-mono font-medium text-ink-soft"}`}>{cell || "—"}</td>)}
               </tr>
             ))}
@@ -884,7 +884,7 @@ function RelatedGrid({
             <Link
               key={code}
               href={`/fittings/${item.slug}`}
-              className="s68-related-card group relative min-w-0 overflow-hidden rounded-md border border-line bg-ink transition-colors hover:border-gold"
+              className="s68-related-card group relative min-w-0 overflow-hidden rounded-md border border-line bg-strong transition-colors hover:border-gold"
               data-related-card
             >
               <Image src={item.image} alt="" fill sizes="140px" className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
@@ -902,7 +902,7 @@ function RelatedGrid({
           className="s68-related-all group flex min-h-0 min-w-0 items-center justify-center gap-2.5 overflow-hidden rounded-md border border-gold/45 bg-gold-wash px-2.5 py-2 text-left transition-colors hover:border-gold"
           data-related-card
         >
-          <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-ink">
+          <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-strong">
             <Image
               src="/assets/marcadagua.png"
               alt=""

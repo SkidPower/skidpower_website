@@ -1,10 +1,10 @@
 # Skid Power Website
 
-Site institucional e catálogo técnico da Skid Power, fabricante brasileira de conexões dupla anilha, válvulas, tubings, instrumentação e soluções de selagem em parceria com a Inpro/Seal.
+Site institucional e catálogo técnico da Skid Power, fabricante brasileira de conexões dupla anilha, válvulas, tubings, painéis de instrumentação e soluções de selagem em parceria com a Inpro/Seal.
 
 ## Identidade e direção visual
 
-O site combina a precisão de uma bancada de engenharia com a presença de um catálogo industrial premium. A conexão dupla anilha é o produto protagonista, enquanto válvulas, tubings, instrumentação, skids e selagem completam o ecossistema da marca.
+O site combina a precisão de uma bancada de engenharia com a presença de um catálogo industrial premium. A conexão dupla anilha é o produto protagonista, enquanto conexões roscadas, válvulas, tubings, flanges, painéis, serviços SKID, manifolds e selagem completam o ecossistema da marca.
 
 A experiência visual segue estes princípios:
 
@@ -23,7 +23,7 @@ O posicionamento da marca é **Brazilian Engineering for Global Industry Since 2
 ### Site institucional
 
 - Home com apresentação da empresa, soluções, produtos, idiomas PT/EN/ES, redes sociais e CTA de orçamento.
-- Seções de empresa, endereços, clientes, soluções, Inpro/Seal e catálogo técnico.
+- Início com prova social; Empresa com fachada e endereços; Soluções, Inpro/Seal e catálogo técnico em painéis próprios.
 - Integração visual com o feed público do LinkedIn e ativos de marca da Skid Power.
 
 ### Catálogo de conexões
@@ -31,8 +31,22 @@ O posicionamento da marca é **Brazilian Engineering for Global Industry Since 2
 - `/fittings`: famílias de conexões dupla anilha organizadas por geometria.
 - `/fittings/[slug]`: páginas de produto com splitter entre fotografia e desenho técnico, dimensões, pressão, configuração e peças relacionadas.
 - `/fittings/s68`: página de referência do Conector Macho S68.
+- `/pipe-fittings`: sete famílias e 19 códigos de conexões roscadas.
+- `/pipe-fittings/[slug]`: fichas Pipe Fittings com NPT/BSPT, cotas em polegada
+  ou milímetro, classes de pressão, splitter e configuração técnica.
+- `/valves`: quatro famílias de válvulas e doze modelos configuráveis.
+- `/valves/[slug]`: fichas com splitter, dimensões, construção, pressão publicada
+  no configurador e inclusão direta na lista de cotação.
 - Lista de cotação persistente com variantes, material, unidade de medida e padrão de rosca.
 - `/quote`: compositor de RFQ com aparência de e-mail e envio para vendas.
+- `/panels`: apresentação de painéis montados, construtor de briefing técnico e
+  biblioteca própria com 26 planos de selagem.
+- `/skid-services`: coengenharia e projetos sob consulta, com Corte de tubo como
+  primeiro item de serviço adicionável à cotação.
+- `/tubings`: configuração técnica e cotação do TU1 ASTM A269 em barras de 6 m.
+- `/flanges`: hub de flanges com acesso ao F300.
+- `/flanges/f300`: ficha técnica do flange F300.
+- `/manifolds`: apresentação inicial da futura linha de manifolds.
 
 ### Catálogos para impressão
 

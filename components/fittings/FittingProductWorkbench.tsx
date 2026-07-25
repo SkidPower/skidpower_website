@@ -208,7 +208,20 @@ const COMPARISON_SCALE: Partial<Record<string, number>> = {
   S75: 1.28,
 };
 
-export default function FittingProductWorkbench({ product }: { product: FittingProduct }) {
+interface CatalogContext {
+  href: string;
+  back: Record<"pt" | "en" | "es", string>;
+  all: Record<"pt" | "en" | "es", string>;
+  meta: Record<"pt" | "en" | "es", string>;
+}
+
+export default function FittingProductWorkbench({
+  product,
+  catalogContext,
+}: {
+  product: FittingProduct;
+  catalogContext?: CatalogContext;
+}) {
   const { locale } = useLocale();
   const c = copy[locale];
   const { addItem } = useQuote();
@@ -263,8 +276,8 @@ export default function FittingProductWorkbench({ product }: { product: FittingP
       <div className="flex h-full min-h-0 flex-col px-5 pb-3 pt-3 sm:px-9 sm:pb-4 sm:pt-4 lg:px-12 lg:pb-3 lg:pt-3">
         <div className="s68-context-row shrink-0">
           <div className="flex min-w-0 items-center gap-3">
-            <Link href="/fittings" className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-faint hover:text-gold-deep">
-              <span aria-hidden>←</span> {c.back}
+            <Link href={catalogContext?.href ?? "/fittings"} className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-faint hover:text-gold-deep">
+              <span aria-hidden>←</span> {catalogContext?.back[locale] ?? c.back}
             </Link>
             <span className="h-px w-7 shrink-0 bg-gold" aria-hidden />
             <span className="truncate text-[9px] font-bold uppercase tracking-[0.12em] text-gold-deep sm:text-[10px]">{c.eyebrow}</span>
@@ -313,6 +326,7 @@ export default function FittingProductWorkbench({ product }: { product: FittingP
                   setQuantity={setQuantity}
                   addSelected={addSelected}
                   justAdded={justAdded}
+                  catalogContext={catalogContext}
                 />
               )}
               {activePanel === "dimensions" && (
@@ -328,7 +342,7 @@ export default function FittingProductWorkbench({ product }: { product: FittingP
   );
 }
 
-function Overview({ product, locale, copy: c, systems, system, changeSystem, variants, selectedId, setSelectedId, threadStandard, setThreadStandard, material, setMaterial, quantity, setQuantity, addSelected, justAdded }: {
+function Overview({ product, locale, copy: c, systems, system, changeSystem, variants, selectedId, setSelectedId, threadStandard, setThreadStandard, material, setMaterial, quantity, setQuantity, addSelected, justAdded, catalogContext }: {
   product: FittingProduct;
   locale: "pt" | "en" | "es";
   copy: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"];
@@ -346,6 +360,7 @@ function Overview({ product, locale, copy: c, systems, system, changeSystem, var
   setQuantity: (value: number) => void;
   addSelected: () => void;
   justAdded: boolean;
+  catalogContext?: CatalogContext;
 }) {
   const selected = variants.find((variant) => variant.variantId === selectedId) ?? variants[0];
   const threaded = product.connectionType === "threaded";
@@ -446,14 +461,14 @@ function Overview({ product, locale, copy: c, systems, system, changeSystem, var
                 <div className="min-w-0"><FieldLabel>{c.resolved}</FieldLabel><strong className="flex min-h-10 items-center font-mono text-[15px] font-extrabold leading-snug text-ink">{formatFittingVariant(selected, threaded ? threadStandard : undefined)}</strong></div>
                 <div><FieldLabel>{c.quantity}</FieldLabel><Quantity value={quantity} onChange={setQuantity} label={c.quantity} /></div>
               </div>
-              <button type="button" onClick={addSelected} className={`s68-config-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-md text-sm font-bold text-white ${justAdded ? "bg-success" : "bg-ink hover:bg-gold"}`}>{justAdded ? <Check className="h-4 w-4" /> : <FileText className="h-4 w-4" />}{justAdded ? c.added : c.add}</button>
+              <button type="button" onClick={addSelected} className={`s68-config-submit mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-md text-sm font-bold text-white ${justAdded ? "bg-success" : "bg-strong hover:bg-gold"}`}>{justAdded ? <Check className="h-4 w-4" /> : <FileText className="h-4 w-4" />}{justAdded ? c.added : c.add}</button>
             </div>
           </>
         ) : (
           <div className="mt-6 border-t border-line pt-5"><strong className="text-sm font-bold text-ink">{c.unavailable}</strong><p className="mt-2 text-xs leading-relaxed text-ink-soft">{c.unavailableBody}</p></div>
         )}
       </section>
-      <Related product={product} locale={locale} copy={c} />
+      <Related product={product} locale={locale} copy={c} catalogContext={catalogContext} />
     </div>
   );
 }
@@ -480,8 +495,8 @@ function Dimensions({ product, copy: c, systems, system, changeSystem, table, on
 
   return (
     <div className="grid h-full min-h-0 gap-3 lg:grid-cols-[minmax(250px,0.62fr)_minmax(0,1.38fr)]">
-      <section className="hidden min-h-0 flex-col border border-line bg-white p-3 lg:flex"><h2 className="text-lg font-bold text-ink">{c.dimensionsTitle}</h2><p className="mt-1 text-xs leading-relaxed text-ink-soft">{c.dimensionsBody}</p><div className="relative mt-2 min-h-0 flex-1"><Image src={product.drawingImage} alt={c.drawing} fill sizes="32vw" className="object-contain" /></div><p className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-faint">{c.dimensionUnit}</p></section>
-      <section className="flex min-h-0 flex-col border border-line bg-white p-3 sm:p-4">
+      <section className="hidden min-h-0 flex-col border border-line bg-surface-card p-3 lg:flex"><h2 className="text-lg font-bold text-ink">{c.dimensionsTitle}</h2><p className="mt-1 text-xs leading-relaxed text-ink-soft">{c.dimensionsBody}</p><div className="relative mt-2 min-h-0 flex-1"><Image src={product.drawingImage} alt={c.drawing} fill sizes="32vw" className="object-contain" /></div><p className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-faint">{c.dimensionUnit}</p></section>
+      <section className="flex min-h-0 flex-col border border-line bg-surface-card p-3 sm:p-4">
         {systems.length > 1 ? <div className="mb-3 max-w-[320px]"><Segmented value={system} options={systems.map((value) => ({ value, label: c[value] }))} onChange={changeSystem} /></div> : product.connectionType === "flange" ? <div className="mb-3 inline-flex min-h-9 w-fit items-center border-b-2 border-gold px-3 text-xs font-bold text-ink">{c.ansiImperial}</div> : null}
         {product.connectionType === "flange" && (
           <aside role="note" className="mb-3 shrink-0 border-l-2 border-gold bg-gold-wash px-3 py-2.5">
@@ -496,7 +511,7 @@ function Dimensions({ product, copy: c, systems, system, changeSystem, table, on
             </div>
           </aside>
         )}
-        {table ? <div className="soft-scroll min-h-0 flex-1 overflow-auto" data-wheel-lock><table className="w-full min-w-[730px] border-collapse text-left text-xs"><thead className="sticky top-0 z-10 bg-ink text-white"><tr>{table.columns.map((column) => <th key={column} className="whitespace-nowrap px-3 py-2.5 font-semibold first:text-gold-bright">{column}</th>)}<th className="sticky right-0 w-12 bg-ink px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th></tr></thead><tbody>{table.rows.map((row, index) => { const variant = dimensionVariants[index]; const added = variant?.variantId === addedVariantId; return <tr key={`${row[0]}-${index}`} className="border-b border-line hover:bg-gold-wash">{row.map((cell, cellIndex) => <td key={cellIndex} className={`whitespace-nowrap px-3 py-2.5 ${cellIndex === 0 ? "font-mono font-bold text-ink" : "font-mono text-ink-soft"}`}>{cellIndex === 0 ? formatDimensionSku(product, variant, cell) : cell || "—"}</td>)}<td className="sticky right-0 bg-white px-2 py-1.5"><button type="button" disabled={!variant} onClick={() => variant && addRow(variant)} className={`grid h-8 w-8 place-items-center rounded-md text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${added ? "bg-success" : "bg-ink hover:bg-gold"}`} aria-label={`${c.addLine}: ${variant ? formatDimensionSku(product, variant, row[0]) : row[0]}`} title={c.addLine}>{added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}</button></td></tr>; })}</tbody></table></div> : <div className="flex flex-1 flex-col items-center justify-center text-center"><Ruler className="h-7 w-7 text-gold-deep" /><strong className="mt-3 text-base text-ink">{c.unavailable}</strong><p className="mt-2 max-w-md text-xs leading-relaxed text-ink-soft">{c.unavailableBody}</p></div>}
+        {table ? <div className="soft-scroll min-h-0 flex-1 overflow-auto" data-wheel-lock><table className="w-full min-w-[730px] border-collapse text-left text-xs"><thead className="sticky top-0 z-10 bg-strong text-white"><tr>{table.columns.map((column) => <th key={column} className="whitespace-nowrap px-3 py-2.5 font-semibold first:text-gold-bright">{column}</th>)}<th className="sticky right-0 w-12 bg-strong px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th></tr></thead><tbody>{table.rows.map((row, index) => { const variant = dimensionVariants[index]; const added = variant?.variantId === addedVariantId; return <tr key={`${row[0]}-${index}`} className="border-b border-line hover:bg-gold-wash">{row.map((cell, cellIndex) => <td key={cellIndex} className={`whitespace-nowrap px-3 py-2.5 ${cellIndex === 0 ? "font-mono font-bold text-ink" : "font-mono text-ink-soft"}`}>{cellIndex === 0 ? formatDimensionSku(product, variant, cell) : cell || "—"}</td>)}<td className="sticky right-0 bg-surface-card px-2 py-1.5"><button type="button" disabled={!variant} onClick={() => variant && addRow(variant)} className={`grid h-8 w-8 place-items-center rounded-md text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${added ? "bg-success" : "bg-strong hover:bg-gold"}`} aria-label={`${c.addLine}: ${variant ? formatDimensionSku(product, variant, row[0]) : row[0]}`} title={c.addLine}>{added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}</button></td></tr>; })}</tbody></table></div> : <div className="flex flex-1 flex-col items-center justify-center text-center"><Ruler className="h-7 w-7 text-gold-deep" /><strong className="mt-3 text-base text-ink">{c.unavailable}</strong><p className="mt-2 max-w-md text-xs leading-relaxed text-ink-soft">{c.unavailableBody}</p></div>}
       </section>
     </div>
   );
@@ -520,25 +535,25 @@ function formatDimensionSku(
 }
 
 function Ferrule({ copy: c }: { copy: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"] }) {
-  return <div className="grid h-full min-h-0 overflow-hidden border border-line bg-white lg:grid-cols-[0.9fr_0.9fr_1.2fr]">
-    {[{ src: "/assets/fittings/anilha_frente.png", title: c.front }, { src: "/assets/fittings/anilha_back.png", title: c.backFerrule }].map((item) => <figure key={item.title} className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] border-b border-line bg-surface/40 p-4 lg:border-b-0 lg:border-r"><div className="relative min-h-[220px]"><Image src={item.src} alt={item.title} fill sizes="28vw" className="scale-[1.35] object-contain" /></div><figcaption className="border-t border-line bg-white px-3 py-3 text-sm font-bold text-ink">{item.title}</figcaption></figure>)}
-    <section className="relative min-h-[340px] overflow-hidden bg-ink"><video src="/assets/fittings/dupla_anilha_loop.mp4" aria-label={c.ferruleTitle} className="pointer-events-none h-full w-full object-cover" autoPlay loop muted playsInline preload="auto" controls={false} disablePictureInPicture tabIndex={-1} /><div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 text-white"><h2 className="text-2xl font-bold">{c.ferruleTitle}</h2><p className="mt-2 max-w-xl text-xs leading-relaxed text-white/75">{c.ferruleBody}</p></div></section>
+  return <div className="grid h-full min-h-0 overflow-hidden border border-line bg-surface-card lg:grid-cols-[0.9fr_0.9fr_1.2fr]">
+    {[{ src: "/assets/fittings/anilha_frente.png", title: c.front }, { src: "/assets/fittings/anilha_back.png", title: c.backFerrule }].map((item) => <figure key={item.title} className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] border-b border-line bg-surface/40 p-4 lg:border-b-0 lg:border-r"><div className="relative min-h-[220px]"><Image src={item.src} alt={item.title} fill sizes="28vw" className="scale-[1.35] object-contain" /></div><figcaption className="border-t border-line bg-surface-card px-3 py-3 text-sm font-bold text-ink">{item.title}</figcaption></figure>)}
+    <section className="relative min-h-[340px] overflow-hidden bg-strong"><video src="/assets/fittings/dupla_anilha_loop.mp4" aria-label={c.ferruleTitle} className="pointer-events-none h-full w-full object-cover" autoPlay loop muted playsInline preload="auto" controls={false} disablePictureInPicture tabIndex={-1} /><div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 text-white"><h2 className="text-2xl font-bold">{c.ferruleTitle}</h2><p className="mt-2 max-w-xl text-xs leading-relaxed text-white/75">{c.ferruleBody}</p></div></section>
   </div>;
 }
 
 function Pressure({ copy: c }: { copy: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"] }) {
-  return <div className="flex h-full min-h-0 flex-col"><div className="shrink-0 bg-ink px-4 py-4 text-white"><h2 className="text-xl font-bold">{c.pressureTitle}</h2><p className="mt-2 max-w-[120ch] text-[11px] leading-relaxed text-white/72">{c.pressureBody}</p></div><div className="soft-scroll mt-3 grid min-h-0 flex-1 gap-3 overflow-y-auto lg:grid-cols-2 lg:overflow-hidden"><CompactPressure title="ASTM A269 / A213 · inch" table={PRESSURE_TABLES.imperial} first={c.tube} second={c.wall} /><CompactPressure title="ASTM A269 / A213 · metric" table={PRESSURE_TABLES.metric} first={c.tube} second={c.wall} /></div></div>;
+  return <div className="flex h-full min-h-0 flex-col"><div className="shrink-0 bg-strong px-4 py-4 text-white"><h2 className="text-xl font-bold">{c.pressureTitle}</h2><p className="mt-2 max-w-[120ch] text-[11px] leading-relaxed text-white/72">{c.pressureBody}</p></div><div className="soft-scroll mt-3 grid min-h-0 flex-1 gap-3 overflow-y-auto lg:grid-cols-2 lg:overflow-hidden"><CompactPressure title="ASTM A269 / A213 · inch" table={PRESSURE_TABLES.imperial} first={c.tube} second={c.wall} /><CompactPressure title="ASTM A269 / A213 · metric" table={PRESSURE_TABLES.metric} first={c.tube} second={c.wall} /></div></div>;
 }
 
 function CompactPressure({ title, table, first, second }: { title: string; table: typeof PRESSURE_TABLES.imperial | typeof PRESSURE_TABLES.metric; first: string; second: string }) {
-  return <section className="flex min-h-[260px] flex-col overflow-hidden border border-line border-t-2 border-t-gold bg-white"><div className="border-b border-line bg-surface/40 px-3 py-3"><div className="flex justify-between gap-3"><h3 className="text-[13px] font-bold text-ink">{title}</h3><span className="bg-ink px-2 py-1 font-mono text-[9px] font-bold text-gold-bright">{table.unit}</span></div><p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-ink-faint">{second}</p></div><div className="soft-scroll min-h-0 flex-1 overflow-auto"><table className="w-full min-w-[390px] border-collapse text-[10px]"><thead className="sticky top-0 bg-[#ECEEED]"><tr><th className="px-2.5 py-2 text-left">{first}</th>{table.columns.map((column) => <th key={column} className="px-2 py-2 text-right font-mono">{column}</th>)}</tr></thead><tbody>{table.rows.map((row) => <tr key={row[0]} className="border-t border-line">{row.map((cell, index) => <td key={index} className={`px-2.5 py-2.5 ${index ? "text-right font-mono text-ink-soft" : "font-bold text-ink"}`}>{cell || "—"}</td>)}</tr>)}</tbody></table></div></section>;
+  return <section className="flex min-h-[260px] flex-col overflow-hidden border border-line border-t-2 border-t-gold bg-surface-card"><div className="border-b border-line bg-surface/40 px-3 py-3"><div className="flex justify-between gap-3"><h3 className="text-[13px] font-bold text-ink">{title}</h3><span className="bg-strong px-2 py-1 font-mono text-[9px] font-bold text-gold-bright">{table.unit}</span></div><p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-ink-faint">{second}</p></div><div className="soft-scroll min-h-0 flex-1 overflow-auto"><table className="w-full min-w-[390px] border-collapse text-[10px]"><thead className="sticky top-0 bg-surface"><tr><th className="px-2.5 py-2 text-left">{first}</th>{table.columns.map((column) => <th key={column} className="px-2 py-2 text-right font-mono">{column}</th>)}</tr></thead><tbody>{table.rows.map((row) => <tr key={row[0]} className="border-t border-line">{row.map((cell, index) => <td key={index} className={`px-2.5 py-2.5 ${index ? "text-right font-mono text-ink-soft" : "font-bold text-ink"}`}>{cell || "—"}</td>)}</tr>)}</tbody></table></div></section>;
 }
 
-function Related({ product, locale, copy: c }: { product: FittingProduct; locale: "pt" | "en" | "es"; copy: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"] }) {
+function Related({ product, locale, copy: c, catalogContext }: { product: FittingProduct; locale: "pt" | "en" | "es"; copy: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"]; catalogContext?: CatalogContext }) {
   const family = FITTING_PRODUCTS.filter((item) => item.family === product.family && item.code !== product.code);
   const others = FITTING_PRODUCTS.filter((item) => item.family !== product.family && item.code !== product.code);
   const related = [...family, ...others].slice(0, 7);
-  return <section className="s68-related-section min-h-0 shrink-0"><div className="mb-1 text-[9px] font-bold uppercase tracking-[0.13em] text-ink-faint sm:text-[10px]">{c.related}</div><div className="s68-related-grid no-scrollbar" data-related-grid data-wheel-lock>{related.map((item) => <Link key={item.code} href={`/fittings/${item.slug}`} className="s68-related-card group relative min-w-0 overflow-hidden rounded-md border border-line bg-ink hover:border-gold" data-related-card><Image src={item.image} alt={item.name[locale]} fill sizes="140px" className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" /><span className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/5 to-transparent" /><span className="absolute inset-x-2 bottom-2"><strong className="block font-mono text-xs font-black text-gold-bright">{item.code}</strong><span className="block truncate text-[9px] font-bold text-white sm:text-[10px]">{item.name[locale]}</span></span></Link>)}<Link href="/fittings" className="s68-related-all group flex min-h-0 min-w-0 items-center justify-center gap-2.5 overflow-hidden rounded-md border border-gold/45 bg-gold-wash px-2.5 py-2 text-left hover:border-gold" data-related-card><span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-ink"><Image src="/assets/marcadagua.png" alt="" aria-hidden fill sizes="48px" className="s68-catalog-mark scale-90 object-contain object-center p-1" /></span><span><strong className="block text-[13px] font-extrabold leading-[1.12] text-ink sm:text-sm">{c.allFittings}</strong><span className="mt-1 block text-[11px] text-ink-faint">{c.allFittingsMeta}</span></span></Link></div></section>;
+  return <section className="s68-related-section min-h-0 shrink-0"><div className="mb-1 text-[9px] font-bold uppercase tracking-[0.13em] text-ink-faint sm:text-[10px]">{c.related}</div><div className="s68-related-grid no-scrollbar" data-related-grid data-wheel-lock>{related.map((item) => <Link key={item.code} href={`/fittings/${item.slug}`} className="s68-related-card group relative min-w-0 overflow-hidden rounded-md border border-line bg-strong hover:border-gold" data-related-card><Image src={item.image} alt={item.name[locale]} fill sizes="140px" className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" /><span className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/5 to-transparent" /><span className="absolute inset-x-2 bottom-2"><strong className="block font-mono text-xs font-black text-gold-bright">{item.code}</strong><span className="block truncate text-[9px] font-bold text-white sm:text-[10px]">{item.name[locale]}</span></span></Link>)}<Link href={catalogContext?.href ?? "/fittings"} className="s68-related-all group flex min-h-0 min-w-0 items-center justify-center gap-2.5 overflow-hidden rounded-md border border-gold/45 bg-gold-wash px-2.5 py-2 text-left hover:border-gold" data-related-card><span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-strong"><Image src="/assets/marcadagua.png" alt="" aria-hidden fill sizes="48px" className="s68-catalog-mark scale-90 object-contain object-center p-1" /></span><span><strong className="block text-[13px] font-extrabold leading-[1.12] text-ink sm:text-sm">{catalogContext?.all[locale] ?? c.allFittings}</strong><span className="mt-1 block text-[11px] text-ink-faint">{catalogContext?.meta[locale] ?? c.allFittingsMeta}</span></span></Link></div></section>;
 }
 
 function FieldLabel({ children }: { children: React.ReactNode }) { return <span className="mb-1.5 block text-[9px] font-bold uppercase tracking-[0.13em] text-ink-faint">{children}</span>; }

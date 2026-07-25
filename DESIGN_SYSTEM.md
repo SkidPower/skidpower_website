@@ -12,16 +12,16 @@ O design base desta fase é o repositório:
 
 O site deve preservar essa lógica:
 
-- uma única placa fixa;
+- uma única placa fixa, clara ou carbono conforme o tema;
 - sem scroll de página;
 - conteúdo à esquerda;
-- vídeo grande à direita;
+- vídeo industrial grande à direita, preservado no palco com `object-fit: contain`;
 - navegação por navbar, wheel e teclado;
 - seletor PT/EN/ES;
 - nav com texto simples, inclusive `Inpro/Seal`;
 - logo Inpro/Seal apenas no slide Inpro/Seal e no atalho visual da home, nunca no nav;
 - LinkedIn, YouTube e WhatsApp no topo;
-- selo ISO 9001 fixo na placa principal da home usando o SVG original, sem moldura, no lugar do contador numérico.
+- selo ISO 9001 fixo na placa principal da home usando o PNG transparente, sem moldura, no lugar do contador numérico.
 
 ## Paleta
 
@@ -29,17 +29,41 @@ Use apenas tokens de `app/globals.css`.
 
 | Token | Uso |
 |---|---|
-| `ink` | títulos, texto forte e botão sólido |
+| `ink` | títulos e texto forte |
 | `ink-soft` | parágrafos |
 | `ink-faint` | labels e navegação inativa |
+| `strong` | botão sólido, cabeçalho de tabela e palco preto |
 | `page` | fundo escuro externo |
-| `white` | placa principal |
+| `surface-card` | placa e superfícies principais |
+| `surface` | campos e planos secundários |
 | `line` | divisórias e bordas finas |
 | `gold` | acento ativo, hover e progresso |
 | `gold-deep` | detalhes técnicos |
 | `gold-bright` | brilho pontual |
 
-Dourado é assinatura, não preenchimento de seção.
+Dourado é assinatura, não preenchimento de seção. A rampa é deliberadamente
+mais saturada para se aproximar do ouro líquido dos dois vídeos.
+No tema claro, a base é `#F0B90B`, com brilho `#FFE37D` e profundidade
+  `#A86700`. No tema escuro, a base sobe para `#FFC21C`, com brilho `#FFE68C`
+  e profundidade `#F0B51A`. Eyebrows institucionais e o dado `+421` usam um
+  dourado chapado, mais claro e legível, sem gradiente.
+
+Ênfases grandes usam `.text-gold-gradient`, copiada da apresentação da linha
+S6800: `gold-deep → gold → gold-bright → gold` em 100 graus. Aplicar apenas à
+palavra ou frase-chave do título, como `excelência.`, nunca ao título inteiro,
+parágrafos, tabelas ou fundos.
+
+## Tema
+
+- `ThemeProvider` mantém `light | dark` em `localStorage`.
+- A aplicação antecipada em `app/layout.tsx` evita flash de tema incorreto.
+- O cabeçalho institucional e o `RouteHeader` compartilham o mesmo controle.
+- Tema claro: `background.mp4`, `logo_preto.png` e ISO em sua cor original.
+- Tema escuro: `background_black.mp4`, `logo_branco.png` e ISO branco.
+- Nunca inverter fotografias, imagens de produto ou desenhos técnicos.
+- Logos monocromáticas de clientes podem mudar de preto para branco.
+- Componentes novos usam tokens; não usar `bg-white`, `bg-black` ou hex para
+  superfícies de interface.
 
 ## Tipografia
 
@@ -60,9 +84,23 @@ Não usar `tracking-tight`.
 - Indicador inferior fica livre de CTAs.
 - A coluna de vídeo não recebe z-index que quebre a composição.
 - Cada slide deve caber em 100vh sem exigir scroll.
+- Em hubs de catálogo, o número de fileiras define a grade: uma fileira preserva
+  cards quadrados; duas fileiras dividem a altura interna disponível para que o
+  último card permaneça integralmente dentro da placa.
+- Use modos compactos por altura em `820px` e `680px`. Reduza primeiro espaços,
+  textos descritivos e elementos de apoio; não esconda produtos, controles ou
+  ações essenciais.
 - Rotas internas usam `SiteShell` e `RouteHeader` para preservar placa, logo, idiomas, redes e acesso à lista de cotação.
 - Use `h-dvh`, `min-h-0` e trilhas estáveis para impedir que conteúdo dinâmico redimensione o viewport.
 - Scroll interno deve receber `data-wheel-lock` para não trocar o painel enquanto o usuário consulta dados.
+- `/panels` mantém três tabs internas: `Visão geral`, `Construa seu painel` e
+  `Planos API`. O painel fotográfico é o elemento dominante; o configurador usa
+  decisões técnicas e gera um resumo para engenharia. A biblioteca cobre os 26
+  planos de referência com texto e fluxo próprios, sem reutilizar arte de
+  terceiros. Referências API são apenas entradas de briefing até validação
+  formal.
+- `/skid-services` é independente e usa uma leitura em três estágios, sem
+  reaproveitar as tabs de Painéis.
 
 ## Componentes
 
@@ -70,13 +108,43 @@ Botões:
 
 - CTA primário: fundo `ink`, texto branco, hover dourado.
 - CTA secundário: borda `line`, fundo branco translúcido, hover dourado.
-- Botões de produto da home: grupo único, sem borda externa envolvendo o grid, com imagem de fundo bem visível, overlay mais escuro apenas na área do texto e Inpro/Seal pequeno no canto superior direito quando necessário.
+- A tela Início não possui grade de famílias. O segundo painel, `Produtos`, usa
+  oito cards com fotografia, overlay concentrado na base e ação curta. No
+  desktop são quatro colunas por duas fileiras; no mobile, duas colunas por
+  quatro fileiras compactas.
+- `Produtos` possui chevron e dropdown no nav. Hover abre o menu e o invólucro
+  do painel começa em `top: 100%`, usando padding interno como ponte de hover;
+  clique no rótulo fecha o dropdown e troca para `Catálogos técnicos`. Cada
+  opção do menu abre sua rota, datasheet ou solução.
+- Rotas técnicas preservam a mesma sequência
+  `Início · Produtos · Empresa · Soluções · Inpro/Seal` e o mesmo dropdown.
+  Nunca substituir `Produtos` por `Catálogos` no `RouteHeader`.
+- O painel `Catálogos técnicos` não possui CTAs inferiores; seus oito cards usam
+  toda a largura disponível da coluna ampliada.
 
-Na home, os CTAs principais vêm antes do grid visual:
+Na tela Início, as ações vêm antes da prova social:
 
 - `Solicitar orçamento`;
-- `Catálogos / Datasheets`;
-- grid de famílias logo abaixo.
+- `Conhecer produtos`, como botão branco com borda e a mesma escala do CTA
+  primário;
+- Petrobras, UFRJ, Siemens, Suzano e Nitrotec aparecem em uma faixa de confiança
+  com título próprio e logos sem cards;
+- `+421` é um dado tipográfico integrado, sem card preto;
+- não repetir a régua `Desde / Fabricação / Presença` na Início.
+
+O título da Início usa duas linhas semânticas, caixa mista, peso alto e entrelinha
+compacta: `Engenharia que` / `entrega excelência.`. Em telas estreitas, a escala
+responde à largura útil para preservar essas duas linhas sem cortes. Não usar
+caixa alta integral, slogan genérico ou botão dourado em formato de cápsula.
+O CTA preto muda para dourado no hover; não usar cinza. A nave permanece
+transparente para que o blur superior do filme continue visível.
+O master 16:9 usa `object-fit: contain` sobre a superfície do tema; não ampliar com `cover`,
+pois isso recorta os tubos superiores e a conexão inferior.
+
+Na Empresa, `fachada_skid.png` ocupa um palco horizontal amplo com
+`object-position` orientado à logo iluminada da fachada e legenda discreta. O
+título fica em uma linha. Os três endereços preservam divisão por linhas, função
+operacional e ação individual para o mapa.
 
 Cards internos:
 
@@ -93,6 +161,23 @@ Catálogo navegável:
 - imagem temporária deve ser marcada discretamente;
 - as 24 peças publicadas possuem rota detalhada; S68 é a referência de interação;
 - deep links usam `?family=<id>&product=<code>`.
+
+Catálogo de válvulas:
+
+- quatro famílias visíveis: Retenção S400, Agulha S99, Esfera S6800 e Esfera S710;
+- cards usam fotografia preta, código mono dourado, nome técnico e ação curta;
+- famílias de dois ou três modelos usam três colunas no desktop; a família de
+  cinco modelos usa cinco colunas;
+- no mobile, renderizar no máximo quatro modelos por painel, em grade 2 × 2,
+  com paginação interna;
+- fichas usam quatro tabs: Visão geral, Dimensões, Construção e Pressão;
+- `product.png` e `drawing.png` compõem o splitter sem moldura ornamental;
+- toda linha dimensional termina em `+` e adiciona uma unidade da variante
+  selecionada à Lista de cotação;
+- valores em polegada e milímetro permanecem como strings da fonte. Colunas
+  publicadas somente em milímetro exibem apenas `mm`;
+- no mobile, o splitter integra a área rolável da Visão geral e a régua de
+  relacionados permanece ancorada na base.
 
 Ficha técnica S68:
 
@@ -164,12 +249,21 @@ Empresa:
 
 - não usar mapa embutido;
 - endereços aparecem como linhas grandes, com botão `Abrir no mapa`;
-- logos de clientes ficam pretas, sem borda e em régua/carrossel de uma linha usando os PNGs de `public/marcas`.
+- a prova social pertence à Início; Empresa prioriza fachada e endereços;
+- a proporção texto/vídeo pode ampliar a coluna esquerda somente em Empresa e
+  Soluções.
 
 Soluções:
 
-- LinkedIn usa o widget Elfsight informado pelo cliente, com apenas o label `Último post público` e CTA `Ver LinkedIn` no cabeçalho;
-- frentes de atuação aparecem em linha compacta, não como grade de cards.
+- `Capacidades` é a vista inicial e usa quatro linhas editoriais separadas por
+  divisórias, sem grade de cards;
+- `Atualizações` mantém o widget Elfsight informado pelo cliente, com apenas o
+  label `Último post público` e CTA `Ver LinkedIn`;
+- em monitores baixos, o texto introdutório é suprimido e o widget recebe
+  rolagem interna isolada; wheel dentro do post nunca troca o painel;
+- Inpro/Seal é acessado por navegação interna, nunca por link para o site
+  externo. Sua aba usa dois pilares técnicos sem cards: Bearing Isolators e Air
+  Mizer Shaft Seals, seguidos de tecnologias, aplicações e suporte local.
 
 Ícones:
 
@@ -178,7 +272,11 @@ Soluções:
 
 ## Vídeo
 
-Enquanto os vídeos CAD reais não existirem, usar o vídeo da válvula do repositório
+O palco institucional usa `public/assets/background.mp4`, sem controles ou
+overlay, com `playbackRate = 0.8` nos dois temas e loop
+nativo imediato.
+
+Enquanto os vídeos CAD reais não existirem nas fichas técnicas, usar o vídeo da válvula do repositório
 como placeholder premium. Nunca substituir por caixa cinza.
 
 Requisitos:
@@ -231,3 +329,16 @@ de internacionalizar.
 - O splitter preserva margem interna para desenhos maiores; a identidade da peça não invade sua coluna nem o empurra para baixo na Visão Geral.
 - Toda tabela de Dimensões mantém uma coluna de ação fixa à direita com `+` para adicionar uma unidade à Lista de cotação.
 - API valida variantes no servidor e não armazena dados pessoais.
+- `/pipe-fittings` contém sete famílias e 19 códigos K com mídia e fonte
+  dimensional normalizadas.
+- Fichas roscadas abrem em Polegada; Milímetro troca somente cotas físicas e
+  mantém a rosca nominal em polegada.
+- Itens Pipe Fittings entram na mesma Lista de cotação com NPT/BSPT, material e
+  combinação dimensional resolvidos novamente no servidor.
+- O hub `/valves` mantém todos os cards na mesma escala da família S6800; modelos
+  roscados usam NPT fixo e o configurador exibe a pressão publicada da variante.
+- TU1 explicita `6 M` no código configurado e preserva `1 unidade = 1 barra
+  completa de 6 m` no configurador, na Lista de cotação e no e-mail.
+- `/skid-services` separa a proposta ampla de coengenharia dos itens de serviço.
+  `Corte de tubo` usa mídia própria, entra na Lista de cotação como `service` e
+  nunca herda material, rosca ou sistema de medida de componentes.
