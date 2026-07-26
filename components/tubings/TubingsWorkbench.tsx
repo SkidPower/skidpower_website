@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, FileText, Gauge, Minus, Plus, Ruler, ShieldCheck } from "lucide-react";
+import { Check, FileDown, FileText, Gauge, Minus, Plus, Ruler, ShieldCheck } from "lucide-react";
 import SiteShell from "@/components/layout/SiteShell";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useQuote } from "@/components/providers/QuoteProvider";
@@ -35,6 +35,7 @@ const copy = {
     material: "Material",
     imageTitle: "Tubing sem costura",
     imageMeta: "ASTM A269 · barras completas de 6 m",
+    catalog: "Ver catálogo",
     pressure: "Pressão publicada",
     quantity: "Barras de 6 m",
     supply: "Fornecimento padrão",
@@ -73,6 +74,7 @@ const copy = {
     material: "Material",
     imageTitle: "Seamless tubing",
     imageMeta: "ASTM A269 · complete 6 m bars",
+    catalog: "View catalog",
     pressure: "Published pressure",
     quantity: "6 m bars",
     supply: "Standard supply",
@@ -111,6 +113,7 @@ const copy = {
     material: "Material",
     imageTitle: "Tubing sin costura",
     imageMeta: "ASTM A269 · barras completas de 6 m",
+    catalog: "Ver catálogo",
     pressure: "Presión publicada",
     quantity: "Barras de 6 m",
     supply: "Suministro estándar",
@@ -214,8 +217,21 @@ export default function TubingsWorkbench() {
                 className="tubings-overview grid h-full min-h-0 gap-5 py-4 lg:grid-cols-[minmax(360px,0.86fr)_minmax(520px,1.14fr)]"
               >
                 <div className="tubings-overview-copy flex min-h-0 flex-col justify-center">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-deep">{c.eyebrow}</p>
-                  <h2 className="tubings-headline mt-2 max-w-xl text-[clamp(34px,3.8vw,58px)] font-bold leading-[0.94] text-ink">{c.headline}</h2>
+                  <div className="flex w-full items-end justify-between gap-5">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-deep">{c.eyebrow}</p>
+                      <h2 className="tubings-headline mt-2 text-[clamp(34px,3.8vw,58px)] font-bold leading-[0.94] text-ink">{c.headline}</h2>
+                    </div>
+                    <a
+                      href="/assets/catalogs/Skid-Power-Tubings-TU1-ASTM-A269.pdf"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mb-1 ml-auto inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border border-line bg-surface-card px-3 text-xs font-bold text-ink transition-colors hover:border-gold hover:text-gold-deep"
+                    >
+                      <FileDown className="h-4 w-4" />
+                      {c.catalog}
+                    </a>
+                  </div>
                   <p className="tubings-body mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">{c.body}</p>
 
                   <div className="tubings-config mt-5 border border-line bg-surface-card p-4">

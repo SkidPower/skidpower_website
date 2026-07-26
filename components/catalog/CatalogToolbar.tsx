@@ -9,14 +9,22 @@ const labels = {
   es: { preview: "Vista A4", download: "Descargar PDF", print: "Imprimir" },
 } as const;
 
-export default function CatalogToolbar({ locale, pdfHref }: { locale: Locale; pdfHref: string }) {
+export default function CatalogToolbar({
+  locale,
+  pdfHref,
+  localeBasePath = "/catalog/fittings",
+}: {
+  locale: Locale;
+  pdfHref: string;
+  localeBasePath?: string;
+}) {
   const copy = labels[locale];
   return (
     <nav className="catalog-toolbar" aria-label={copy.preview}>
       <strong>{copy.preview}</strong>
       <span className="catalog-toolbar-languages" aria-label="Language">
         {(["pt", "en", "es"] as Locale[]).map((item) => (
-          <a key={item} href={`/catalog/fittings?lang=${item}`} aria-current={item === locale ? "page" : undefined}>{item.toUpperCase()}</a>
+          <a key={item} href={`${localeBasePath}?lang=${item}`} aria-current={item === locale ? "page" : undefined}>{item.toUpperCase()}</a>
         ))}
       </span>
       <a href={pdfHref} download><Download aria-hidden />{copy.download}</a>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Gauge, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileDown, Gauge, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import SiteShell from "@/components/layout/SiteShell";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import {
@@ -12,6 +12,10 @@ import {
   VALVE_PRODUCTS,
   type ValveFamilyId,
 } from "@/lib/valves-catalog";
+import {
+  VALVE_FAMILY_CATALOGS,
+  technicalCatalogPdf,
+} from "@/lib/catalog-publications";
 
 const copy = {
   pt: {
@@ -24,6 +28,7 @@ const copy = {
     pressure: "Pressão documentada",
     selection: "Seleção por conexão",
     engineering: "Aplicação industrial",
+    pdf: "Ver catálogo PDF",
     previous: "Anterior",
     next: "Próxima",
   },
@@ -37,6 +42,7 @@ const copy = {
     pressure: "Documented pressure",
     selection: "Connection selection",
     engineering: "Industrial application",
+    pdf: "View PDF catalog",
     previous: "Previous",
     next: "Next",
   },
@@ -50,6 +56,7 @@ const copy = {
     pressure: "Presión documentada",
     selection: "Selección por conexión",
     engineering: "Aplicación industrial",
+    pdf: "Ver catálogo PDF",
     previous: "Anterior",
     next: "Siguiente",
   },
@@ -61,6 +68,7 @@ export default function ValvesHub() {
   const [family, setFamily] = useState<ValveFamilyId>("check");
   const [mobilePage, setMobilePage] = useState(0);
   const activeFamily = VALVE_FAMILIES.find((item) => item.id === family)!;
+  const catalogHref = technicalCatalogPdf(VALVE_FAMILY_CATALOGS[family], locale);
   const products = useMemo(
     () => VALVE_PRODUCTS.filter((product) => product.family === family),
     [family],
@@ -148,14 +156,25 @@ export default function ValvesHub() {
               ))}
             </div>
 
-            <div className="technical-hub-family-heading mt-3 flex shrink-0 items-end justify-between lg:mt-0">
+            <div className="technical-hub-family-heading mt-3 flex shrink-0 items-end justify-between gap-4 lg:mt-0">
               <div>
                 <h2 className="text-lg font-bold text-ink sm:text-xl">{activeFamily.label[locale]}</h2>
                 <p className="mt-1 text-xs text-ink-faint lg:hidden">{activeFamily.description[locale]}</p>
               </div>
-              <span className="font-mono text-[10px] font-semibold text-ink-faint">
-                {products.length} {c.items}
-              </span>
+              <div className="flex shrink-0 items-center gap-3">
+                <span className="font-mono text-[10px] font-semibold text-ink-faint">
+                  {products.length} {c.items}
+                </span>
+                <a
+                  href={catalogHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-9 items-center gap-2 rounded-md border border-line px-3 text-[10px] font-bold text-ink transition-colors hover:border-gold hover:text-gold-deep"
+                >
+                  <FileDown className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{c.pdf}</span>
+                </a>
+              </div>
             </div>
 
             <div className="technical-hub-cards mt-3 min-h-0 flex-1">

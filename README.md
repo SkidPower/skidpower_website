@@ -41,12 +41,17 @@ O posicionamento da marca é **Brazilian Engineering for Global Industry Since 2
 - `/quote`: compositor de RFQ com aparência de e-mail e envio para vendas.
 - `/panels`: apresentação de painéis montados, construtor de briefing técnico e
   biblioteca própria com 26 planos de selagem.
-- `/skid-services`: coengenharia e projetos sob consulta, com Corte de tubo como
-  primeiro item de serviço adicionável à cotação.
-- `/tubings`: configuração técnica e cotação do TU1 ASTM A269 em barras de 6 m.
+- `/skid-services`: coengenharia, briefing técnico enviável e catálogo de
+  serviços já documentados.
+- `/skid-services/tube-cutting`: ficha do serviço de Corte de tubo, com dados
+  publicados e inclusão direta na Lista de cotação.
+- `/tubings`: configuração técnica e cotação do TU1 ASTM A269 em barras de 6 m,
+  com acesso ao catálogo oficial em PDF.
 - `/flanges`: hub de flanges com acesso ao F300.
 - `/flanges/f300`: ficha técnica do flange F300.
-- `/manifolds`: apresentação inicial da futura linha de manifolds.
+- `/manifolds`: catálogo de manifolds de 2, 3 e 5 vias.
+- `/manifolds/[slug]`: fichas sem splitter, com configuração para cotação,
+  desenho dimensional, construção, pressão e produtos relacionados.
 
 ### Catálogos para impressão
 
@@ -93,7 +98,9 @@ QUOTE_FROM_EMAIL=
 QUOTE_TO_EMAIL=vendas@skidpower.com
 ```
 
-Sem essas variáveis, o fluxo preserva o rascunho e oferece fallback por `mailto:`. Nenhum dado pessoal do solicitante é persistido no servidor.
+Sem essas variáveis, os fluxos de cotação e briefing preservam o rascunho e
+oferecem fallback por `mailto:`. Nenhum dado pessoal do solicitante é persistido
+no servidor.
 
 ## Comandos úteis
 

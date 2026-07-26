@@ -14,8 +14,8 @@ A plataforma organiza as linhas:
 - tubings;
 - flanges;
 - painéis de instrumentação;
-- serviços SKID;
 - manifolds;
+- serviços SKID;
 - selagem e confiabilidade Inpro/Seal.
 
 ## Público
@@ -35,7 +35,7 @@ A home é fixa, sem scroll tradicional.
 Slides atuais:
 
 1. `Início` - tese editorial “Engenharia que entrega excelência.” em duas linhas semânticas, CTA de orçamento, acesso secundário a Produtos e uma régua de clientes com presença; não repete cards de famílias nem credenciais redundantes.
-2. `Produtos` - abre um painel de catálogos técnicos com oito linhas: dupla anilha, conexões roscadas, válvulas, tubings, flanges, painéis, serviços SKID e manifolds.
+2. `Produtos` - abre um painel de catálogos técnicos com oito linhas: dupla anilha, conexões roscadas, válvulas, tubings, flanges, painéis, manifolds e serviços SKID.
 3. `Empresa` - título em uma linha, fotografia arquitetônica ampliada com a marca da fachada preservada, endereços em linhas fortes e botões individuais para Google Maps.
 4. `Soluções` - capacidades de engenharia, Painéis e SKIDs, projetos customizados e confiabilidade como vista principal; o feed Elfsight fica em uma vista interna de Atualizações.
 5. `Inpro/Seal` - proteção permanente de rolamentos, vedação completa de eixos, aplicações e suporte local dentro da própria experiência principal, sem rota ou link externo.
@@ -53,12 +53,17 @@ funcionais próprios. O briefing organiza aplicação, referência inicial de
 plano, variáveis, montagem e material antes do contato com a engenharia.
 Referências de plano nunca devem ser tratadas como conformidade automática.
 
-`/skid-services` é uma frente independente para coengenharia, projetos especiais
-e serviços industriais sob consulta. A conversa de projeto permanece ampla; os
-serviços documentados aparecem como itens próprios de catálogo. O primeiro é
-`Corte de tubo`, apresentado com o banner e o ícone fornecidos pela Skid Power e
-adicionado à Lista de cotação como serviço, sem material ou sistema de medida
-artificiais.
+`/skid-services` é uma frente independente para coengenharia e projetos
+especiais. A proposta ampla e o briefing estruturado lideram a página; o cliente
+informa contato, estágio, aplicação, desafio, entregáveis e prazo, e
+`/api/project-inquiries` envia esse contexto como e-mail técnico sem armazenar
+dados no servidor. Serviços já documentados ficam em um catálogo secundário.
+
+`/skid-services/tube-cutting` é a ficha própria de `Corte de tubo`. Ela usa
+somente os parâmetros publicados no catálogo do cortador, entra na Lista de
+cotação como serviço e não herda material, rosca ou sistema de medida de
+componentes. O banner e o ícone usam nomes versionados por hash para impedir que
+CDNs e o otimizador de imagens mantenham masters antigos após um redeploy.
 
 A visão geral de Painéis oferece três caminhos diretos e equivalentes:
 `Construir meu painel`, `Ver Planos API` e `Falar com engenharia`.
@@ -73,11 +78,24 @@ A visão geral de Painéis oferece três caminhos diretos e equivalentes:
 - TU1 é apresentado como tubing ASTM A269. O grau exato do aço e os certificados
   são confirmados na proposta; o site não transforma a norma em uma promessa de
   material não documentada.
+- O catálogo oficial do TU1 fica disponível em
+  `public/assets/catalogs/Skid-Power-Tubings-TU1-ASTM-A269.pdf` e abre a partir
+  da própria bancada de Tubings.
 - `/flanges` é o hub dedicado da linha e contém, nesta fase, o flange F300.
   `/flanges/f300` reutiliza a ficha técnica canônica e retorna ao catálogo de
   flanges.
-- `/manifolds` estabelece a futura linha de catálogo, com contato técnico e
-  solicitação de especificação, sem publicar geometrias ou dimensões provisórias.
+- `/manifolds` organiza oito modelos em três famílias: 2, 3 e 5 vias.
+- `/manifolds/[slug]` oferece Visão geral, Dimensões, Construção e Pressão,
+  configuração de interfaces, material, gaxeta, ponta de haste e quantidade.
+- Manifolds não usam splitter. A fotografia clara ocupa o palco da Visão geral;
+  a fotografia preta pertence ao hub e aos relacionados; o desenho registrado
+  aparece somente em Dimensões.
+- Os PDFs de referência entregues em `assets/MANIFOLDS` são fonte interna. Eles,
+  suas marcas e suas páginas não são publicados no site.
+- Cada variante de manifold é resolvida novamente no servidor antes de entrar
+  no e-mail de cotação. A pressão de 6000 psig é referência máxima publicada e
+  permanece acompanhada da necessidade de validar material, gaxeta, temperatura,
+  interfaces, fluido e o componente de menor classificação.
 
 O filme persistente à direita alterna entre `public/assets/background.mp4` no
 tema claro e `public/assets/background_black.mp4` no tema escuro. Ambos ocupam o

@@ -99,8 +99,8 @@ Não usar `tracking-tight`.
   planos de referência com texto e fluxo próprios, sem reutilizar arte de
   terceiros. Referências API são apenas entradas de briefing até validação
   formal.
-- `/skid-services` é independente e usa uma leitura em três estágios, sem
-  reaproveitar as tabs de Painéis.
+- `/skid-services` é independente e alterna entre apresentação e briefing, sem
+  reaproveitar as tabs de Painéis. No mobile, apenas o conteúdo interno rola.
 
 ## Componentes
 
@@ -339,6 +339,16 @@ de internacionalizar.
   roscados usam NPT fixo e o configurador exibe a pressão publicada da variante.
 - TU1 explicita `6 M` no código configurado e preserva `1 unidade = 1 barra
   completa de 6 m` no configurador, na Lista de cotação e no e-mail.
+- O PDF do TU1 abre por `Ver catálogo` ao lado do título da bancada, sem
+  substituir o configurador técnico.
+- `/manifolds` contém 2, 3 e 5 vias; cada ficha usa foto clara na Visão geral,
+  foto preta no hub/relacionados e desenho apenas em Dimensões.
+- Manifolds não usam splitter. Interfaces, gaxeta, ponta da haste, material e
+  quantidade formam uma variante canônica resolvida novamente no servidor.
+- PDFs de terceiros usados como referência de Manifolds nunca entram em
+  `public/`, downloads ou links visíveis.
 - `/skid-services` separa a proposta ampla de coengenharia dos itens de serviço.
-  `Corte de tubo` usa mídia própria, entra na Lista de cotação como `service` e
-  nunca herda material, rosca ou sistema de medida de componentes.
+  O briefing usa campos estruturados, honeypot, tempo mínimo, rascunho de sessão,
+  envio Resend e fallback por e-mail.
+- `Corte de tubo` usa mídia versionada e rota própria, entra na Lista de cotação
+  como `service` e nunca herda material, rosca ou sistema de medida de componentes.

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "catalog:pdf": "node scripts/generate-fitting-catalogs.mjs pt && node scripts/generate-fitting-catalogs.mjs en && node scripts/generate-fitting-catalogs.mjs es"
+    "catalog:pdf": "node scripts/generate-fitting-catalogs.mjs pt && node scripts/generate-fitting-catalogs.mjs en && node scripts/generate-fitting-catalogs.mjs es",
+    "catalog:technical": "node scripts/generate-technical-catalogs.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",

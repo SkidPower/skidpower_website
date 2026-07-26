@@ -18,9 +18,9 @@ export const TUBE_CUTTING_SERVICE: ServiceVariant = {
     es: "Corte de tubo",
   },
   details: {
-    pt: "Serviço sob desenho; diâmetro, material, quantidade e tolerâncias definidos com a engenharia",
-    en: "Made-to-drawing service; diameter, material, quantity and tolerances defined with engineering",
-    es: "Servicio según plano; diámetro, material, cantidad y tolerancias definidos con ingeniería",
+    pt: "Corte tipo rolamento na faixa publicada de 5 a 50 mm; diâmetro, material e quantidade validados pela engenharia",
+    en: "Roller-type cutting within the published 5 to 50 mm range; diameter, material and quantity validated by engineering",
+    es: "Corte tipo rodamiento dentro del rango publicado de 5 a 50 mm; diámetro, material y cantidad validados por ingeniería",
   },
 };
 

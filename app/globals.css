@@ -247,6 +247,26 @@ body {
   box-shadow: 0 18px 52px rgb(8 9 11 / 0.09);
 }
 
+.skid-service-entry {
+  container-type: inline-size;
+}
+
+.skid-brief-form,
+.tube-cutting-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+.skid-brief-form::-webkit-scrollbar,
+.tube-cutting-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.skid-brief-form::-webkit-scrollbar-thumb,
+.tube-cutting-content::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+}
+
 /* Institutional one-page */
 .home-stage-grid,
 .home-copy-stage,
@@ -612,15 +632,34 @@ body {
   }
 
   .skid-services-layout {
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
     gap: 14px;
-    overflow: hidden;
+    overflow-y: auto;
     padding-top: 14px;
     padding-bottom: 10px;
+    scrollbar-width: none;
   }
 
-  .skid-service-stage {
-    grid-template-rows: minmax(180px, 1fr) auto;
+  .skid-services-layout::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skid-service-catalog {
+    min-height: 520px;
+  }
+
+  .skid-briefing-layout {
+    grid-template-rows: auto minmax(520px, 1fr);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .skid-briefing-layout::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tube-cutting-hero {
+    grid-template-rows: auto minmax(320px, 52vh);
   }
 
   .home-copy-stage {
@@ -847,12 +886,62 @@ body {
     margin-top: 13px;
   }
 
+  .skid-services-layout {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .skid-services-intro {
+    min-height: auto;
+    justify-content: flex-start;
+    padding-bottom: 20px;
+  }
+
+  .skid-services-title {
+    font-size: 36px;
+    line-height: 0.96;
+  }
+
+  .skid-project-process {
+    margin-top: 16px;
+  }
+
+  .skid-service-catalog {
+    min-height: 0;
+  }
+
+  .skid-service-entry {
+    flex: none;
+  }
+
+  .skid-service-entry > a {
+    min-height: 210px;
+  }
+
+  .skid-service-entry > div:last-child {
+    padding: 18px 20px;
+  }
+
+  .skid-service-entry-project > button {
+    align-self: start;
+    height: 40px;
+    min-height: 40px;
+  }
+
   .skid-service-stage > div:last-child {
     padding: 12px 14px;
   }
 
   .skid-service-stage > div:last-child > div {
     gap: 10px;
+  }
+
+  .skid-service-entry-project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skid-service-entry-project > button {
+    justify-self: start;
   }
 
   .generic-line-stage > div.relative {
@@ -1299,6 +1388,52 @@ body {
     padding-bottom: 10px;
   }
 
+  .skid-project-process {
+    margin-top: 16px;
+  }
+
+  .skid-service-catalog > div:first-child {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .skid-briefing-layout {
+    gap: 18px;
+    padding-top: 10px;
+    padding-bottom: 0;
+  }
+
+  .skid-brief-form {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .tube-cutting-workbench {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+
+  .tube-cutting-hero {
+    gap: 18px;
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+
+  .tube-cutting-hero h1 {
+    font-size: clamp(42px, 4.5vw, 62px);
+  }
+
+  .tube-cutting-quote {
+    margin-top: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .tube-cutting-features {
+    height: 122px;
+    padding-top: 8px;
+  }
+
   .tubings-body {
     margin-top: 8px;
     font-size: 12px;
@@ -1453,7 +1588,51 @@ body {
   }
 }
 
+@media (min-width: 1024px) and (max-height: 800px) {
+  .tubings-body {
+    display: none;
+  }
+}
+
 @media (min-width: 1024px) and (max-height: 760px) {
+  .manifold-product {
+    padding-top: 7px;
+    padding-bottom: 8px;
+  }
+
+  .manifold-product-header {
+    padding-bottom: 5px;
+  }
+
+  .manifold-overview-main {
+    gap: 14px;
+    padding-top: 7px;
+    padding-bottom: 6px;
+  }
+
+  .manifold-config {
+    margin-top: 7px;
+    padding: 9px 11px;
+  }
+
+  .manifold-config .mt-3 {
+    margin-top: 6px;
+  }
+
+  .manifold-config select,
+  .manifold-config .h-9 {
+    height: 33px;
+  }
+
+  .manifold-related > div {
+    height: 78px;
+  }
+
+  .manifold-panel {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
   .tubings-body {
     display: none;
   }
@@ -1481,6 +1660,40 @@ body {
 }
 
 @media (min-width: 1024px) and (max-height: 680px) {
+  .manifold-overview-main h2 + p {
+    display: none;
+  }
+
+  .manifold-overview-main h2 {
+    margin-top: 0;
+    font-size: 14px;
+  }
+
+  .manifold-config {
+    padding: 7px 9px;
+  }
+
+  .manifold-config .mt-3 {
+    margin-top: 4px;
+  }
+
+  .manifold-config select,
+  .manifold-config .h-9 {
+    height: 30px;
+  }
+
+  .manifold-related > p {
+    display: none;
+  }
+
+  .manifold-related > div {
+    height: 70px;
+  }
+
+  .manifold-panel h1 {
+    font-size: 28px;
+  }
+
   .valve-workbench {
     padding-top: 5px;
     padding-bottom: 7px;
@@ -1683,6 +1896,91 @@ body {
     display: none;
   }
 
+  .skid-project-process {
+    margin-top: 10px;
+  }
+
+  .skid-service-catalog > div:first-child {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .skid-service-catalog > div:first-child p {
+    display: none;
+  }
+
+  .skid-service-entry > div:last-child {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .skid-service-entry > div:last-child p {
+    display: none;
+  }
+
+  .skid-briefing-layout {
+    gap: 14px;
+    padding-top: 7px;
+    padding-bottom: 0;
+  }
+
+  .skid-briefing-intro > p:nth-of-type(2) {
+    display: none;
+  }
+
+  .skid-briefing-intro > div {
+    margin-top: 8px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .skid-brief-form {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+
+  .tube-cutting-workbench {
+    padding-top: 5px;
+    padding-bottom: 7px;
+  }
+
+  .tube-cutting-header {
+    padding-bottom: 5px;
+  }
+
+  .tube-cutting-content {
+    overflow-y: auto;
+  }
+
+  .tube-cutting-hero {
+    gap: 14px;
+    padding-top: 7px;
+  }
+
+  .tube-cutting-hero h1 {
+    margin-top: 3px;
+    font-size: 43px;
+  }
+
+  .tube-cutting-hero > div:first-child > p:nth-of-type(2) {
+    display: none;
+  }
+
+  .tube-cutting-hero dl,
+  .tube-cutting-quote {
+    margin-top: 8px;
+  }
+
+  .tube-cutting-quote {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .tube-cutting-features {
+    height: 112px;
+    padding-top: 6px;
+  }
+
   .panels-workbench {
     padding-top: 6px;
     padding-bottom: 8px;
@@ -1784,6 +2082,32 @@ body {
   .technical-hub-card-content > span:first-child > span:nth-child(2) {
     margin-top: 2px;
     font-size: 7px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .manifold-product-header {
+    align-items: stretch;
+  }
+
+  .manifold-overview-main {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .manifold-overview-main > div:first-child {
+    flex: none;
+    overflow: visible;
+  }
+
+  .manifold-product-stage {
+    min-height: 280px;
+    flex: 0 0 280px;
+  }
+
+  .manifold-panel {
+    overflow-y: auto;
   }
 }
 

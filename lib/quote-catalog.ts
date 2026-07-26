@@ -33,13 +33,22 @@ import {
   getServiceVariantById,
   type ServiceVariant,
 } from "@/lib/services-catalog";
+import {
+  formatManifoldVariant,
+  getManifoldPackingLabel,
+  getManifoldProduct,
+  getManifoldTipLabel,
+  getManifoldVariantById,
+  type ManifoldVariant,
+} from "@/lib/manifolds-catalog";
 
 export type ResolvedQuoteVariant =
   | { kind: "double-ferrule"; variant: S68Variant }
   | { kind: "pipe-fitting"; variant: PipeFittingVariant }
   | { kind: "tubing"; variant: TubingVariant }
   | { kind: "valve"; variant: ValveVariant }
-  | { kind: "service"; variant: ServiceVariant };
+  | { kind: "service"; variant: ServiceVariant }
+  | { kind: "manifold"; variant: ManifoldVariant };
 
 export function getQuoteVariantById(variantId: string): ResolvedQuoteVariant | undefined {
   const doubleFerrule = getVariantById(variantId);
@@ -56,6 +65,9 @@ export function getQuoteVariantById(variantId: string): ResolvedQuoteVariant | u
 
   const service = getServiceVariantById(variantId);
   if (service) return { kind: "service", variant: service };
+
+  const manifold = getManifoldVariantById(variantId);
+  if (manifold) return { kind: "manifold", variant: manifold };
 
   return undefined;
 }
@@ -101,6 +113,7 @@ export function quoteVariantRequiresThread(resolved: ResolvedQuoteVariant) {
 
   if (resolved.kind === "tubing") return false;
   if (resolved.kind === "service") return false;
+  if (resolved.kind === "manifold") return false;
   if (resolved.kind === "valve") {
     return getValveProduct(resolved.variant.productCode)?.connectionType === "threaded";
   }
@@ -114,6 +127,11 @@ export function quoteVariantSupportsMaterial(
 ) {
   if (resolved.kind === "tubing") return material === "stainless-a269";
   if (resolved.kind === "service") return material === "special";
+  if (resolved.kind === "manifold") {
+    return Boolean(
+      getManifoldProduct(resolved.variant.productCode)?.materials.includes(material),
+    );
+  }
   if (resolved.kind === "valve") {
     return Boolean(
       getValveProduct(resolved.variant.productCode)?.materials.includes(material),
@@ -141,6 +159,9 @@ export function formatQuoteVariant(
   if (resolved.kind === "service") {
     return resolved.variant.name[locale];
   }
+  if (resolved.kind === "manifold") {
+    return formatManifoldVariant(resolved.variant, locale);
+  }
   return formatFittingVariant(resolved.variant, threadStandard);
 }
 
@@ -165,6 +186,26 @@ export function getQuoteVariantDetails(
 
   if (resolved.kind === "service") {
     return resolved.variant.details[locale];
+  }
+
+  if (resolved.kind === "manifold") {
+    const product = getManifoldProduct(resolved.variant.productCode);
+    const mounting = product?.mounting === "direct"
+      ? locale === "en" ? "direct mounting" : locale === "es" ? "montaje directo" : "montagem direta"
+      : locale === "en" ? "remote mounting" : locale === "es" ? "montaje remoto" : "montagem remota";
+    const process = locale === "en" ? "process" : locale === "es" ? "proceso" : "processo";
+    const instrument = locale === "en" ? "instrument" : "instrumento";
+    const drain = locale === "en" ? "drain" : locale === "es" ? "drenaje" : "dreno";
+    const packing = locale === "en" ? "packing" : locale === "es" ? "empaquetadura" : "gaxeta";
+    const tip = locale === "en" ? "tip" : locale === "es" ? "punta" : "ponta";
+    return [
+      mounting,
+      `${process}: ${resolved.variant.processConnection}`,
+      `${instrument}: ${resolved.variant.instrumentConnection}`,
+      `${drain}: ${resolved.variant.drainConnection}`,
+      `${packing}: ${getManifoldPackingLabel(resolved.variant.packing, locale)}`,
+      `${tip}: ${getManifoldTipLabel(resolved.variant.stemTip, locale)}`,
+    ].join(" · ");
   }
 
   if (resolved.kind === "pipe-fitting") {
@@ -219,7 +260,14 @@ export function getQuoteVariantHref(resolved: ResolvedQuoteVariant) {
     return `/pipe-fittings/${resolved.variant.productCode.toLowerCase()}`;
   }
   if (resolved.kind === "tubing") return "/tubings";
-  if (resolved.kind === "service") return "/skid-services";
+  if (resolved.kind === "service") {
+    return resolved.variant.variantId === "service-tube-cutting"
+      ? "/skid-services/tube-cutting"
+      : "/skid-services";
+  }
+  if (resolved.kind === "manifold") {
+    return `/manifolds/${resolved.variant.productCode.toLowerCase()}`;
+  }
   if (resolved.kind === "valve") {
     return `/valves/${resolved.variant.productCode.toLowerCase()}`;
   }

@@ -16,6 +16,7 @@ import {
   type PipeFittingFamilyId,
   type PipeFittingProduct,
 } from "@/lib/pipe-fittings-catalog";
+import { technicalCatalogPdf } from "@/lib/catalog-publications";
 
 const copy = {
   pt: {
@@ -148,7 +149,7 @@ export default function PipeFittingsHub() {
             <p className="technical-hub-intro mt-2 hidden max-w-3xl text-sm text-ink-soft sm:block">{c.body}</p>
           </div>
           <a
-            href="/assets/pipe-fittings/catalogo-conexoes-roscadas.pdf"
+            href={technicalCatalogPdf("pipe-fittings", locale)}
             target="_blank"
             rel="noreferrer"
             className="hidden shrink-0 items-center gap-2 rounded-md border border-line px-4 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-gold hover:text-gold-deep sm:flex"

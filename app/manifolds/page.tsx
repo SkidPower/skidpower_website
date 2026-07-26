@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import ManifoldsWorkbench from "@/components/manifolds/ManifoldsWorkbench";
+import ManifoldsHub from "@/components/manifolds/ManifoldsHub";
 
 export const metadata: Metadata = {
   title: "Manifolds | Skid Power",
-  description: "Linha de manifolds para instrumentação e controle de fluidos Skid Power.",
+  description:
+    "Catálogo técnico de manifolds Skid Power de 2, 3 e 5 vias para instrumentação.",
 };
 
 export default function ManifoldsPage() {
-  return <ManifoldsWorkbench />;
+  return <ManifoldsHub />;
 }

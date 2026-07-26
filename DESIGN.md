@@ -91,13 +91,17 @@ solução, empresa, Inpro/Seal, orçamento e catálogos/datasheets.
 ## Serviços SKID
 
 - `/skid-services` é uma rota própria e não aparece como aba de Painéis.
-- O título `Serviços Skid Power` e a abertura editorial comunicam coengenharia,
-  projetos especiais e disponibilidade para discutir qualquer novo escopo.
-- Serviços documentados ocupam um palco de catálogo próprio sem limitar a
-  proposta da área. `Corte de tubo` usa `corte_tubo_banner.png`, informa apenas
-  os dados publicados e oferece uma ação direta para a Lista de cotação.
-- `corte_tubo_icon.png` representa a área de Serviços Skid Power na grade de
-  Produtos, sem transformar o serviço em uma nova família de componentes.
+- A abertura editorial comunica coengenharia e conduz a um briefing estruturado;
+  o catálogo fica à direita como prova de serviços já documentados, sem fazer do
+  primeiro item toda a proposta da área.
+- O briefing troca a página internamente, preserva o rascunho em `sessionStorage`
+  e organiza uma mensagem para a engenharia sem usar um formulário genérico.
+- `/skid-services/tube-cutting` apresenta `Corte de tubo` em uma ficha curta,
+  usa somente os dados do catálogo específico e oferece ação direta para a Lista
+  de cotação.
+- `corte_tubo_banner.c393f4cf.png` e `corte_tubo_icon.c012e896.png` representam
+  os masters atuais. O hash no nome faz parte da estratégia de invalidação de
+  cache da Vercel e do `next/image`.
 
 ## Tubings, Flanges E Manifolds
 
@@ -105,11 +109,21 @@ solução, empresa, Inpro/Seal, orçamento e catálogos/datasheets.
   cotação. A equivalência `1 unidade = 1 barra completa de 6 m` aparece como
   faixa de fornecimento dentro do configurador e como parte do código resolvido.
   A imagem ocupa o plano direito apenas quando a altura comporta; o cabeçalho usa
-  tabs distribuídas para facilitar descoberta em telas largas.
+  tabs distribuídas para facilitar descoberta em telas largas. O catálogo PDF
+  oficial abre por uma ação compacta ao lado de `Tubing sem costura`.
 - `/flanges` replica a lógica de hub técnico com um único F300, preservando
   espaço editorial sem criar produtos fictícios.
-- `/manifolds` é uma página de linha em preparação, com contato e solicitação de
-  especificação; não simula catálogo sem dados técnicos.
+- `/manifolds` usa o hub técnico por famílias de 2, 3 e 5 vias, com fotografia
+  preta dominante e cards quadrados no desktop.
+- `/manifolds/[slug]` mantém o plano de produto aberto, mas não usa splitter:
+  configuração e identidade ficam à esquerda, a fotografia clara domina a
+  direita e a régua de relacionados ocupa a base.
+- O desenho dimensional pertence exclusivamente à aba Dimensões, em bancada
+  branca e sem filtros que alterem cotas.
+- Construção traduz o arranjo funcional em contagens de isolamento, equalização
+  e alívio; Pressão usa uma leitura técnica única, sem cards promocionais.
+- Em telas baixas, texto auxiliar e espaçamentos compactam antes da peça, dos
+  seletores, das tabs ou da régua relacionada.
 
 ## Válvulas
 
