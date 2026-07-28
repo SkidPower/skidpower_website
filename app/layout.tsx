@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Archivo, Inter } from "next/font/google";
 import SiteProviders from "@/components/providers/SiteProviders";
-import { localeForHost, localeToHtmlLang } from "@/lib/domain-locale";
+import { localeForRequest, localeToHtmlLang } from "@/lib/domain-locale";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,8 +19,9 @@ const archivo = Archivo({
 
 async function getRequestLocale() {
   const requestHeaders = await headers();
-  return localeForHost(
+  return localeForRequest(
     requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host"),
+    requestHeaders.get("accept-language"),
   );
 }
 

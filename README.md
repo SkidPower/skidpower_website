@@ -39,6 +39,9 @@ O posicionamento da marca é **Brazilian Engineering for Global Industry Since 2
   no configurador e inclusão direta na lista de cotação.
 - Lista de cotação persistente com variantes, material, unidade de medida e padrão de rosca.
 - `/quote`: compositor de RFQ com aparência de e-mail e envio para vendas.
+- PT, EN e ES são escolhidos automaticamente na primeira visita pelo idioma
+  preferido do navegador, sem solicitar localização; uma escolha manual fica
+  salva neste navegador e tem prioridade.
 - `/panels`: apresentação de painéis montados, construtor de briefing técnico e
   biblioteca própria com 26 planos de selagem.
 - `/skid-services`: coengenharia, briefing técnico enviável e catálogo de

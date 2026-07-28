@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { localeForLanguages } from "@/lib/domain-locale";
 import { dictionary, type Locale } from "@/lib/i18n";
 
 const STORAGE_KEY = "skidpower-locale";
@@ -26,7 +27,15 @@ export function LocaleProvider({
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "pt" || stored === "en" || stored === "es") {
       setLocaleState(stored);
+      return;
     }
+
+    const browserLocale = localeForLanguages(
+      window.navigator.languages?.length
+        ? window.navigator.languages
+        : [window.navigator.language],
+    );
+    if (browserLocale) setLocaleState(browserLocale);
   }, []);
 
   const setLocale = (nextLocale: Locale) => {

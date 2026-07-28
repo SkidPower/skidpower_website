@@ -501,3 +501,28 @@ test("quote sends directly, confirms the copy and preserves the fallback", async
     "isac-fallback@example.com",
   );
 });
+
+test("browser language selects PT, EN or ES and manual choice persists", async ({
+  browser,
+}) => {
+  for (const [browserLocale, htmlLang] of [
+    ["pt-BR", "pt-BR"],
+    ["en-US", "en"],
+    ["es-ES", "es"],
+  ] as const) {
+    const context = await browser.newContext({ locale: browserLocale });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", htmlLang);
+    await context.close();
+  }
+
+  const context = await browser.newContext({ locale: "en-US" });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.getByRole("button", { name: "PT", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await context.close();
+});
