@@ -157,7 +157,7 @@ const productImages = {
 
 const links = {
   whatsapp:
-    "https://wa.me/?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power.",
+    "https://wa.me/551145222237?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power.",
   linkedin: "https://br.linkedin.com/company/skid-power",
   doubleFerruleCatalog: "/assets/catalogs/Skid Power Dupla Anilha.pdf",
   valveCatalog: "/assets/catalogo_valvula_esfera.pdf",

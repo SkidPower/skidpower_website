@@ -23,7 +23,7 @@ interface SlidesProps {
 }
 
 const whatsappHref =
-  "https://wa.me/?text=Ol%C3%A1%2C%20quero%20falar%20com%20a%20engenharia%20da%20Skid%20Power.";
+  "https://wa.me/551145222237?text=Ol%C3%A1%2C%20quero%20falar%20com%20a%20engenharia%20da%20Skid%20Power.";
 
 const container: Variants = {
   hidden: { opacity: 0, y: 18 },

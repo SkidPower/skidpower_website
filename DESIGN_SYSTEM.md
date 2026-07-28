@@ -228,9 +228,19 @@ Cotação:
 - ícone `FileText`, nunca carrinho;
 - lista editável à esquerda, mensagem estruturada à direita;
 - campos de mensagem parecem linhas de e-mail, não formulário de contato genérico;
-- `Cc` fica no cabeçalho e só aceita endereço do mesmo domínio do remetente;
-- CTA final usa `Enviar solicitação`; fallback usa `Abrir no meu e-mail`;
-- estados obrigatórios: vazio, edição, envio, sucesso, erro e fallback.
+- itens usam miniatura técnica, identificação, configuração e quantidade;
+- `Para` é bloqueado em `vendas@skidpower.com`; `Cc` permanece editável e aceita
+  qualquer endereço válido;
+- observações livres aparecem antes dos dados de contato; aplicação, fluido,
+  pressão e condições ficam em contexto técnico recolhível;
+- CTA final `Enviar solicitação` usa a API do site, exibe progresso e só confirma
+  sucesso depois da aceitação do provedor;
+- falhas preservam o rascunho e revelam o fallback para o cliente de e-mail;
+  ações auxiliares copiam a solicitação ou geram um PDF A4 de marca;
+- telefone aceita máscara brasileira de fixo ou celular; pressão aceita apenas
+  valores numéricos; entrega usa uma lista de UFs;
+- estados obrigatórios: vazio, edição, validação, enviando, enviado com referência,
+  copiado, PDF gerado e erro recuperável.
 
 Catálogos:
 
@@ -327,8 +337,13 @@ de internacionalizar.
 - `/quote` persiste itens sem persistir dados pessoais em `localStorage`.
 - Splitter funciona por mouse, touch e teclado.
 - O splitter preserva margem interna para desenhos maiores; a identidade da peça não invade sua coluna nem o empurra para baixo na Visão Geral.
-- Toda tabela de Dimensões mantém uma coluna de ação fixa à direita com `+` para adicionar uma unidade à Lista de cotação.
-- API valida variantes no servidor e não armazena dados pessoais.
+- Toda tabela de Dimensões mantém uma coluna fixa à direita com
+  `− quantidade +`; o decremento em uma unidade remove a linha quando chega a zero.
+- PDFs de cotação usam logo branca no cabeçalho carbono, acento dourado,
+  referência da RFQ, dados do solicitante, miniaturas, nome técnico, configuração,
+  quantidade, contexto e rodapé institucional em todas as páginas.
+- A lista limita-se a 50 linhas distintas e permanece local; dados de contato
+  continuam somente na sessão do navegador.
 - `/pipe-fittings` contém sete famílias e 19 códigos K com mídia e fonte
   dimensional normalizadas.
 - Fichas roscadas abrem em Polegada; Milímetro troca somente cotas físicas e
@@ -350,5 +365,8 @@ de internacionalizar.
 - `/skid-services` separa a proposta ampla de coengenharia dos itens de serviço.
   O briefing usa campos estruturados, honeypot, tempo mínimo, rascunho de sessão,
   envio Resend e fallback por e-mail.
+- `/quote` envia um único e-mail HTML de marca para Vendas, com solicitante e Cc
+  opcional na mesma conversa. O feedback usa estados explícitos de enviando,
+  enviado e falha; o check de sucesso nunca é otimista.
 - `Corte de tubo` usa mídia versionada e rota própria, entra na Lista de cotação
   como `service` e nunca herda material, rosca ou sistema de medida de componentes.

@@ -23,6 +23,7 @@ export interface QuoteDraft {
   pressure: string;
   pressureUnit: "bar" | "psi";
   notes: string[];
+  observations: string;
   website: string;
   startedAt: number;
 }
@@ -40,6 +41,7 @@ export const EMPTY_QUOTE_DRAFT: QuoteDraft = {
   pressure: "",
   pressureUnit: "bar",
   notes: [],
+  observations: "",
   website: "",
   startedAt: Date.now(),
 };

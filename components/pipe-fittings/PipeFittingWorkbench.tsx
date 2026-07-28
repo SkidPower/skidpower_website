@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import ComparisonSlider from "@/components/fittings/ComparisonSlider";
+import InlineQuoteQuantity from "@/components/quote/InlineQuoteQuantity";
 import SiteShell from "@/components/layout/SiteShell";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useQuote } from "@/components/providers/QuoteProvider";
@@ -213,7 +214,7 @@ const panelIcon = {
 export default function PipeFittingWorkbench({ product }: { product: PipeFittingProduct }) {
   const { locale } = useLocale();
   const c = copy[locale];
-  const { addItem } = useQuote();
+  const { addItem, decrementItem, getItemQuantity } = useQuote();
   const tables = getPipeFittingDimensionTables(product.code);
   const systems = Object.keys(tables) as VariantSystem[];
   const allVariants = getPipeFittingVariants(product.code);
@@ -338,6 +339,24 @@ export default function PipeFittingWorkbench({ product }: { product: PipeFitting
                   table={tables[system]}
                   variants={variants}
                   onAddVariant={(variant) => addVariant(variant, 1)}
+                  getAddedQuantity={(variant) =>
+                    getItemQuantity({
+                      variantId: variant.variantId,
+                      threadStandard: product.requiresThreadStandard
+                        ? threadStandard
+                        : undefined,
+                      material,
+                    })
+                  }
+                  onDecrementVariant={(variant) =>
+                    decrementItem({
+                      variantId: variant.variantId,
+                      threadStandard: product.requiresThreadStandard
+                        ? threadStandard
+                        : undefined,
+                      material,
+                    })
+                  }
                 />
               )}
               {activePanel === "pressure" && <Pressure product={product} locale={locale} copy={c} />}
@@ -529,6 +548,8 @@ function Dimensions({
   table,
   variants,
   onAddVariant,
+  onDecrementVariant,
+  getAddedQuantity,
 }: {
   product: PipeFittingProduct;
   copy: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"];
@@ -538,16 +559,11 @@ function Dimensions({
   table?: PipeFittingDimensionTable;
   variants: PipeFittingVariant[];
   onAddVariant: (variant: PipeFittingVariant) => boolean;
+  onDecrementVariant: (variant: PipeFittingVariant) => void;
+  getAddedQuantity: (variant: PipeFittingVariant) => number;
 }) {
-  const [addedVariantId, setAddedVariantId] = useState("");
-
   const addRow = (variant: PipeFittingVariant) => {
-    if (!onAddVariant(variant)) return;
-    setAddedVariantId(variant.variantId);
-    window.setTimeout(
-      () => setAddedVariantId((current) => current === variant.variantId ? "" : current),
-      1400,
-    );
+    onAddVariant(variant);
   };
 
   return (
@@ -576,13 +592,13 @@ function Dimensions({
                   {table.columns.map((column) => (
                     <th key={column} className="whitespace-nowrap px-3 py-2.5 font-semibold first:text-gold-bright">{column}</th>
                   ))}
-                  <th className="sticky right-0 w-12 bg-strong px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th>
+                  <th className="sticky right-0 w-24 bg-strong px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th>
                 </tr>
               </thead>
               <tbody>
                 {table.rows.map((row, index) => {
                   const variant = variants[index];
-                  const added = variant?.variantId === addedVariantId;
+                  const addedQuantity = variant ? getAddedQuantity(variant) : 0;
                   return (
                     <tr key={`${row[0]}-${index}`} className="border-b border-line hover:bg-gold-wash">
                       {row.map((cell, cellIndex) => (
@@ -591,16 +607,13 @@ function Dimensions({
                         </td>
                       ))}
                       <td className="sticky right-0 bg-surface-card px-2 py-1.5">
-                        <button
-                          type="button"
+                        <InlineQuoteQuantity
+                          quantity={addedQuantity}
+                          itemLabel={row[0]}
                           disabled={!variant}
-                          onClick={() => variant && addRow(variant)}
-                          className={`grid h-8 w-8 place-items-center rounded-md text-white disabled:opacity-40 ${added ? "bg-success" : "bg-strong hover:bg-gold"}`}
-                          aria-label={`${c.addLine}: ${row[0]}`}
-                          title={c.addLine}
-                        >
-                          {added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                        </button>
+                          onIncrement={() => variant && addRow(variant)}
+                          onDecrement={() => variant && onDecrementVariant(variant)}
+                        />
                       </td>
                     </tr>
                   );

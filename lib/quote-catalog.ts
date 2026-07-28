@@ -80,6 +80,59 @@ export function getQuoteVariantSystem(resolved: ResolvedQuoteVariant) {
   return resolved.variant.system;
 }
 
+export function getQuoteVariantImage(resolved: ResolvedQuoteVariant) {
+  if (resolved.kind === "pipe-fitting") {
+    return getPipeFittingProduct(resolved.variant.productCode)?.image ??
+      "/assets/pipe-fittings/products/k100/black.png";
+  }
+  if (resolved.kind === "tubing") return "/assets/tubings.png";
+  if (resolved.kind === "valve") {
+    return getValveProduct(resolved.variant.productCode)?.blackImage ??
+      "/assets/valves/S6800/S6800_BLACK.png";
+  }
+  if (resolved.kind === "service") {
+    return "/assets/skid-services/corte_tubo_icon.c012e896.png";
+  }
+  if (resolved.kind === "manifold") {
+    return getManifoldProduct(resolved.variant.productCode)?.blackImage ??
+      "/assets/manifolds/s-sv2a/black.png";
+  }
+
+  return FITTING_PRODUCTS.find(
+    (product) => product.code === resolved.variant.productCode,
+  )?.image ?? "/assets/fittings/products/s68/black.png";
+}
+
+export function getQuoteProductName(
+  resolved: ResolvedQuoteVariant,
+  locale: Locale,
+) {
+  if (resolved.kind === "pipe-fitting") {
+    return getPipeFittingProduct(resolved.variant.productCode)?.name[locale] ??
+      resolved.variant.productCode;
+  }
+  if (resolved.kind === "tubing") {
+    return locale === "en"
+      ? "Seamless Tubing"
+      : locale === "es"
+        ? "Tubing sin Costura"
+        : "Tubing sem Costura";
+  }
+  if (resolved.kind === "valve") {
+    return getValveProduct(resolved.variant.productCode)?.name[locale] ??
+      resolved.variant.productCode;
+  }
+  if (resolved.kind === "service") return resolved.variant.name[locale];
+  if (resolved.kind === "manifold") {
+    return getManifoldProduct(resolved.variant.productCode)?.name[locale] ??
+      resolved.variant.productCode;
+  }
+
+  return FITTING_PRODUCTS.find(
+    (product) => product.code === resolved.variant.productCode,
+  )?.name[locale] ?? resolved.variant.productCode;
+}
+
 export function formatQuoteQuantity(
   resolved: ResolvedQuoteVariant,
   quantity: number,

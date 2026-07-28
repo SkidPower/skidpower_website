@@ -18,6 +18,7 @@ import {
   Wrench,
 } from "lucide-react";
 import ComparisonSlider from "@/components/fittings/ComparisonSlider";
+import InlineQuoteQuantity from "@/components/quote/InlineQuoteQuantity";
 import SiteShell from "@/components/layout/SiteShell";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useQuote } from "@/components/providers/QuoteProvider";
@@ -191,7 +192,7 @@ function formatDimension(value: ValveVariant["dimensions"][string]) {
 export default function ValveProductWorkbench({ product }: { product: ValveProduct }) {
   const { locale } = useLocale();
   const c = copy[locale];
-  const { addItem } = useQuote();
+  const { addItem, decrementItem, getItemQuantity } = useQuote();
   const variants = useMemo(() => getValveVariants(product.code), [product.code]);
   const systems = useMemo(
     () => [...new Set(variants.map((variant) => variant.system))] as ValveSystem[],
@@ -470,11 +471,20 @@ export default function ValveProductWorkbench({ product }: { product: ValveProdu
                               {column} <span className="text-white/45">{dimensionUnit(column)}</span>
                             </th>
                           ))}
-                          <th className="w-12 px-2 py-2.5" />
+                          <th className="w-24 px-2 py-2.5" />
                         </tr>
                       </thead>
                       <tbody>
-                        {systemVariants.map((variant) => (
+                        {systemVariants.map((variant) => {
+                          const addedQuantity = getItemQuantity({
+                            variantId: variant.variantId,
+                            threadStandard:
+                              product.connectionType === "threaded"
+                                ? threadStandard
+                                : undefined,
+                            material,
+                          });
+                          return (
                           <tr key={variant.variantId} className="border-b border-line text-xs text-ink transition-colors hover:bg-gold-wash">
                             <td className="px-3 py-2.5 font-mono font-black">
                               {variant.size}{variant.system === "metric" ? " mm" : ""}
@@ -488,18 +498,25 @@ export default function ValveProductWorkbench({ product }: { product: ValveProdu
                               );
                             })}
                             <td className="px-2 py-1.5 text-right">
-                              <button
-                                type="button"
-                                onClick={() => addVariant(variant)}
-                                title={c.directAdd}
-                                aria-label={`${c.directAdd}: ${formatValveVariant(variant, threadStandard)}`}
-                                className="grid h-8 w-8 place-items-center rounded-md border border-line bg-surface-card text-ink transition-colors hover:border-gold hover:bg-gold hover:text-black"
-                              >
-                                <Plus className="h-4 w-4" />
-                              </button>
+                              <InlineQuoteQuantity
+                                quantity={addedQuantity}
+                                itemLabel={formatValveVariant(variant, threadStandard)}
+                                onIncrement={() => addVariant(variant)}
+                                onDecrement={() =>
+                                  decrementItem({
+                                    variantId: variant.variantId,
+                                    threadStandard:
+                                      product.connectionType === "threaded"
+                                        ? threadStandard
+                                        : undefined,
+                                    material,
+                                  })
+                                }
+                              />
                             </td>
                           </tr>
-                        ))}
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { ThreadStandard } from "@/lib/fittings-catalog";
 import {
   DEFAULT_FITTING_MATERIAL,
@@ -16,6 +17,7 @@ import {
 import type { QuoteItem } from "@/lib/quote-types";
 
 const STORAGE_KEY = "skidpower-quote-items";
+export const QUOTE_RETURN_KEY = "skidpower-quote-return-href";
 const MAX_LINES = 50;
 const MAX_QUANTITY = 9999;
 
@@ -32,6 +34,8 @@ interface QuoteContextValue {
   itemCount: number;
   totalQuantity: number;
   addItem: (item: AddQuoteItem) => { ok: boolean; reason?: "limit" };
+  getItemQuantity: (item: Omit<AddQuoteItem, "productCode" | "quantity">) => number;
+  decrementItem: (item: Omit<AddQuoteItem, "productCode" | "quantity">) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
   removeItem: (lineId: string) => void;
   clearItems: () => void;
@@ -42,9 +46,29 @@ const QuoteContext = createContext<QuoteContextValue | null>(null);
 const clampQuantity = (value: number) =>
   Math.min(MAX_QUANTITY, Math.max(1, Math.round(Number.isFinite(value) ? value : 1)));
 
+const quoteLineId = (
+  item: Pick<AddQuoteItem, "variantId" | "threadStandard" | "material">,
+) => `${item.variantId}:${item.threadStandard ?? "none"}:${item.material}`;
+
 export function QuoteProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [items, setItems] = useState<QuoteItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    if (pathname === "/quote") return;
+
+    const rememberCurrentLocation = () => {
+      window.sessionStorage.setItem(
+        QUOTE_RETURN_KEY,
+        `${window.location.pathname}${window.location.search}${window.location.hash}`,
+      );
+    };
+
+    rememberCurrentLocation();
+    window.addEventListener("hashchange", rememberCurrentLocation);
+    return () => window.removeEventListener("hashchange", rememberCurrentLocation);
+  }, [pathname]);
 
   useEffect(() => {
     try {
@@ -79,7 +103,11 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
           const threadStandard = quoteVariantRequiresThread(resolved)
             ? (item.threadStandard as ThreadStandard | undefined) ?? "NPT"
             : undefined;
-          const lineId = `${item.variantId}:${threadStandard ?? "none"}:${material}`;
+          const lineId = quoteLineId({
+            variantId: item.variantId,
+            threadStandard,
+            material,
+          });
           const quantity = clampQuantity(Number(item.quantity));
           const existing = migrated.get(lineId);
 
@@ -107,7 +135,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   }, [hydrated, items]);
 
   const addItem: QuoteContextValue["addItem"] = (incoming) => {
-    const lineId = `${incoming.variantId}:${incoming.threadStandard ?? "none"}:${incoming.material}`;
+    const lineId = quoteLineId(incoming);
     const existing = items.find((item) => item.lineId === lineId);
     if (!existing && items.length >= MAX_LINES) return { ok: false, reason: "limit" };
 
@@ -135,6 +163,19 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
       itemCount: items.length,
       totalQuantity: items.reduce((sum, item) => sum + item.quantity, 0),
       addItem,
+      getItemQuantity: (item) =>
+        items.find((quoteItem) => quoteItem.lineId === quoteLineId(item))?.quantity ?? 0,
+      decrementItem: (item) => {
+        const lineId = quoteLineId(item);
+        setItems((current) =>
+          current.flatMap((quoteItem) => {
+            if (quoteItem.lineId !== lineId) return [quoteItem];
+            return quoteItem.quantity > 1
+              ? [{ ...quoteItem, quantity: quoteItem.quantity - 1 }]
+              : [];
+          }),
+        );
+      },
       updateQuantity: (lineId, quantity) =>
         setItems((current) =>
           current.map((item) =>

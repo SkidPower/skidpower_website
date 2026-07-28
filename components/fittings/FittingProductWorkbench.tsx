@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, FileText, Gauge, Minus, Plus, Ruler, Wrench } from "lucide-react";
 import ComparisonSlider from "@/components/fittings/ComparisonSlider";
 import DoubleFerrulePanel from "@/components/fittings/DoubleFerrulePanel";
+import InlineQuoteQuantity from "@/components/quote/InlineQuoteQuantity";
 import SiteShell from "@/components/layout/SiteShell";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useQuote } from "@/components/providers/QuoteProvider";
@@ -224,7 +225,7 @@ export default function FittingProductWorkbench({
 }) {
   const { locale } = useLocale();
   const c = copy[locale];
-  const { addItem } = useQuote();
+  const { addItem, decrementItem, getItemQuantity } = useQuote();
   const tables = useMemo(() => getProductDimensionTables(product.code), [product.code]);
   const systems = useMemo(
     () => (["imperial", "metric"] as VariantSystem[]).filter((system) => Boolean(tables[system])),
@@ -330,7 +331,35 @@ export default function FittingProductWorkbench({
                 />
               )}
               {activePanel === "dimensions" && (
-                <Dimensions product={product} copy={c} systems={systems} system={system} changeSystem={changeSystem} table={tables[system]} onAddVariant={addDimensionVariant} />
+                <Dimensions
+                  product={product}
+                  copy={c}
+                  systems={systems}
+                  system={system}
+                  changeSystem={changeSystem}
+                  table={tables[system]}
+                  onAddVariant={addDimensionVariant}
+                  getAddedQuantity={(variant) =>
+                    getItemQuantity({
+                      variantId: variant.variantId,
+                      threadStandard:
+                        product.connectionType === "threaded"
+                          ? threadStandard
+                          : undefined,
+                      material,
+                    })
+                  }
+                  onDecrementVariant={(variant) =>
+                    decrementItem({
+                      variantId: variant.variantId,
+                      threadStandard:
+                        product.connectionType === "threaded"
+                          ? threadStandard
+                          : undefined,
+                      material,
+                    })
+                  }
+                />
               )}
               {activePanel === "ferrule" && <DoubleFerrulePanel />}
               {activePanel === "pressure" && <Pressure copy={c} />}
@@ -473,7 +502,7 @@ function Overview({ product, locale, copy: c, systems, system, changeSystem, var
   );
 }
 
-function Dimensions({ product, copy: c, systems, system, changeSystem, table, onAddVariant }: {
+function Dimensions({ product, copy: c, systems, system, changeSystem, table, onAddVariant, onDecrementVariant, getAddedQuantity }: {
   product: FittingProduct;
   copy: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"];
   systems: VariantSystem[];
@@ -481,16 +510,15 @@ function Dimensions({ product, copy: c, systems, system, changeSystem, table, on
   changeSystem: (value: VariantSystem) => void;
   table: ReturnType<typeof getProductDimensionTables>[VariantSystem];
   onAddVariant: (variant: S68Variant) => boolean;
+  onDecrementVariant: (variant: S68Variant) => void;
+  getAddedQuantity: (variant: S68Variant) => number;
 }) {
-  const [addedVariantId, setAddedVariantId] = useState("");
   const dimensionVariants = getProductVariants(product.code).filter(
     (variant) => variant.system === system,
   );
 
   const addRow = (variant: S68Variant) => {
-    if (!onAddVariant(variant)) return;
-    setAddedVariantId(variant.variantId);
-    window.setTimeout(() => setAddedVariantId((current) => current === variant.variantId ? "" : current), 1400);
+    onAddVariant(variant);
   };
 
   return (
@@ -511,7 +539,65 @@ function Dimensions({ product, copy: c, systems, system, changeSystem, table, on
             </div>
           </aside>
         )}
-        {table ? <div className="soft-scroll min-h-0 flex-1 overflow-auto" data-wheel-lock><table className="w-full min-w-[730px] border-collapse text-left text-xs"><thead className="sticky top-0 z-10 bg-strong text-white"><tr>{table.columns.map((column) => <th key={column} className="whitespace-nowrap px-3 py-2.5 font-semibold first:text-gold-bright">{column}</th>)}<th className="sticky right-0 w-12 bg-strong px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th></tr></thead><tbody>{table.rows.map((row, index) => { const variant = dimensionVariants[index]; const added = variant?.variantId === addedVariantId; return <tr key={`${row[0]}-${index}`} className="border-b border-line hover:bg-gold-wash">{row.map((cell, cellIndex) => <td key={cellIndex} className={`whitespace-nowrap px-3 py-2.5 ${cellIndex === 0 ? "font-mono font-bold text-ink" : "font-mono text-ink-soft"}`}>{cellIndex === 0 ? formatDimensionSku(product, variant, cell) : cell || "—"}</td>)}<td className="sticky right-0 bg-surface-card px-2 py-1.5"><button type="button" disabled={!variant} onClick={() => variant && addRow(variant)} className={`grid h-8 w-8 place-items-center rounded-md text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${added ? "bg-success" : "bg-strong hover:bg-gold"}`} aria-label={`${c.addLine}: ${variant ? formatDimensionSku(product, variant, row[0]) : row[0]}`} title={c.addLine}>{added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}</button></td></tr>; })}</tbody></table></div> : <div className="flex flex-1 flex-col items-center justify-center text-center"><Ruler className="h-7 w-7 text-gold-deep" /><strong className="mt-3 text-base text-ink">{c.unavailable}</strong><p className="mt-2 max-w-md text-xs leading-relaxed text-ink-soft">{c.unavailableBody}</p></div>}
+        {table ? (
+          <div className="soft-scroll min-h-0 flex-1 overflow-auto" data-wheel-lock>
+            <table className="w-full min-w-[760px] border-collapse text-left text-xs">
+              <thead className="sticky top-0 z-10 bg-strong text-white">
+                <tr>
+                  {table.columns.map((column) => (
+                    <th key={column} className="whitespace-nowrap px-3 py-2.5 font-semibold first:text-gold-bright">
+                      {column}
+                    </th>
+                  ))}
+                  <th className="sticky right-0 w-24 bg-strong px-2 py-2.5">
+                    <span className="sr-only">{c.addLine}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row, index) => {
+                  const variant = dimensionVariants[index];
+                  const addedQuantity = variant ? getAddedQuantity(variant) : 0;
+                  const itemLabel = variant
+                    ? formatDimensionSku(product, variant, row[0])
+                    : row[0];
+
+                  return (
+                    <tr key={`${row[0]}-${index}`} className="border-b border-line hover:bg-gold-wash">
+                      {row.map((cell, cellIndex) => (
+                        <td
+                          key={cellIndex}
+                          className={`whitespace-nowrap px-3 py-2.5 ${
+                            cellIndex === 0
+                              ? "font-mono font-bold text-ink"
+                              : "font-mono text-ink-soft"
+                          }`}
+                        >
+                          {cellIndex === 0 ? itemLabel : cell || "—"}
+                        </td>
+                      ))}
+                      <td className="sticky right-0 bg-surface-card px-2 py-1.5">
+                        <InlineQuoteQuantity
+                          quantity={addedQuantity}
+                          itemLabel={itemLabel}
+                          disabled={!variant}
+                          onIncrement={() => variant && addRow(variant)}
+                          onDecrement={() => variant && onDecrementVariant(variant)}
+                        />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center text-center">
+            <Ruler className="h-7 w-7 text-gold-deep" />
+            <strong className="mt-3 text-base text-ink">{c.unavailable}</strong>
+            <p className="mt-2 max-w-md text-xs leading-relaxed text-ink-soft">{c.unavailableBody}</p>
+          </div>
+        )}
       </section>
     </div>
   );

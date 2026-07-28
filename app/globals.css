@@ -75,6 +75,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.quote-select,
+.quote-select option {
+  background-color: var(--color-surface-card);
+  color: var(--color-ink);
+}
+
 /* Metallic emphasis copied from the original S6800 product presentation. */
 .text-gold-gradient {
   background: linear-gradient(

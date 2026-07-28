@@ -163,7 +163,20 @@ Direção escolhida: **produto aberto no plano técnico**.
 - O F300 mantém essa gramática com seletores independentes para Tubo OD, Flange NPS e Classe; sua fonte ANSI é somente em polegadas, o splitter usa a vista flangeada real e o corte técnico alinhado, e Dimensões inclui uma faixa técnica extraída da mensagem inferior do Excel.
 - Sufixos de SKU identificam pedidos, não dimensões. A interface usa as colunas técnicas da fonte para apresentar `1/8`, `1 1/4`, `1 1/2`, milímetros e demais medidas.
 - A aba Dimensões nunca mistura a subcoluna em mm dentro da visualização em polegada, nem a subcoluna em polegada dentro da visualização métrica.
-- Toda linha da aba Dimensões termina em uma ação `+` fixa à direita, adicionando uma unidade diretamente à Lista de cotação e confirmando a inclusão no próprio botão.
+- Toda linha da aba Dimensões termina em um controle `− quantidade +` fixo à
+  direita. O usuário adiciona, confere e desfaz unidades sem sair da tabela.
+- A confirmação do `+` é quantitativa: o botão passa a mostrar quantas unidades da
+  configuração exata já estão na Lista de cotação.
+- `/quote` mantém a leitura de um compositor de e-mail, com miniaturas dos itens à
+  esquerda, destino comercial bloqueado, `Cc` editável, observações em primeiro
+  plano e contexto técnico recolhível.
+- O envio é deliberadamente transparente: o estado de sucesso só aparece após a
+  API confirmar a aceitação do e-mail, acompanhado da referência da RFQ e da
+  confirmação de cópia ao solicitante. Mailto, cópia e PDF permanecem como
+  caminhos alternativos quando a entrega direta falha.
+- O PDF usa A4, cabeçalho carbono com a logo real, faixa dourada, blocos de
+  contato, miniatura e nome técnico por item, contexto, observações e rodapé
+  institucional repetido em todas as páginas.
 - Toda ficha de dupla anilha mantém Polegada como padrão e oferece o mesmo seletor Polegada/Milímetro na Visão Geral e em Dimensões; o F300 exibe `ANSI · Polegada` como sistema fixo porque sua planilha canônica não publica uma tabela métrica.
 - A aba Dupla anilha é o mesmo componente em todas as fichas de produto.
 - Desenhos técnicos permanecem claros, sem efeitos decorativos ou estilização que altere cotas.

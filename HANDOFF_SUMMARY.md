@@ -59,8 +59,8 @@ O ISO 9001 usa `/assets/iso9001.png` somente na home institucional, sem card ou 
 - `/fittings/s68`: ficha especial da União Macho S68
 - `/pipe-fittings`: catálogo das conexões roscadas
 - `/pipe-fittings/[slug]`: ficha individual das conexões K
-- `/quote`: lista de cotação e compositor em formato de e-mail
-- `/api/quotes`: API de envio/validação de RFQ
+- `/quote`: lista de cotação e compositor em formato de e-mail, com envio direto
+  via Resend, confirmação na interface e fallbacks por `mailto:`, cópia e PDF
 - `/catalog/fittings?lang=pt|en|es`: preview do catálogo A4 para impressão/PDF
 
 ## Catálogo Dupla Anilha
@@ -75,7 +75,9 @@ Regras:
 - Fichas usam imagem de produto, desenho técnico e splitter sem moldura pesada.
 - Polegada é o padrão inicial; Milímetro é uma opção separada.
 - Tabelas mostram somente a unidade ativa, sem misturar colunas in/mm.
-- Cada linha de Dimensões tem botão `+` para adicionar diretamente à Lista de cotação.
+- Cada linha de Dimensões tem controle `− quantidade +` ligado diretamente à Lista de cotação.
+- A saída PDF da cotação é A4, multipágina e traz logo, referência, dados do
+  solicitante, miniaturas, nomes técnicos, configurações, contexto e observações.
 - Seletores devem respeitar a geometria real: OD-OD, OD/rosca, solda, redução, flange etc.
 - Materiais da dupla anilha: Inox 316L padrão, Cobre e UNS S32750 Super Duplex.
 - Não inventar normas, rastreabilidade, padrão sanitário ou conformidades sem fonte validada.
@@ -112,7 +114,9 @@ Página de referência visual e funcional.
 - Compositor visual inspirado em e-mail.
 - Campos estruturados, sem textarea livre.
 - Destino padrão: `vendas@skidpower.com`.
-- Fallback `mailto:` quando não houver Resend configurado.
+- Remetente transacional: `orders@skidpower.com`.
+- Um único e-mail inclui Vendas, solicitante e Cc opcional na mesma conversa.
+- Fallback `mailto:` quando não houver Resend configurado ou o envio falhar.
 - Não enviar e-mails reais durante QA.
 
 ## Assets importantes

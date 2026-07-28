@@ -70,7 +70,7 @@ O catálogo contém capa, página dedicada à ISO 9001:2015, sumário visual, fu
 - Framer Motion para transições e interação
 - Lucide React para ícones de interface
 - CSS Modules e tokens de design próprios
-- Resend + Zod na API de solicitações de orçamento
+- Resend + Zod para briefing de projetos e envio direto de cotações comerciais
 - Playwright para QA visual e funcional
 - Chromium, Poppler/PDFium e scripts Node/Python para geração e verificação dos catálogos
 
@@ -90,17 +90,34 @@ PRODUCT.md              Escopo de produto e arquitetura funcional
 
 ## Variáveis de ambiente
 
-Para habilitar o envio real de solicitações pelo Resend, configure:
+Para habilitar o envio direto de briefings e cotações pelo Resend:
+
+1. Adicione e verifique o domínio `skidpower.com` no Resend.
+2. Publique no provedor de DNS os registros fornecidos pelo painel do Resend.
+3. Crie uma API key com permissão de envio.
+4. Configure as variáveis abaixo no `.env.local` e nos ambientes do Vercel.
+5. Faça um novo deploy depois de salvar as variáveis.
 
 ```env
-RESEND_API_KEY=
-QUOTE_FROM_EMAIL=
+RESEND_API_KEY=re_your_api_key
+QUOTE_FROM_EMAIL="Skid Power Orders <orders@skidpower.com>"
 QUOTE_TO_EMAIL=vendas@skidpower.com
+NEXT_PUBLIC_SITE_URL=https://www.skidpower.com
 ```
 
-Sem essas variáveis, os fluxos de cotação e briefing preservam o rascunho e
-oferecem fallback por `mailto:`. Nenhum dado pessoal do solicitante é persistido
-no servidor.
+O endereço `orders@skidpower.com` é o remetente transacional. A cotação é enviada
+uma única vez para `vendas@skidpower.com`, com o solicitante e o `Cc` opcional na
+mesma mensagem; `Reply-To` aponta para o solicitante. Assim, a resposta comercial
+continua na mesma conversa.
+
+O Resend consegue enviar por `orders@skidpower.com` depois que o domínio estiver
+verificado; uma caixa postal real não é obrigatória para o disparo. Ainda assim,
+vale criar a conta ou um alias para que a equipe possa monitorar esse endereço.
+
+Sem `RESEND_API_KEY`, a interface preserva o rascunho e oferece fallback por
+`mailto:`, cópia e PDF. Nenhum dado pessoal é armazenado no servidor. O envio
+possui validação canônica dos itens, honeypot, limite de payload, rate limit e
+idempotência contra cliques duplicados.
 
 ## Comandos úteis
 

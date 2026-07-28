@@ -35,7 +35,7 @@ const NAV: { id: SlideId; key: keyof Dictionary["nav"] }[] = [
 const SOCIALS = [
   {
     Icon: YoutubeIcon,
-    href: "https://www.youtube.com/results?search_query=Skid+Power",
+    href: "https://www.youtube.com/@skidpower7054",
     key: "youtube" as const,
   },
   {
@@ -45,7 +45,7 @@ const SOCIALS = [
   },
   {
     Icon: WhatsappIcon,
-    href: "https://wa.me/?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power.",
+    href: "https://wa.me/551145222237?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power.",
     key: "whatsapp" as const,
   },
 ];

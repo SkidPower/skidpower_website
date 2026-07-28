@@ -9,7 +9,7 @@ test-results/
 .codex/
 .reference/
 
-.env
+.env*
 .env*.local
 
 npm-debug.log*
@@ -19,3 +19,4 @@ pnpm-debug.log*
 
 .DS_Store
 Thumbs.db
+.env.example

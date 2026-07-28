@@ -167,11 +167,17 @@ test("dimension rows add one item directly to the quote", async ({ page }) => {
 
   await page.goto("/fittings/s62");
   await page.getByRole("button", { name: "Dimensões", exact: true }).click();
-  await page.locator("tbody tr").first().getByRole("button", { name: /Adicionar à cotação/ }).click();
+  await page.locator("tbody tr").first().getByRole("button", { name: /Adicionar uma unidade/ }).click();
 
   await page.goto("/fittings/s68");
   await page.getByRole("button", { name: "Dimensões", exact: true }).click();
-  await page.locator("tbody tr").first().getByRole("button", { name: /Adicionar linha/ }).click();
+  const s68Row = page.locator("tbody tr").first();
+  await s68Row.getByRole("button", { name: /Adicionar uma unidade/ }).click();
+  await expect(s68Row).toContainText("1");
+  await s68Row.getByRole("button", { name: /Adicionar uma unidade/ }).click();
+  await expect(s68Row).toContainText("2");
+  await s68Row.getByRole("button", { name: /Remover uma unidade/ }).click();
+  await expect(s68Row).toContainText("1");
 
   await page.goto("/quote");
   await expect(page.getByText(/S62 1\/16 OD/)).toBeVisible();
@@ -179,6 +185,38 @@ test("dimension rows add one item directly to the quote", async ({ page }) => {
   await expect(page.getByLabel("Quantidade")).toHaveCount(2);
   await expect(page.getByLabel("Quantidade").first()).toHaveValue("1");
   await expect(page.getByLabel("Quantidade").nth(1)).toHaveValue("1");
+});
+
+test("quote composer preserves origin and validates editable delivery fields", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/valves/s400");
+  await page.locator('a[href="/quote"]').click();
+  await page.waitForURL("**/quote");
+
+  await expect(
+    page.getByRole("link", { name: /Continuar selecionando|Keep selecting|Seguir seleccionando/ }),
+  ).toHaveAttribute("href", "/valves/s400");
+
+  await page.goto("/fittings/s68");
+  await page.getByRole("button", { name: /Adicionar à cotação|Add to quote/ }).click();
+  await page.goto("/quote");
+
+  await expect(page.locator("section").first().locator("img")).toHaveCount(1);
+  const emailInputs = page.locator('input[type="email"]');
+  await emailInputs.nth(0).fill("gestor@outro-dominio.com");
+  await expect(emailInputs.nth(0)).toHaveValue("gestor@outro-dominio.com");
+
+  await page.locator('input[type="tel"]').fill("11987654321");
+  await expect(page.locator('input[type="tel"]')).toHaveValue("(11) 98765-4321");
+  await expect(page.locator("select").first().locator("option")).toHaveCount(28);
+
+  await page.locator("summary").click();
+  const pressure = page.locator("details input").first();
+  await pressure.fill("abc12,5xyz");
+  await expect(pressure).toHaveValue("12,5");
+
+  await expect(page.locator("html")).toHaveJSProperty("scrollWidth", 1366);
+  await expect(page.locator("html")).toHaveJSProperty("scrollHeight", 768);
 });
 
 test("generic fitting variants remain distinct in the quote", async ({ page }) => {
@@ -203,9 +241,10 @@ test("F300 preserves tube and flange dimensions in the quote", async ({ page }) 
   await page.getByLabel("Classe").selectOption("150");
   await page.getByRole("button", { name: "Adicionar à cotação" }).click();
   await page.goto("/quote");
+  await expect(page.getByText(/F300 · .*Flange/i)).toBeVisible();
   await expect(page.getByText("F300 · F 150 1/2", { exact: true })).toBeVisible();
-  await expect(page.getByText(/tubo 1\/2(?! mm)/i)).toBeVisible();
-  await expect(page.getByText(/Flange NPS 2/)).toBeVisible();
+  await expect(page.getByText(/1\/2 OD(?! mm)/i)).toBeVisible();
+  await expect(page.getByText(/NPS 2/)).toBeVisible();
   await expect(page.getByText(/classe 150/i)).toBeVisible();
   await expect(page.getByText(/rosca/i)).toHaveCount(0);
 });
@@ -353,7 +392,7 @@ test("splitter keyboard and quote persistence", async ({ page }) => {
   await expect(page.getByText(/Cobre/)).toBeVisible();
 });
 
-test("wheel navigation and API validation", async ({ page, request }) => {
+test("wheel navigation and invalid API payload validation", async ({ page, request }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/fittings");
   await page.getByRole("heading", { name: "Retas", exact: true }).hover();
@@ -367,35 +406,98 @@ test("wheel navigation and API validation", async ({ page, request }) => {
 
   const response = await request.post("/api/quotes", { data: { invalid: true } });
   expect(response.status()).toBe(400);
+});
 
-  const invalidCc = await request.post("/api/quotes", {
-    data: {
-      locale: "pt",
-      items: [{
-        lineId: "s68-i-1:NPT:ss316l",
-        productCode: "S68",
-        variantId: "s68-i-1",
-        threadStandard: "NPT",
-        material: "ss316l",
-        quantity: 1,
-      }],
-      draft: {
-        name: "Teste QA",
-        company: "Skid Power QA",
-        email: "engenharia@empresa.com",
-        ccEmail: "externo@outro-dominio.com",
-        phone: "11999999999",
-        cityState: "Jundiaí / SP",
-        desiredDate: "2026-08-30",
-        application: "Instrumentação",
-        fluid: "Ar / gás",
-        pressure: "10",
-        pressureUnit: "bar",
-        notes: [],
-        website: "",
-        startedAt: Date.now() - 5_000,
-      },
-    },
+test("quote sends directly, confirms the copy and preserves the fallback", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem(
+        "skidpower-quote-items",
+        JSON.stringify([
+          {
+            productCode: "S68",
+            variantId: "s68-i-1",
+            threadStandard: "NPT",
+            material: "ss316l",
+            quantity: 1,
+            lineId: "s68-i-1:NPT:ss316l",
+          },
+        ]),
+      );
+    } catch {
+      // The script runs again with the application origin before hydration.
+    }
   });
-  expect(invalidCc.status()).toBe(400);
+
+  let sentPayload: {
+    draft?: { email?: string; ccEmail?: string };
+    items?: unknown[];
+  } = {};
+  await page.route("**/api/quotes", async (route) => {
+    sentPayload = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        ok: true,
+        reference: "SP-RFQ-20260728-QA12345",
+        copiedTo: ["isac@example.com", "lider@example.com"],
+      }),
+    });
+  });
+
+  await page.goto("/quote");
+  await page.waitForTimeout(500);
+  await page
+    .locator("label")
+    .filter({ hasText: "Nome" })
+    .locator("input")
+    .fill("Isac Teste");
+  await page
+    .locator("label")
+    .filter({ hasText: "Empresa" })
+    .locator("input")
+    .fill("Skid Power QA");
+  await page.locator('input[type="email"]').first().fill("lider@example.com");
+  await page.locator('input[type="email"]').nth(1).fill("isac@example.com");
+  await page.locator('input[type="tel"]').fill("1145222237");
+  await page.locator("select").first().selectOption("SP");
+  await page.locator('input[type="date"]').fill("2026-08-15");
+  await page
+    .getByRole("button", { name: "Enviar solicitação", exact: true })
+    .click();
+
+  await expect(page.getByText("SP-RFQ-20260728-QA12345")).toBeVisible();
+  await expect(page.getByText(/Uma cópia foi enviada para/)).toContainText(
+    "isac@example.com",
+  );
+  expect(sentPayload.draft?.email).toBe("isac@example.com");
+  expect(sentPayload.draft?.ccEmail).toBe("lider@example.com");
+  expect(sentPayload.items).toHaveLength(1);
+
+  await page.unroute("**/api/quotes");
+  await page.route("**/api/quotes", (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: false, error: "email_not_configured" }),
+    }),
+  );
+  await page
+    .locator('input[type="email"]')
+    .nth(1)
+    .fill("isac-fallback@example.com");
+  await page
+    .getByRole("button", { name: "Enviar solicitação", exact: true })
+    .click();
+
+  await expect(
+    page.getByRole("button", { name: "Abrir no meu e-mail", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator('input[type="email"]').nth(1)).toHaveValue(
+    "isac-fallback@example.com",
+  );
 });

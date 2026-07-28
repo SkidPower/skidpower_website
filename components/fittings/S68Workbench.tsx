@@ -16,6 +16,7 @@ import {
 import SiteShell from "@/components/layout/SiteShell";
 import ComparisonSlider from "@/components/fittings/ComparisonSlider";
 import DoubleFerrulePanel from "@/components/fittings/DoubleFerrulePanel";
+import InlineQuoteQuantity from "@/components/quote/InlineQuoteQuantity";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useQuote } from "@/components/providers/QuoteProvider";
 import {
@@ -283,7 +284,7 @@ const panelIcon = {
 export default function S68Workbench() {
   const { locale } = useLocale();
   const c = copy[locale];
-  const { addItem } = useQuote();
+  const { addItem, decrementItem, getItemQuantity } = useQuote();
   const [activePanel, setActivePanel] = useState<PanelId>("overview");
   const [system, setSystem] = useState<VariantSystem>("imperial");
   const [threadStandard, setThreadStandard] = useState<ThreadStandard>("NPT");
@@ -467,6 +468,20 @@ export default function S68Workbench() {
                   selectedVariant={selectedVariant}
                   setSelectedVariantId={setSelectedVariantId}
                   addVariant={addVariant}
+                  getAddedQuantity={(variant) =>
+                    getItemQuantity({
+                      variantId: variant.variantId,
+                      threadStandard,
+                      material,
+                    })
+                  }
+                  decrementVariant={(variant) =>
+                    decrementItem({
+                      variantId: variant.variantId,
+                      threadStandard,
+                      material,
+                    })
+                  }
                 />
               )}
               {activePanel === "ferrule" && <DoubleFerrulePanel />}
@@ -696,6 +711,8 @@ function DimensionsPanel({
   selectedVariant,
   setSelectedVariantId,
   addVariant,
+  getAddedQuantity,
+  decrementVariant,
 }: {
   c: (typeof copy)["pt"] | (typeof copy)["en"] | (typeof copy)["es"];
   system: VariantSystem;
@@ -705,14 +722,13 @@ function DimensionsPanel({
   selectedVariant: S68Variant;
   setSelectedVariantId: (id: string) => void;
   addVariant: (variant: S68Variant, quantity?: number) => boolean;
+  getAddedQuantity: (variant: S68Variant) => number;
+  decrementVariant: (variant: S68Variant) => void;
 }) {
   const columns = system === "metric" ? ["D", "W", "N", "L", "I"] : ["D", "E", "F", "L", "C"];
-  const [addedVariantId, setAddedVariantId] = useState("");
 
   const addRow = (variant: S68Variant) => {
-    if (!addVariant(variant, 1)) return;
-    setAddedVariantId(variant.variantId);
-    window.setTimeout(() => setAddedVariantId((current) => current === variant.variantId ? "" : current), 1400);
+    addVariant(variant, 1);
   };
   return (
     <div className="grid h-full min-h-0 gap-3 lg:grid-cols-[minmax(250px,0.62fr)_minmax(0,1.38fr)]">
@@ -754,13 +770,13 @@ function DimensionsPanel({
                 <th className="px-3 py-2.5 font-semibold">{c.tubeOd}</th>
                 <th className="px-3 py-2.5 font-semibold">{c.threadSize}</th>
                 {columns.map((column) => <th key={column} className="px-3 py-2.5 font-mono font-semibold text-gold-bright">{column}</th>)}
-                <th className="sticky right-0 bg-strong px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th>
+                <th className="sticky right-0 w-24 bg-strong px-2 py-2.5"><span className="sr-only">{c.addLine}</span></th>
               </tr>
             </thead>
             <tbody>
               {variants.map((variant) => {
                 const active = variant.variantId === selectedVariant.variantId;
-                const added = variant.variantId === addedVariantId;
+                const addedQuantity = getAddedQuantity(variant);
                 return (
                   <tr
                     key={variant.variantId}
@@ -772,15 +788,12 @@ function DimensionsPanel({
                     <td className="px-3 py-2.5">{variant.threadSize}</td>
                     {columns.map((column) => <td key={column} className="px-3 py-2.5 font-mono text-ink-soft">{variant.dimensions[column]}</td>)}
                     <td className={`sticky right-0 px-2 py-1.5 ${active ? "bg-gold-wash" : "bg-surface-card"}`}>
-                      <button
-                        type="button"
-                        onClick={(event) => { event.stopPropagation(); addRow(variant); }}
-                        className={`grid h-8 w-8 place-items-center rounded-md text-white transition-colors ${added ? "bg-success" : "bg-strong hover:bg-gold"}`}
-                        aria-label={`${c.addLine}: ${variant.code}`}
-                        title={c.addLine}
-                      >
-                        {added ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                      </button>
+                      <InlineQuoteQuantity
+                        quantity={addedQuantity}
+                        itemLabel={formatS68Variant(variant, threadStandard)}
+                        onIncrement={() => addRow(variant)}
+                        onDecrement={() => decrementVariant(variant)}
+                      />
                     </td>
                   </tr>
                 );

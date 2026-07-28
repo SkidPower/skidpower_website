@@ -135,7 +135,6 @@ Rotas atuais:
 - `/fittings/[slug]`: ficha técnica interativa de cada código de dupla anilha.
 - `/fittings/s68`: ficha S68 especializada, preservada como referência principal.
 - `/quote`: lista persistente e compositor de solicitação em formato de e-mail.
-- `/api/quotes`: validação canônica e envio via Resend.
 
 As famílias são Retas, Cotovelos, Tees, Cruzetas, Adaptadores e Componentes. A S68
 é uma peça da família Retas, nunca o nome da linha inteira. Os 25 códigos com
@@ -179,8 +178,9 @@ sem conversões automáticas.
 
 Na Visão Geral, a identificação da peça ocupa somente a coluna do configurador;
 o splitter sobe até a faixa imediatamente abaixo das abas e usa escala contida
-para preservar cotas de peças maiores. Em Dimensões, toda linha tem uma ação `+`
-que adiciona uma unidade daquela variante diretamente à Lista de cotação,
+para preservar cotas de peças maiores. Em Dimensões, toda linha tem um controle
+`− quantidade +` que adiciona ou remove unidades daquela variante diretamente
+na Lista de cotação,
 preservando material e padrão de rosca ativos.
 
 O configurador separa medida, padrão de rosca e material. Inox 316L é o material
@@ -232,11 +232,24 @@ páginas A4, conteúdo localizado, renders selecionados e a cópia legada em por
 - Linhas iguais agregam por variante, padrão NPT/BSP/BSPT quando aplicável e material.
 - Quantidade válida: 1 a 9.999; limite de 50 linhas.
 - A interface usa documento/lista de cotação, nunca carrinho.
-- O corpo da mensagem é composto por campos estruturados, sem textarea livre.
-- O cabeçalho aceita um `Cc` opcional no mesmo domínio do solicitante.
-- O servidor resolve a variante novamente e ignora dimensões do cliente.
-- Sem credenciais ou em falha, o rascunho é preservado e há fallback `mailto:`.
-- Um envio bem-sucedido não apaga a lista sem confirmação.
+- Cada linha mostra a imagem do produto, a configuração resolvida e a quantidade.
+- O corpo da mensagem combina campos estruturados com uma área livre de observações.
+- O cabeçalho diferencia visualmente o destino fixo `vendas@skidpower.com` do `Cc`
+  editável, que aceita qualquer endereço de e-mail válido.
+- `Enviar solicitação` usa a API do site para enviar um único e-mail HTML de marca
+  a `vendas@skidpower.com`, com o solicitante e o `Cc` opcional na mesma mensagem
+  e `Reply-To` configurado para o solicitante.
+- A confirmação com check, referência da RFQ e destinatário da cópia só aparece
+  depois que o provedor aceita o envio. A lista e o rascunho não são apagados.
+- Em falha ou ausência de configuração, o usuário pode abrir a solicitação no
+  próprio aplicativo de e-mail, copiar o conteúdo ou gerar um PDF
+  A4 com logo Skid Power, referência da RFQ, dados do solicitante, miniaturas,
+  nome técnico, código configurado, quantidade, contexto técnico e observações
+  para enviar manualmente a `vendas@skidpower.com`.
+- O retorno de `/quote` preserva a última rota visitada, incluindo a ficha técnica
+  de origem; sem histórico, volta para Produtos.
+- O controle `− quantidade +` das tabelas dimensionais exibe a quantidade já adicionada daquela
+  variante, padrão de rosca e material.
 
 ## Catálogo De Conexões Roscadas
 

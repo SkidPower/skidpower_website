@@ -231,7 +231,7 @@ export default function RouteHeader() {
       <div className="flex min-w-0 items-center gap-2 sm:gap-4">
         <div className="hidden items-center gap-0.5 xl:flex">
           <a
-            href="https://www.youtube.com/results?search_query=Skid+Power"
+            href="https://www.youtube.com/@skidpower7054"
             target="_blank"
             rel="noreferrer"
             aria-label={homeDictionary.social.youtube}
@@ -249,7 +249,7 @@ export default function RouteHeader() {
             <LinkedinIcon className="h-4 w-4" />
           </a>
           <a
-            href="https://wa.me/?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power."
+            href="https://wa.me/551145222237?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power."
             target="_blank"
             rel="noreferrer"
             aria-label={homeDictionary.social.whatsapp}
