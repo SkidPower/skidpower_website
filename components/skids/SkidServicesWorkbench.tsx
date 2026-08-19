@@ -17,9 +17,10 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import SiteShell from "@/components/layout/SiteShell";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { useQuote } from "@/components/providers/QuoteProvider";
-import { TUBE_CUTTING_SERVICE } from "@/lib/services-catalog";
+import { TUBE_BENDING_SERVICE, TUBE_CUTTING_SERVICE } from "@/lib/services-catalog";
 
 const BANNER_SRC = "/assets/skid-services/corte_tubo_banner.c393f4cf.png";
+const BENDING_SRC = "/assets/skid-services/tube-bending/tube-bending-hero.b8f82444.png";
 const DRAFT_KEY = "skidpower-project-brief";
 const TO_EMAIL = "vendas@skidpower.com";
 
@@ -79,6 +80,10 @@ const copy = {
     tubeMeta: "Serviço técnico",
     viewTube: "Ver serviço",
     addTube: "Adicionar à cotação",
+    bend: "Dobra de tubo",
+    bendBody: "Método documentado para preparar, calcular, executar, inspecionar e liberar dobras conforme cada projeto.",
+    viewBend: "Ver dobra e documentos",
+    addBend: "Adicionar à cotação",
     added: "Adicionado",
     custom: "Desenvolva seu projeto com a gente",
     customBody: "Para conjuntos especiais, integração, adequações e demandas que ainda precisam ganhar forma técnica.",
@@ -138,6 +143,10 @@ const copy = {
     tubeMeta: "Technical service",
     viewTube: "View service",
     addTube: "Add to quote",
+    bend: "Tube bending",
+    bendBody: "A documented method to prepare, calculate, execute, inspect and release bends for each project.",
+    viewBend: "View bending and documents",
+    addBend: "Add to quote",
     added: "Added",
     custom: "Develop your project with us",
     customBody: "For special assemblies, integration, adaptations and needs that still require technical definition.",
@@ -197,6 +206,10 @@ const copy = {
     tubeMeta: "Servicio técnico",
     viewTube: "Ver servicio",
     addTube: "Agregar a cotización",
+    bend: "Doblado de tubo",
+    bendBody: "Método documentado para preparar, calcular, ejecutar, inspeccionar y liberar doblados según cada proyecto.",
+    viewBend: "Ver doblado y documentos",
+    addBend: "Agregar a cotización",
     added: "Agregado",
     custom: "Desarrolle su proyecto con nosotros",
     customBody: "Para conjuntos especiales, integración, adaptaciones y demandas que todavía requieren definición técnica.",
@@ -244,7 +257,7 @@ export default function SkidServicesWorkbench() {
   const [view, setView] = useState<View>(
     searchParams.get("view") === "briefing" ? "briefing" : "overview",
   );
-  const [added, setAdded] = useState(false);
+  const [addedService, setAddedService] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [reference, setReference] = useState("");
   const [brief, setBrief] = useState<ProjectBrief>(emptyBrief);
@@ -271,8 +284,19 @@ export default function SkidServicesWorkbench() {
       material: "special",
       quantity: 1,
     });
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 1800);
+    setAddedService(TUBE_CUTTING_SERVICE.variantId);
+    window.setTimeout(() => setAddedService(null), 1800);
+  };
+
+  const addTubeBending = () => {
+    addItem({
+      productCode: TUBE_BENDING_SERVICE.productCode,
+      variantId: TUBE_BENDING_SERVICE.variantId,
+      material: "special",
+      quantity: 1,
+    });
+    setAddedService(TUBE_BENDING_SERVICE.variantId);
+    window.setTimeout(() => setAddedService(null), 1800);
   };
 
   const update = (field: keyof ProjectBrief, value: string | string[]) => {
@@ -391,11 +415,11 @@ export default function SkidServicesWorkbench() {
                   <h2 className="text-lg font-extrabold text-ink">{c.catalog}</h2>
                   <p className="mt-1 text-[11px] text-ink-faint">{c.catalogBody}</p>
                 </div>
-                <span className="font-mono text-xs font-bold text-gold-deep">02</span>
+                <span className="font-mono text-xs font-bold text-gold-deep">03</span>
               </div>
 
               <article className="skid-service-entry grid min-h-0 flex-1 border-t border-line lg:grid-cols-[minmax(220px,0.9fr)_minmax(260px,1.1fr)]">
-                <Link href="/skid-services/tube-cutting" className="relative min-h-[180px] overflow-hidden bg-[#090a0c]">
+                <Link href="/skid-services/tube-cutting" className="relative min-h-[150px] overflow-hidden bg-[#090a0c]">
                   <Image
                     src={BANNER_SRC}
                     alt={c.tube}
@@ -418,8 +442,38 @@ export default function SkidServicesWorkbench() {
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
                     <button type="button" onClick={addTubeCutting} className="inline-flex min-h-9 items-center gap-2 rounded-md bg-strong px-3 text-[11px] font-bold text-white hover:bg-gold hover:text-black">
-                      {added ? <Check className="h-3.5 w-3.5" /> : <FileText className="h-3.5 w-3.5" />}
-                      {added ? c.added : c.addTube}
+                      {addedService === TUBE_CUTTING_SERVICE.variantId ? <Check className="h-3.5 w-3.5" /> : <FileText className="h-3.5 w-3.5" />}
+                      {addedService === TUBE_CUTTING_SERVICE.variantId ? c.added : c.addTube}
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article className="skid-service-entry grid min-h-0 flex-1 border-t border-line lg:grid-cols-[minmax(220px,0.9fr)_minmax(260px,1.1fr)]">
+                <Link href="/skid-services/tube-bending" className="relative min-h-[150px] overflow-hidden bg-[#090a0c]">
+                  <Image
+                    src={BENDING_SRC}
+                    alt={c.bend}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 32vw"
+                    className="object-cover object-center transition-transform duration-500 hover:scale-[1.025]"
+                  />
+                  <span className="absolute left-3 top-3 rounded-sm bg-black/78 px-2.5 py-1.5 text-[8px] font-black uppercase tracking-[0.12em] text-gold-bright">
+                    CLR · OD · WALL
+                  </span>
+                </Link>
+                <div className="flex min-h-0 flex-col justify-center px-5 py-4">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-gold-deep">{c.tubeMeta}</span>
+                  <h3 className="mt-1 text-2xl font-extrabold text-ink">{c.bend}</h3>
+                  <p className="mt-2 max-w-md text-xs leading-relaxed text-ink-soft">{c.bendBody}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link href="/skid-services/tube-bending" className="inline-flex min-h-9 items-center gap-2 rounded-md border border-line px-3 text-[11px] font-bold text-ink hover:border-gold">
+                      {c.viewBend}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <button type="button" onClick={addTubeBending} className="inline-flex min-h-9 items-center gap-2 rounded-md bg-strong px-3 text-[11px] font-bold text-white hover:bg-gold hover:text-black">
+                      {addedService === TUBE_BENDING_SERVICE.variantId ? <Check className="h-3.5 w-3.5" /> : <FileText className="h-3.5 w-3.5" />}
+                      {addedService === TUBE_BENDING_SERVICE.variantId ? c.added : c.addBend}
                     </button>
                   </div>
                 </div>

@@ -24,7 +24,23 @@ export const TUBE_CUTTING_SERVICE: ServiceVariant = {
   },
 };
 
-export const SERVICE_VARIANTS = [TUBE_CUTTING_SERVICE];
+export const TUBE_BENDING_SERVICE: ServiceVariant = {
+  variantId: "service-tube-bending",
+  productCode: "SERV-DOBRA",
+  system: "metric",
+  name: {
+    pt: "Dobra de tubo",
+    en: "Tube bending",
+    es: "Doblado de tubo",
+  },
+  details: {
+    pt: "Dobra desenvolvida a partir do desenho, material, geometria e critérios de inspeção; capacidade, ferramental e sequência validados pela engenharia",
+    en: "Bending developed from the drawing, material, geometry and inspection criteria; capacity, tooling and sequence validated by engineering",
+    es: "Doblado desarrollado a partir del plano, material, geometría y criterios de inspección; capacidad, herramental y secuencia validados por ingeniería",
+  },
+};
+
+export const SERVICE_VARIANTS = [TUBE_CUTTING_SERVICE, TUBE_BENDING_SERVICE];
 
 export function getServiceVariantById(variantId: string) {
   return SERVICE_VARIANTS.find((variant) => variant.variantId === variantId);

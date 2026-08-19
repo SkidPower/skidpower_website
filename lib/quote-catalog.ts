@@ -91,7 +91,9 @@ export function getQuoteVariantImage(resolved: ResolvedQuoteVariant) {
       "/assets/valves/S6800/S6800_BLACK.png";
   }
   if (resolved.kind === "service") {
-    return "/assets/skid-services/corte_tubo_icon.c012e896.png";
+    return resolved.variant.variantId === "service-tube-bending"
+      ? "/assets/skid-services/tube-bending/tube-bending-hero.b8f82444.png"
+      : "/assets/skid-services/corte_tubo_icon.c012e896.png";
   }
   if (resolved.kind === "manifold") {
     return getManifoldProduct(resolved.variant.productCode)?.blackImage ??
@@ -314,9 +316,13 @@ export function getQuoteVariantHref(resolved: ResolvedQuoteVariant) {
   }
   if (resolved.kind === "tubing") return "/tubings";
   if (resolved.kind === "service") {
-    return resolved.variant.variantId === "service-tube-cutting"
-      ? "/skid-services/tube-cutting"
-      : "/skid-services";
+    if (resolved.variant.variantId === "service-tube-cutting") {
+      return "/skid-services/tube-cutting";
+    }
+    if (resolved.variant.variantId === "service-tube-bending") {
+      return "/skid-services/tube-bending";
+    }
+    return "/skid-services";
   }
   if (resolved.kind === "manifold") {
     return `/manifolds/${resolved.variant.productCode.toLowerCase()}`;
