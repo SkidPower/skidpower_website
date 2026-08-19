@@ -13,7 +13,7 @@ import type { Locale } from "@/lib/i18n";
 
 type Styles = Record<string, string>;
 
-const copy = {
+export const fittingsCatalogCopy = {
   pt: {
     catalog: "Catálogo técnico",
     line: "CONEXÕES DUPLA ANILHA",
@@ -348,7 +348,7 @@ function PageFrame({ styles, locale, page, section, children, className = "" }: 
         <span className={styles.pageHeaderMeta}>{section}</span>
       </header>
       {children}
-      <footer className={styles.pageFooter}><strong>{copy[locale].line}</strong><a href={WEBSITE_URL}>www.skidpower.com</a><span>{String(page).padStart(2, "0")} / {TOTAL_PAGES}</span></footer>
+      <footer className={styles.pageFooter}><strong>{fittingsCatalogCopy[locale].line}</strong><a href={WEBSITE_URL}>www.skidpower.com</a><span>{String(page).padStart(2, "0")} / {TOTAL_PAGES}</span></footer>
     </section>
   );
 }
@@ -389,7 +389,7 @@ function localizedColumn(column: string, locale: Locale) {
 }
 
 function DimensionBlock({ styles, locale, system, table }: { styles: Styles; locale: Locale; system: VariantSystem; table: FittingDimensionTable }) {
-  const c = copy[locale];
+  const c = fittingsCatalogCopy[locale];
   const dense = table.rows.length > 28 || table.columns.length > 8;
   return (
     <section className={styles.dimensionBlock}>
@@ -403,7 +403,7 @@ function DimensionBlock({ styles, locale, system, table }: { styles: Styles; loc
 }
 
 function ProductPage({ styles, locale, product, index }: { styles: Styles; locale: Locale; product: FittingProduct; index: number }) {
-  const c = copy[locale];
+  const c = fittingsCatalogCopy[locale];
   const family = FITTING_FAMILIES.find((item) => item.id === product.family)!;
   const tables = product.code === "S68" ? s68Tables() : getProductDimensionTables(product.code);
   const entries = (["imperial", "metric"] as VariantSystem[]).flatMap((system) => tables[system] ? [[system, tables[system]!] as const] : []);
@@ -429,7 +429,7 @@ function ProductPage({ styles, locale, product, index }: { styles: Styles; local
 }
 
 export default function FittingsPrintCatalog({ locale, styles }: { locale: Locale; styles: Styles }) {
-  const c = copy[locale];
+  const c = fittingsCatalogCopy[locale];
   const coverProducts = ["S68", "S69", "S64", "S102", "F300"]
     .map((code) => FITTING_PRODUCTS.find((product) => product.code === code))
     .filter((product): product is (typeof FITTING_PRODUCTS)[number] => Boolean(product));

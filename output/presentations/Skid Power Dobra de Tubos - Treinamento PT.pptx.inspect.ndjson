@@ -1,522 +1,522 @@
-{"kind":"deck","id":"pr/3ec4ki","name":"Deck"}
-{"kind":"layout","layoutId":"ad03bab6-eedb-439c-a2f2-a3dbafc200cc","name":"Master","type":"master"}
-{"kind":"layout","layoutId":"0c17fdb3-3a85-4061-8b19-7f44eeae9272","name":"Title Slide","type":"title"}
-{"kind":"slide","id":"sl/xwo4k1","slide":1,"title":"Skid Power","textShapes":6}
-{"kind":"shape","id":"sh/zyl0v6xs","slide":1,"bbox":[0,0,650,720]}
-{"kind":"shape","id":"sh/exsz21g7","slide":1,"bbox":[58,70,10,94]}
-{"kind":"textbox","id":"sh/dwjitwfm","slide":1,"text":"Skid Power","textPreview":"Skid Power","textChars":10,"textLines":1,"bbox":[88,68,380,48]}
-{"kind":"textbox","id":"sh/cvah0by1","slide":1,"text":"TREINAMENTO TÉCNICO · PT-BR","textPreview":"TREINAMENTO TÉCNICO · PT-BR","textChars":27,"textLines":1,"bbox":[88,127,430,28]}
-{"kind":"textbox","id":"sh/ru10r6xg","slide":1,"text":"Precisão começa antes da dobra","textPreview":"Precisão começa antes da dobra","textChars":30,"textLines":1,"bbox":[58,238,545,150]}
-{"kind":"textbox","id":"sh/qtszy1gv","slide":1,"text":"Da ordem de serviço à peça medida, inspecionada e rastreável.","textPreview":"Da ordem de serviço à peça medida, inspecionada e rastreável.","textChars":61,"textLines":1,"bbox":[58,405,480,84]}
-{"kind":"shape","id":"sh/xsni50fq","slide":1,"bbox":[58,544,490,36]}
-{"kind":"textbox","id":"sh/wre1cvyl","slide":1,"text":"Dobra de tubos · método independente de fabricante","textPreview":"Dobra de tubos · método independente de fabricante","textChars":50,"textLines":1,"bbox":[68,549,470,26]}
-{"kind":"textbox","id":"sh/etofi5cb","slide":1,"text":"SP-SRV-TB-001 · Rev. 0 · 2026-08-19","textPreview":"SP-SRV-TB-001 · Rev. 0 · 2026-08-19","textChars":35,"textLines":1,"bbox":[58,660,430,18]}
-{"kind":"image","id":"im/hcfqxw3q","slide":1,"name":"","geometry":"rect","alt":"Original SkidPower visual: precision-bent stainless tube on a black industrial workbench.","bbox":[590,0,690,720]}
-{"kind":"notes","id":"nt/xwo4k1","slide":1,"text":"Abra posicionando o treinamento como método de decisão e não como instrução de uma máquina específica.\n\n[Sources]\n- Original SkidPower training visual generated for this material; no external asset source."}
-{"kind":"slide","id":"sl/574jsm","slide":2,"title":"ABERTURA","textShapes":15}
-{"kind":"shape","id":"sh/43y9w36p","slide":2,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/j258nyp4","slide":2,"text":"ABERTURA","textPreview":"ABERTURA","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/i1w7utoj","slide":2,"text":"O que você precisa dominar","textPreview":"O que você precisa dominar","textChars":26,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/h0nqlo7y","slide":2,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/wzepsj6d","slide":2,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/vy58jeps","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/uxw7qto7","slide":2,"text":"Treinar não é decorar uma escala. É aprender a tomar decisões com dados, referências e limites claros.","textPreview":"Treinar não é decorar uma escala. É aprender a tomar decisões com dados, referências e limites claros.","textChars":102,"textLines":1,"bbox":[58,178,1110,54]}
-{"kind":"shape","id":"sh/9wnqho72","slide":2,"bbox":[58,272,263,180]}
-{"kind":"textbox","id":"sh/8bepoj6h","slide":2,"text":"Ler","textPreview":"Ler","textChars":3,"textLines":1,"bbox":[80,296,218,44]}
-{"kind":"textbox","id":"sh/yh8nep4b","slide":2,"text":"desenho, material, revisão e critérios","textPreview":"desenho, material, revisão e critérios","textChars":38,"textLines":1,"bbox":[80,354,218,66]}
-{"kind":"shape","id":"sh/zihonulw","slide":2,"bbox":[349,272,263,180]}
-{"kind":"textbox","id":"sh/kja5gzm1","slide":2,"text":"Preparar","textPreview":"Preparar","textChars":8,"textLines":1,"bbox":[371,296,218,44]}
-{"kind":"textbox","id":"sh/lkj6pk3m","slide":2,"text":"tubo, ferramenta, datum e marcação","textPreview":"tubo, ferramenta, datum e marcação","textChars":34,"textLines":1,"bbox":[371,354,218,66]}
-{"kind":"shape","id":"sh/at8na54z","slide":2,"bbox":[640,272,263,180]}
-{"kind":"textbox","id":"sh/buhojalk","slide":2,"text":"Executar","textPreview":"Executar","textChars":8,"textLines":1,"bbox":[662,296,218,44]}
-{"kind":"textbox","id":"sh/cvq5cfm5","slide":2,"text":"com zona segura e sequência aprovada","textPreview":"com zona segura e sequência aprovada","textChars":36,"textLines":1,"bbox":[662,354,218,66]}
-{"kind":"shape","id":"sh/xwz6lk3q","slide":2,"bbox":[931,272,263,180]}
-{"kind":"textbox","id":"sh/2pon6543","slide":2,"text":"Liberar","textPreview":"Liberar","textChars":7,"textLines":1,"bbox":[953,296,218,44]}
-{"kind":"textbox","id":"sh/nqx4fa5o","slide":2,"text":"somente depois de medir e registrar","textPreview":"somente depois de medir e registrar","textChars":35,"textLines":1,"bbox":[953,354,218,66]}
-{"kind":"shape","id":"sh/rudkn6lg","slide":2,"bbox":[58,500,1137,126]}
-{"kind":"textbox","id":"sh/6t43e1kv","slide":2,"text":"LIMITE DE USO","textPreview":"LIMITE DE USO","textChars":13,"textLines":1,"bbox":[82,520,220,24]}
-{"kind":"textbox","id":"sh/dwv2pgj6","slide":2,"text":"O treinamento não autoriza operação nem substitui PGR, procedimento SST, manual do equipamento, desenho ou plano de inspeção.","textPreview":"O treinamento não autoriza operação nem substitui PGR, procedimento SST, manual do equipamento, desenho ou plano de inspeção.","textChars":125,"textLines":1,"bbox":[82,554,1078,48]}
-{"kind":"notes","id":"nt/574jsm","slide":2,"text":"Peça aos participantes para explicarem a diferença entre compreender o método e estar autorizado a operar.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12"}
-{"kind":"slide","id":"sl/zapoj1","slide":3,"title":"MÉTODO","textShapes":21}
-{"kind":"shape","id":"sh/lkrelkny","slide":3,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/yh0fq547","slide":3,"text":"MÉTODO","textPreview":"MÉTODO","textChars":6,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/ji9wja5s","slide":3,"text":"A cadeia que protege a peça","textPreview":"A cadeia que protege a peça","textChars":27,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/87ixwzmp","slide":3,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/t8bep43u","slide":3,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/650fup4j","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/769wnul4","slide":3,"text":"Uma peça confiável nasce de uma sequência confiável.","textPreview":"Uma peça confiável nasce de uma sequência confiável.","textChars":52,"textLines":1,"bbox":[58,180,900,42]}
-{"kind":"shape","id":"sh/obyxkvm5","slide":3,"bbox":[106,274,94,94]}
-{"kind":"textbox","id":"sh/pc7ed0nq","slide":3,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[106,274,94,94]}
-{"kind":"shape","id":"sh/94nat4ji","slide":3,"bbox":[203,317,80,8]}
-{"kind":"textbox","id":"sh/83e9kz2x","slide":3,"text":"Planejar","textPreview":"Planejar","textChars":8,"textLines":1,"bbox":[58,392,190,34]}
-{"kind":"textbox","id":"sh/725sru1s","slide":3,"text":"sinais e critérios","textPreview":"sinais e critérios","textChars":18,"textLines":1,"bbox":[58,438,190,54]}
-{"kind":"shape","id":"sh/m1wripk7","slide":3,"bbox":[336,274,94,94]}
-{"kind":"textbox","id":"sh/h87ax4ju","slide":3,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[336,274,94,94]}
-{"kind":"shape","id":"sh/w7y9oz29","slide":3,"bbox":[433,317,80,8]}
-{"kind":"textbox","id":"sh/v6psvu1o","slide":3,"text":"Preparar","textPreview":"Preparar","textChars":8,"textLines":1,"bbox":[288,392,190,34]}
-{"kind":"textbox","id":"sh/u5wrm9k3","slide":3,"text":"tubo e referência","textPreview":"tubo e referência","textChars":17,"textLines":1,"bbox":[288,438,190,54]}
-{"kind":"shape","id":"sh/5w7a1ojq","slide":3,"bbox":[566,274,94,94]}
-{"kind":"textbox","id":"sh/4vytsj25","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[566,274,94,94]}
-{"kind":"shape","id":"sh/4f6t4nah","slide":3,"bbox":[663,317,80,8]}
-{"kind":"textbox","id":"sh/p0fuxsr2","slide":3,"text":"Dobrar","textPreview":"Dobrar","textChars":6,"textLines":1,"bbox":[518,392,190,34]}
-{"kind":"textbox","id":"sh/2dob2dsb","slide":3,"text":"sequência controlada","textPreview":"sequência controlada","textChars":20,"textLines":1,"bbox":[518,438,190,54]}
-{"kind":"shape","id":"sh/3excvi9w","slide":3,"bbox":[796,274,94,94]}
-{"kind":"textbox","id":"sh/c3qd87ad","slide":3,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[796,274,94,94]}
-{"kind":"shape","id":"sh/d4zu1sry","slide":3,"bbox":[893,317,80,8]}
-{"kind":"textbox","id":"sh/q18v6xsn","slide":3,"text":"Inspecionar","textPreview":"Inspecionar","textChars":11,"textLines":1,"bbox":[748,392,190,34]}
-{"kind":"textbox","id":"sh/b2hcz298","slide":3,"text":"medidas e defeitos","textPreview":"medidas e defeitos","textChars":18,"textLines":1,"bbox":[748,438,190,54]}
-{"kind":"shape","id":"sh/s7mtw3a9","slide":3,"bbox":[1026,274,94,94]}
-{"kind":"textbox","id":"sh/t8vup8ru","slide":3,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1026,274,94,94]}
-{"kind":"textbox","id":"sh/v2lwv6tc","slide":3,"text":"Liberar","textPreview":"Liberar","textChars":7,"textLines":1,"bbox":[978,392,190,34]}
-{"kind":"textbox","id":"sh/a1cf21cr","slide":3,"text":"status e registro","textPreview":"status e registro","textChars":17,"textLines":1,"bbox":[978,438,190,54]}
-{"kind":"textbox","id":"sh/x43yxgbi","slide":3,"text":"Se uma etapa não deixa evidência, a próxima não deve começar.","textPreview":"Se uma etapa não deixa evidência, a próxima não deve começar.","textChars":61,"textLines":1,"bbox":[58,570,1110,48]}
-{"kind":"notes","id":"nt/zapoj1","slide":3,"text":"Use a cadeia para localizar a origem de um desvio: o defeito visível pode ter começado várias etapas antes.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
-{"kind":"slide","id":"sl/8c6zie","slide":4,"title":"SEGURANÇA","textShapes":11}
-{"kind":"shape","id":"sh/nu503axg","slide":4,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/ovehwvel","slide":4,"text":"SEGURANÇA","textPreview":"SEGURANÇA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/9wni50f6","slide":4,"text":"Primeiro portão: segurança","textPreview":"Primeiro portão: segurança","textChars":26,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/epczqlwj","slide":4,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/zqlgzqx4","slide":4,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/0rehsvep","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/ilgz2pw3","slide":4,"text":"A dobra concentra energia mecânica e cria pontos de esmagamento, projeção e esforço.","textPreview":"A dobra concentra energia mecânica e cria pontos de esmagamento, projeção e esforço.","textChars":84,"textLines":1,"bbox":[748,182,440,66]}
-{"kind":"shape","id":"sh/jmp0bux8","slide":4,"bbox":[748,272,380,34]}
-{"kind":"textbox","id":"sh/76lgf61s","slide":4,"text":"PARE O TRABALHO QUANDO","textPreview":"PARE O TRABALHO QUANDO","textChars":22,"textLines":1,"bbox":[758,277,360,24]}
-{"kind":"shape","id":"sh/65sfm107","slide":4,"bbox":[748,332,22,22]}
-{"kind":"textbox","id":"sh/t83yhgjy","slide":4,"text":"peça, especificação ou ferramental não conferem","textPreview":"peça, especificação ou ferramental não conferem","textChars":47,"textLines":1,"bbox":[786,325,410,42]}
-{"kind":"shape","id":"sh/87uxobid","slide":4,"bbox":[748,386,22,22]}
-{"kind":"textbox","id":"sh/vulgjq14","slide":4,"text":"proteção, fixação ou curso livre não estão assegurados","textPreview":"proteção, fixação ou curso livre não estão assegurados","textChars":54,"textLines":1,"bbox":[786,379,410,42]}
-{"kind":"shape","id":"sh/utczql0j","slide":4,"bbox":[748,440,22,22]}
-{"kind":"textbox","id":"sh/hw3yl0ju","slide":4,"text":"mãos ou instrumentos entram na zona de movimento","textPreview":"mãos ou instrumentos entram na zona de movimento","textChars":48,"textLines":1,"bbox":[786,433,410,42]}
-{"kind":"shape","id":"sh/gvuhsvip","slide":4,"bbox":[748,494,22,22]}
-{"kind":"textbox","id":"sh/3y5gnq10","slide":4,"text":"há ruído, deformação ou resposta anormal","textPreview":"há ruído, deformação ou resposta anormal","textChars":40,"textLines":1,"bbox":[786,487,410,42]}
-{"kind":"shape","id":"sh/ixwzul0f","slide":4,"bbox":[748,562,448,68]}
-{"kind":"textbox","id":"sh/etgjmpkn","slide":4,"text":"Antes de tocar na alavanca: área livre, fixação estável, EPI aplicável, postura e resposta de parada.","textPreview":"Antes de tocar na alavanca: área livre, fixação estável, EPI aplicável, postura e resposta de parada.","textChars":101,"textLines":1,"bbox":[764,577,416,40]}
-{"kind":"image","id":"im/83qhwjmh","slide":4,"name":"","geometry":"roundRect","alt":"Original generic training workstation with a manual tube bender, guarded hand position, eyewear, tape and marker.","bbox":[58,184,650,420]}
-{"kind":"notes","id":"nt/8c6zie","slide":4,"text":"Faça o grupo apontar zona de esmagamento, linha de esforço e posição segura das mãos na imagem. Reforce que a imagem é genérica.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1\n- https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/equipamentos-de-protecao-individual\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12\n- Original SkidPower training visual generated for this material; no external asset source."}
-{"kind":"slide","id":"sl/i33ocv","slide":5,"title":"ENTRADAS","textShapes":23}
-{"kind":"shape","id":"sh/7u1sfehk","slide":5,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/sva9ojy5","slide":5,"text":"ENTRADAS","textPreview":"ENTRADAS","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/tw3ahozq","slide":5,"text":"Seis entradas liberam a ordem","textPreview":"Seis entradas liberam a ordem","textChars":29,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/uxcrqtgb","slide":5,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/fylsjyhw","slide":5,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/gzu9s3yh","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"shape","id":"sh/h03al8z2","slide":5,"bbox":[58,186,546,98]}
-{"kind":"shape","id":"sh/a18re9g7","slide":5,"bbox":[70,200,54,70]}
-{"kind":"textbox","id":"sh/v2h87uhs","slide":5,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[70,200,54,70]}
-{"kind":"textbox","id":"sh/zutsfyt8","slide":5,"text":"Peça","textPreview":"Peça","textChars":4,"textLines":1,"bbox":[142,200,442,26]}
-{"kind":"textbox","id":"sh/ytkr6tcn","slide":5,"text":"desenho · revisão · quantidade","textPreview":"desenho · revisão · quantidade","textChars":30,"textLines":1,"bbox":[142,230,442,44]}
-{"kind":"shape","id":"sh/lwbah8by","slide":5,"bbox":[636,186,546,98]}
-{"kind":"shape","id":"sh/kv2983ut","slide":5,"bbox":[648,200,54,70]}
-{"kind":"textbox","id":"sh/bq98bytw","slide":5,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[648,200,54,70]}
-{"kind":"textbox","id":"sh/ap0r2tcb","slide":5,"text":"Tubo","textPreview":"Tubo","textChars":4,"textLines":1,"bbox":[720,200,442,26]}
-{"kind":"textbox","id":"sh/xsrad8b2","slide":5,"text":"material · norma · OD · parede","textPreview":"material · norma · OD · parede","textChars":30,"textLines":1,"bbox":[720,230,442,44]}
-{"kind":"shape","id":"sh/cri943uh","slide":5,"bbox":[58,308,546,98]}
-{"kind":"shape","id":"sh/n2987et0","slide":5,"bbox":[70,322,54,70]}
-{"kind":"textbox","id":"sh/21gry9cf","slide":5,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[70,322,54,70]}
-{"kind":"textbox","id":"sh/qxgrq9w7","slide":5,"text":"Geometria","textPreview":"Geometria","textChars":9,"textLines":1,"bbox":[142,322,442,26]}
-{"kind":"textbox","id":"sh/rypsjeds","slide":5,"text":"ângulos · CLR · pernas · planos","textPreview":"ângulos · CLR · pernas · planos","textChars":31,"textLines":1,"bbox":[142,352,442,44]}
-{"kind":"shape","id":"sh/szytsjed","slide":5,"bbox":[636,308,546,98]}
-{"kind":"shape","id":"sh/d07alovy","slide":5,"bbox":[648,322,54,70]}
-{"kind":"textbox","id":"sh/e1gbutwj","slide":5,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[648,322,54,70]}
-{"kind":"textbox","id":"sh/f29snyd4","slide":5,"text":"Extremidades","textPreview":"Extremidades","textChars":12,"textLines":1,"bbox":[720,322,442,26]}
-{"kind":"textbox","id":"sh/03itw3e9","slide":5,"text":"corte · faceamento · rebarba","textPreview":"corte · faceamento · rebarba","textChars":28,"textLines":1,"bbox":[720,352,442,44]}
-{"kind":"shape","id":"sh/1orapovu","slide":5,"bbox":[58,430,546,98]}
-{"kind":"shape","id":"sh/2p0bytwf","slide":5,"bbox":[70,444,54,70]}
-{"kind":"textbox","id":"sh/nq9sryd0","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[70,444,54,70]}
-{"kind":"textbox","id":"sh/xkbuhsf2","slide":5,"text":"Processo","textPreview":"Processo","textChars":8,"textLines":1,"bbox":[142,444,442,26]}
-{"kind":"textbox","id":"sh/cj2donyh","slide":5,"text":"equipamento · ferramenta · sequência","textPreview":"equipamento · ferramenta · sequência","textChars":36,"textLines":1,"bbox":[142,474,442,44]}
-{"kind":"shape","id":"sh/bitcf2xc","slide":5,"bbox":[636,430,546,98]}
-{"kind":"shape","id":"sh/axkvmxgr","slide":5,"bbox":[648,444,54,70]}
-{"kind":"textbox","id":"sh/lovelcfe","slide":5,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[648,444,54,70]}
-{"kind":"textbox","id":"sh/knmds7yt","slide":5,"text":"Aceitação","textPreview":"Aceitação","textChars":9,"textLines":1,"bbox":[720,444,442,26]}
-{"kind":"textbox","id":"sh/zmdwj2x8","slide":5,"text":"tolerâncias · inspeção · registros","textPreview":"tolerâncias · inspeção · registros","textChars":34,"textLines":1,"bbox":[720,474,442,44]}
-{"kind":"shape","id":"sh/yl4vqxgn","slide":5,"bbox":[58,570,1137,68]}
-{"kind":"textbox","id":"sh/9svepcfa","slide":5,"text":"Falta de informação é um risco de processo — registre a pendência, não invente o requisito.","textPreview":"Falta de informação é um risco de processo — registre a pendência, não invente o requisito.","textChars":91,"textLines":1,"bbox":[84,587,1088,38]}
-{"kind":"notes","id":"nt/i33ocv","slide":5,"text":"Peça um exemplo de pendência em cada grupo de entrada. Mostre que registrar a lacuna é parte do controle.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
-{"kind":"slide","id":"sl/huyi72","slide":6,"title":"GEOMETRIA","textShapes":17}
-{"kind":"shape","id":"sh/ed4729c3","slide":6,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/10v6xobu","slide":6,"text":"GEOMETRIA","textPreview":"GEOMETRIA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/0fmp4ju9","slide":6,"text":"Tubo e ferramental são um sistema","textPreview":"Tubo e ferramental são um sistema","textChars":33,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/n2dozyt0","slide":6,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/m1476tcf","slide":6,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/94f61obq","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/o3mp8ju5","slide":6,"text":"OD, parede, material, raio, ângulo, apoio e método trabalham juntos.","textPreview":"OD, parede, material, raio, ângulo, apoio e método trabalham juntos.","textChars":68,"textLines":1,"bbox":[58,180,1080,38]}
-{"kind":"shape","id":"sh/b6xo3ytw","slide":6,"bbox":[58,250,210,50]}
-{"kind":"textbox","id":"sh/a5o7atsb","slide":6,"text":"Material","textPreview":"Material","textChars":8,"textLines":1,"bbox":[76,262,174,28]}
-{"kind":"shape","id":"sh/s7mtsnq1","slide":6,"bbox":[268,250,614,50]}
-{"kind":"textbox","id":"sh/t8vuls76","slide":6,"text":"liga, condição e rastreabilidade","textPreview":"liga, condição e rastreabilidade","textChars":32,"textLines":1,"bbox":[290,262,570,28]}
-{"kind":"shape","id":"sh/6lkbqx8v","slide":6,"bbox":[908,270,240,10]}
-{"kind":"shape","id":"sh/rmdsj2pg","slide":6,"bbox":[58,316,210,50]}
-{"kind":"textbox","id":"sh/gbmtw7qx","slide":6,"text":"Dimensão","textPreview":"Dimensão","textChars":8,"textLines":1,"bbox":[76,328,174,28]}
-{"kind":"shape","id":"sh/1cvupc7i","slide":6,"bbox":[268,316,614,50]}
-{"kind":"textbox","id":"sh/e94bux8r","slide":6,"text":"OD e parede dentro da faixa aprovada","textPreview":"OD e parede dentro da faixa aprovada","textChars":36,"textLines":1,"bbox":[290,328,570,28]}
-{"kind":"shape","id":"sh/fadcn2pc","slide":6,"bbox":[908,336,240,10]}
-{"kind":"shape","id":"sh/of6t07qt","slide":6,"bbox":[58,382,210,50]}
-{"kind":"textbox","id":"sh/pgfutc7e","slide":6,"text":"Raio","textPreview":"Raio","textChars":4,"textLines":1,"bbox":[76,394,174,28]}
-{"kind":"shape","id":"sh/xwbadczi","slide":6,"bbox":[268,382,614,50]}
-{"kind":"textbox","id":"sh/cv2t47yd","slide":6,"text":"matriz/bitola compatível com o CLR","textPreview":"matriz/bitola compatível com o CLR","textChars":34,"textLines":1,"bbox":[290,394,570,28]}
-{"kind":"shape","id":"sh/butsb2hs","slide":6,"bbox":[908,402,240,10]}
-{"kind":"shape","id":"sh/atkb2xg7","slide":6,"bbox":[58,448,210,50]}
-{"kind":"textbox","id":"sh/l0vuhwzu","slide":6,"text":"Suporte","textPreview":"Suporte","textChars":7,"textLines":1,"bbox":[76,460,174,28]}
-{"kind":"shape","id":"sh/kz2t8ry9","slide":6,"bbox":[268,448,614,50]}
-{"kind":"textbox","id":"sh/zytcfmho","slide":6,"text":"canal, roletes, sapata ou mandril conforme método","textPreview":"canal, roletes, sapata ou mandril conforme método","textChars":49,"textLines":1,"bbox":[290,460,570,28]}
-{"kind":"shape","id":"sh/yxkb6hg3","slide":6,"bbox":[908,468,240,10]}
-{"kind":"shape","id":"sh/14ra5szq","slide":6,"bbox":[58,514,210,50]}
-{"kind":"textbox","id":"sh/03itwni5","slide":6,"text":"Condição","textPreview":"Condição","textChars":8,"textLines":1,"bbox":[76,526,174,28]}
-{"kind":"shape","id":"sh/q9g76tgn","slide":6,"bbox":[268,514,614,50]}
-{"kind":"textbox","id":"sh/rap8fyx8","slide":6,"text":"limpo, sem amassados, contaminação ou arestas","textPreview":"limpo, sem amassados, contaminação ou arestas","textChars":45,"textLines":1,"bbox":[290,526,570,28]}
-{"kind":"shape","id":"sh/sby983et","slide":6,"bbox":[908,534,240,10]}
-{"kind":"shape","id":"sh/dc7qh8fe","slide":6,"bbox":[915,250,280,314]}
-{"kind":"textbox","id":"sh/edgradwz","slide":6,"text":"PONTO-CHAVE","textPreview":"PONTO-CHAVE","textChars":11,"textLines":1,"bbox":[942,280,220,26]}
-{"kind":"textbox","id":"sh/fyp8jyxk","slide":6,"text":"Uma norma de material não publica capacidade de dobra da máquina. Capacidade e aceitação vêm da combinação aprovada.","textPreview":"Uma norma de material não publica capacidade de dobra da máquina. Capacidade e aceitação vêm da combinação aprovada.","textChars":116,"textLines":1,"bbox":[942,326,220,178]}
-{"kind":"notes","id":"nt/huyi72","slide":6,"text":"Explore a ideia de combinação: um único dado correto não torna o conjunto adequado.\n\n[Sources]\n- https://store.astm.org/a0269_a0269m-24.html"}
-{"kind":"slide","id":"sl/1s2w2f","slide":7,"title":"GEOMETRIA","textShapes":15}
-{"kind":"shape","id":"sh/zih0nq5w","slide":7,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/0jq1gb6h","slide":7,"text":"GEOMETRIA","textPreview":"GEOMETRIA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/1kjipgn2","slide":7,"text":"Fale a língua da geometria","textPreview":"Fale a língua da geometria","textChars":26,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/m5sjilo7","slide":7,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/n61krq5s","slide":7,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/o7a1kv6d","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/a9sjm5oj","slide":7,"text":"CLR","textPreview":"CLR","textChars":3,"textLines":1,"bbox":[58,190,135,30]}
-{"kind":"textbox","id":"sh/ba1kva54","slide":7,"text":"raio da linha de centro","textPreview":"raio da linha de centro","textChars":23,"textLines":1,"bbox":[190,190,300,42]}
-{"kind":"textbox","id":"sh/bmdcnyp8","slide":7,"text":"Tangente","textPreview":"Tangente","textChars":8,"textLines":1,"bbox":[58,260,135,30]}
-{"kind":"textbox","id":"sh/qlkveto3","slide":7,"text":"início/fim geométrico da curva","textPreview":"início/fim geométrico da curva","textChars":30,"textLines":1,"bbox":[190,260,300,42]}
-{"kind":"textbox","id":"sh/dovup87e","slide":7,"text":"Vértice","textPreview":"Vértice","textChars":7,"textLines":1,"bbox":[58,330,135,30]}
-{"kind":"textbox","id":"sh/cnmdg36t","slide":7,"text":"encontro teórico das retas","textPreview":"encontro teórico das retas","textChars":26,"textLines":1,"bbox":[190,330,300,42]}
-{"kind":"textbox","id":"sh/3ytcjepc","slide":7,"text":"Plano","textPreview":"Plano","textChars":5,"textLines":1,"bbox":[58,400,135,30]}
-{"kind":"textbox","id":"sh/2xkba9or","slide":7,"text":"orientação espacial da dobra","textPreview":"orientação espacial da dobra","textChars":28,"textLines":1,"bbox":[190,400,300,42]}
-{"kind":"textbox","id":"sh/p0bulo7i","slide":7,"text":"Rotação","textPreview":"Rotação","textChars":7,"textLines":1,"bbox":[58,470,135,30]}
-{"kind":"textbox","id":"sh/4z2dcj6x","slide":7,"text":"mudança angular entre planos","textPreview":"mudança angular entre planos","textChars":28,"textLines":1,"bbox":[190,470,300,42]}
-{"kind":"shape","id":"sh/nuxcvipg","slide":7,"bbox":[58,566,1137,70]}
-{"kind":"textbox","id":"sh/mtovmdov","slide":7,"text":"Declare a referência: centro–centro, tangente–tangente e canto–centro não são intercambiáveis.","textPreview":"Declare a referência: centro–centro, tangente–tangente e canto–centro não são intercambiáveis.","textChars":94,"textLines":1,"bbox":[84,585,1084,36]}
-{"kind":"image","id":"im/on25cfyp","slide":7,"name":"","geometry":"roundRect","alt":"Original technical illustration of a tube bend with centerlines, tangent points, radius and angle.","bbox":[520,182,675,400]}
-{"kind":"notes","id":"nt/1s2w2f","slide":7,"text":"Peça para o grupo nomear cada referência antes de mostrar os termos. A ambiguidade de referência é uma causa frequente de posição errada.\n\n[Sources]\n- SkidPower engineering derivation from plane geometry.\n- Original SkidPower training visual generated for this material; no external asset source."}
-{"kind":"slide","id":"sl/m4srk0","slide":8,"title":"GEOMETRIA","textShapes":17}
-{"kind":"shape","id":"sh/bqh0z2x8","slide":8,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/crq18net","slide":8,"text":"GEOMETRIA","textPreview":"GEOMETRIA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/xszi1sfe","slide":8,"text":"Quatro relações essenciais","textPreview":"Quatro relações essenciais","textChars":26,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/yt8jaxwz","slide":8,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/zuh032xk","slide":8,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/kfq1c7e5","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/lgj25cfq","slide":8,"text":"Setback","textPreview":"Setback","textChars":7,"textLines":1,"bbox":[58,188,196,34]}
-{"kind":"textbox","id":"sh/exojydgv","slide":8,"text":"SB = R × tan(θ/2)","textPreview":"SB = R × tan(θ/2)","textChars":17,"textLines":1,"bbox":[270,186,490,40]}
-{"kind":"textbox","id":"sh/fyx0rixg","slide":8,"text":"vértice → tangência","textPreview":"vértice → tangência","textChars":19,"textLines":1,"bbox":[800,190,360,30]}
-{"kind":"shape","id":"sh/j2x0nutk","slide":8,"bbox":[58,242,1105,1]}
-{"kind":"textbox","id":"sh/i14zupsz","slide":8,"text":"Arco","textPreview":"Arco","textChars":4,"textLines":1,"bbox":[58,280,196,34]}
-{"kind":"textbox","id":"sh/54fipkbq","slide":8,"text":"BA = π × R × θ / 180","textPreview":"BA = π × R × θ / 180","textChars":20,"textLines":1,"bbox":[270,278,490,40]}
-{"kind":"textbox","id":"sh/436hwfa5","slide":8,"text":"linha de centro na curva","textPreview":"linha de centro na curva","textChars":24,"textLines":1,"bbox":[800,282,360,30]}
-{"kind":"shape","id":"sh/vyd0jato","slide":8,"bbox":[58,334,1105,1]}
-{"kind":"textbox","id":"sh/ux4zq5s3","slide":8,"text":"Offset","textPreview":"Offset","textChars":6,"textLines":1,"bbox":[58,372,196,34]}
-{"kind":"textbox","id":"sh/h0vilkbu","slide":8,"text":"L = O / sin(θ)","textPreview":"L = O / sin(θ)","textChars":14,"textLines":1,"bbox":[270,370,490,40]}
-{"kind":"textbox","id":"sh/wzmhsfa9","slide":8,"text":"centro → centro","textPreview":"centro → centro","textChars":15,"textLines":1,"bbox":[800,374,360,30]}
-{"kind":"shape","id":"sh/7at0fatc","slide":8,"bbox":[58,426,1105,1]}
-{"kind":"textbox","id":"sh/m9kzm5s7","slide":8,"text":"Ovalização","textPreview":"Ovalização","textChars":10,"textLines":1,"bbox":[58,464,196,34]}
-{"kind":"textbox","id":"sh/a5kjy5wz","slide":8,"text":"Ov = 100 × (Dmáx − Dmín) / Dnom","textPreview":"Ov = 100 × (Dmáx − Dmín) / Dnom","textChars":31,"textLines":1,"bbox":[270,462,490,40]}
-{"kind":"textbox","id":"sh/b6t0rqdk","slide":8,"text":"comparar ao critério","textPreview":"comparar ao critério","textChars":20,"textLines":1,"bbox":[800,466,360,30]}
-{"kind":"shape","id":"sh/c7210vep","slide":8,"bbox":[58,518,1105,1]}
-{"kind":"shape","id":"sh/x8bit0va","slide":8,"bbox":[58,568,1137,66]}
-{"kind":"textbox","id":"sh/y9kj25wv","slide":8,"text":"Cálculo geométrico prepara o trabalho. A dedução da máquina e a compensação elástica precisam ser qualificadas separadamente.","textPreview":"Cálculo geométrico prepara o trabalho. A dedução da máquina e a compensação elástica precisam ser qualificadas separadamente.","textChars":125,"textLines":1,"bbox":[82,585,1090,36]}
-{"kind":"notes","id":"nt/m4srk0","slide":8,"text":"Faça um exemplo rápido com unidades. Insista em registrar arredondamentos e a referência usada.\n\n[Sources]\n- SkidPower engineering derivation from plane geometry."}
-{"kind":"slide","id":"sl/mdada8","slide":9,"title":"GEOMETRIA","textShapes":10}
-{"kind":"shape","id":"sh/1kri5kvy","slide":9,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/eh0ju5w7","slide":9,"text":"GEOMETRIA","textPreview":"GEOMETRIA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/fi903axs","slide":9,"text":"Offset com duas dobras","textPreview":"Offset com duas dobras","textChars":22,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/o7210ze9","slide":9,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/p8bi9kvu","slide":9,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/25kjypwj","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/4by1ove5","slide":9,"text":"L = O / sin(θ)","textPreview":"L = O / sin(θ)","textChars":14,"textLines":1,"bbox":[770,198,385,58]}
-{"kind":"shape","id":"sh/5c7ix0fq","slide":9,"bbox":[770,278,385,118]}
-{"kind":"textbox","id":"sh/lc3q5kvu","slide":9,"text":"O = 60 mm · θ = 45°\nL = 60 / 0,7071 = 84,9 mm","textPreview":"O = 60 mm · θ = 45° | L = 60 / 0,7071 = 84,9 mm","textChars":45,"textLines":2,"bbox":[792,304,340,74]}
-{"kind":"shape","id":"sh/kbu9wfep","slide":9,"bbox":[770,422,385,34]}
-{"kind":"textbox","id":"sh/za183ad4","slide":9,"text":"1  mesmo ângulo","textPreview":"1  mesmo ângulo","textChars":15,"textLines":1,"bbox":[780,427,365,24]}
-{"kind":"shape","id":"sh/y9sru5wj","slide":9,"bbox":[770,467,385,34]}
-{"kind":"textbox","id":"sh/903q9kv6","slide":9,"text":"2  sentidos opostos","textPreview":"2  sentidos opostos","textChars":19,"textLines":1,"bbox":[780,472,365,24]}
-{"kind":"shape","id":"sh/8fu90ful","slide":9,"bbox":[770,512,385,34]}
-{"kind":"textbox","id":"sh/7el87ad0","slide":9,"text":"3  mesmo plano","textPreview":"3  mesmo plano","textChars":14,"textLines":1,"bbox":[780,517,365,24]}
-{"kind":"shape","id":"sh/mdcry5wf","slide":9,"bbox":[770,557,385,34]}
-{"kind":"textbox","id":"sh/h4nad4v2","slide":9,"text":"4  centros marcados da mesma referência","textPreview":"4  centros marcados da mesma referência","textChars":39,"textLines":1,"bbox":[780,562,365,24]}
-{"kind":"image","id":"im/atwfqp03","slide":9,"name":"","geometry":"roundRect","alt":"Original technical illustration of a two-bend 45-degree offset with parallel centerlines and dimensions.","bbox":[58,184,662,385]}
-{"kind":"notes","id":"nt/mdada8","slide":9,"text":"Demonstre que o espaçamento é centro a centro e que as duas curvas precisam manter direção final paralela.\n\n[Sources]\n- SkidPower engineering derivation from plane geometry.\n- Original SkidPower training visual generated for this material; no external asset source."}
-{"kind":"slide","id":"sl/k0dcf6","slide":10,"title":"PREPARAÇÃO","textShapes":17}
-{"kind":"shape","id":"sh/g36xk7e5","slide":10,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/v2xwb2xk","slide":10,"text":"PREPARAÇÃO","textPreview":"PREPARAÇÃO","textChars":10,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/u1ofixwz","slide":10,"text":"Preparação: quatro controles","textPreview":"Preparação: quatro controles","textChars":28,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/58zehcfm","slide":10,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/47qxo7eh","slide":10,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/36hwf2xw","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"shape","id":"sh/i58fmxwb","slide":10,"bbox":[94,226,1040,8]}
-{"kind":"shape","id":"sh/lcve5sfi","slide":10,"bbox":[142,184,92,92]}
-{"kind":"textbox","id":"sh/kbmdcnex","slide":10,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[142,184,92,92]}
-{"kind":"textbox","id":"sh/u1sz2tcr","slide":10,"text":"Confirmar","textPreview":"Confirmar","textChars":9,"textLines":1,"bbox":[66,314,245,36]}
-{"kind":"textbox","id":"sh/f21gvydc","slide":10,"text":"desenho, revisão, tubo e ferramental","textPreview":"desenho, revisão, tubo e ferramental","textChars":36,"textLines":1,"bbox":[66,370,245,74]}
-{"kind":"shape","id":"sh/gnah43ux","slide":10,"bbox":[433,184,92,92]}
-{"kind":"textbox","id":"sh/hojyx8vi","slide":10,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[433,184,92,92]}
-{"kind":"textbox","id":"sh/2psz6tc3","slide":10,"text":"Cortar e rebarbar","textPreview":"Cortar e rebarbar","textChars":17,"textLines":1,"bbox":[357,314,245,36]}
-{"kind":"textbox","id":"sh/3q1gzydo","slide":10,"text":"face quadrada; sem reduzir parede","textPreview":"face quadrada; sem reduzir parede","textChars":33,"textLines":1,"bbox":[357,370,245,74]}
-{"kind":"shape","id":"sh/4ruh83ut","slide":10,"bbox":[724,184,92,92]}
-{"kind":"textbox","id":"sh/ps3y18ve","slide":10,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[724,184,92,92]}
-{"kind":"textbox","id":"sh/qtczadcz","slide":10,"text":"Definir o datum","textPreview":"Definir o datum","textChars":15,"textLines":1,"bbox":[648,314,245,36]}
-{"kind":"textbox","id":"sh/rulg3itk","slide":10,"text":"uma extremidade zero que não muda","textPreview":"uma extremidade zero que não muda","textChars":33,"textLines":1,"bbox":[648,370,245,74]}
-{"kind":"shape","id":"sh/ny5gri9s","slide":10,"bbox":[1015,184,92,92]}
-{"kind":"textbox","id":"sh/mxcfyds7","slide":10,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1015,184,92,92]}
-{"kind":"textbox","id":"sh/9knytsry","slide":10,"text":"Marcar e simular","textPreview":"Marcar e simular","textChars":16,"textLines":1,"bbox":[939,314,245,36]}
-{"kind":"textbox","id":"sh/8zex0nad","slide":10,"text":"centros, direção, plano e interferência","textPreview":"centros, direção, plano e interferência","textChars":39,"textLines":1,"bbox":[939,370,245,74]}
-{"kind":"shape","id":"sh/zulgny9g","slide":10,"bbox":[58,512,1137,100]}
-{"kind":"textbox","id":"sh/ytcfudsb","slide":10,"text":"A marcação deve ser compatível com o material e os requisitos de limpeza/corrosão do projeto.","textPreview":"A marcação deve ser compatível com o material e os requisitos de limpeza/corrosão do projeto.","textChars":93,"textLines":1,"bbox":[86,537,1080,52]}
-{"kind":"notes","id":"nt/k0dcf6","slide":10,"text":"Peça para cada pessoa apontar onde nasce o datum e como ele é preservado durante a sequência.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
-{"kind":"slide","id":"sl/h1qbpl","slide":11,"title":"EXECUÇÃO","textShapes":21}
-{"kind":"shape","id":"sh/2d43elcj","slide":11,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/pgv2pgba","slide":11,"text":"EXECUÇÃO","textPreview":"EXECUÇÃO","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/ofmlgbup","slide":11,"text":"Sequência genérica de operação","textPreview":"Sequência genérica de operação","textChars":30,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/bixkrqtg","slide":11,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/qh43ilcv","slide":11,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/dkfmt0b6","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"shape","id":"sh/cj6lkvul","slide":11,"bbox":[58,188,546,64]}
-{"kind":"textbox","id":"sh/zmx4vatc","slide":11,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[74,202,46,30]}
-{"kind":"textbox","id":"sh/ylo3m5cr","slide":11,"text":"inspecionar fixação e curso livre","textPreview":"inspecionar fixação e curso livre","textChars":33,"textLines":1,"bbox":[132,200,448,38]}
-{"kind":"shape","id":"sh/wrqtk3m5","slide":11,"bbox":[636,188,546,64]}
-{"kind":"textbox","id":"sh/xszat8nq","slide":11,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[652,202,46,30]}
-{"kind":"textbox","id":"sh/a58bit4z","slide":11,"text":"instalar o conjunto aprovado","textPreview":"instalar o conjunto aprovado","textChars":28,"textLines":1,"bbox":[710,200,448,38]}
-{"kind":"shape","id":"sh/bqhsry5k","slide":11,"bbox":[58,272,546,64]}
-{"kind":"textbox","id":"sh/kvatonm1","slide":11,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[74,286,46,30]}
-{"kind":"textbox","id":"sh/lwjaxsnm","slide":11,"text":"carregar pela referência definida","textPreview":"carregar pela referência definida","textChars":33,"textLines":1,"bbox":[132,284,448,38]}
-{"kind":"shape","id":"sh/yt8bmd4v","slide":11,"bbox":[636,272,546,64]}
-{"kind":"textbox","id":"sh/juhsvi5g","slide":11,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[652,286,46,30]}
-{"kind":"textbox","id":"sh/8zatsnmd","slide":11,"text":"alinhar a marca ao datum real","textPreview":"alinhar a marca ao datum real","textChars":29,"textLines":1,"bbox":[710,284,448,38]}
-{"kind":"shape","id":"sh/t0ja1sni","slide":11,"bbox":[58,356,546,64]}
-{"kind":"textbox","id":"sh/h4f2pobq","slide":11,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[74,370,46,30]}
-{"kind":"textbox","id":"sh/g3m1wja5","slide":11,"text":"confirmar plano e direção","textPreview":"confirmar plano e direção","textChars":25,"textLines":1,"bbox":[132,368,448,38]}
-{"kind":"shape","id":"sh/v2dknytk","slide":11,"bbox":[636,356,546,64]}
-{"kind":"textbox","id":"sh/u14jutsz","slide":11,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[652,370,46,30]}
-{"kind":"textbox","id":"sh/58f2t8rm","slide":11,"text":"operar de forma contínua e controlada","textPreview":"operar de forma contínua e controlada","textChars":37,"textLines":1,"bbox":[710,368,448,38]}
-{"kind":"shape","id":"sh/476103a1","slide":11,"bbox":[58,440,546,64]}
-{"kind":"textbox","id":"sh/36xkry9g","slide":11,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[74,454,46,30]}
-{"kind":"textbox","id":"sh/i5ojytsb","slide":11,"text":"aplicar compensação qualificada","textPreview":"aplicar compensação qualificada","textChars":31,"textLines":1,"bbox":[132,452,448,38]}
-{"kind":"shape","id":"sh/lcbih4bi","slide":11,"bbox":[636,440,546,64]}
-{"kind":"textbox","id":"sh/kb21ozax","slide":11,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[652,454,46,30]}
-{"kind":"textbox","id":"sh/ah0zi58v","slide":11,"text":"aliviar força, descarregar e medir","textPreview":"aliviar força, descarregar e medir","textChars":34,"textLines":1,"bbox":[710,452,448,38]}
-{"kind":"shape","id":"sh/bi9gra9g","slide":11,"bbox":[58,558,1137,76]}
-{"kind":"textbox","id":"sh/wjihkfql","slide":11,"text":"O datum, a leitura e o procedimento para ângulos além da faixa direta variam por equipamento. O manual real governa.","textPreview":"O datum, a leitura e o procedimento para ângulos além da faixa direta variam por equipamento. O manual real governa.","textChars":116,"textLines":1,"bbox":[82,577,1090,42]}
-{"kind":"notes","id":"nt/h1qbpl","slide":11,"text":"Apresente a sequência como um esqueleto comum. Em operação real, o manual do equipamento e o procedimento aprovado acrescentam detalhes.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12"}
-{"kind":"slide","id":"sl/jgjao3","slide":12,"title":"EXECUÇÃO","textShapes":28}
-{"kind":"shape","id":"sh/mhgr690b","slide":12,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/947ah4z2","slide":12,"text":"EXECUÇÃO","textPreview":"EXECUÇÃO","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/83y98zih","slide":12,"text":"Compensação elástica: qualifique, não adivinhe","textPreview":"Compensação elástica: qualifique, não adivinhe","textChars":46,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/v6psjeh8","slide":12,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/a5gra90n","slide":12,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/x8ralozy","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/w7i9cjit","slide":12,"text":"Ciclo de qualificação","textPreview":"Ciclo de qualificação","textChars":21,"textLines":1,"bbox":[58,182,350,34]}
-{"kind":"shape","id":"sh/ja9sneh4","slide":12,"bbox":[58,232,520,50]}
-{"kind":"textbox","id":"sh/i90ret0j","slide":12,"text":"Comande","textPreview":"Comande","textChars":7,"textLines":1,"bbox":[78,243,126,26]}
-{"kind":"textbox","id":"sh/wfidc7yd","slide":12,"text":"valor inicial seguro","textPreview":"valor inicial seguro","textChars":20,"textLines":1,"bbox":[212,243,338,26]}
-{"kind":"shape","id":"sh/hgru5cfy","slide":12,"bbox":[58,298,520,50]}
-{"kind":"textbox","id":"sh/udgvaxg7","slide":12,"text":"Meça","textPreview":"Meça","textChars":4,"textLines":1,"bbox":[78,309,126,26]}
-{"kind":"textbox","id":"sh/ve9c32xs","slide":12,"text":"ângulo com instrumento verificado","textPreview":"ângulo com instrumento verificado","textChars":33,"textLines":1,"bbox":[212,309,338,26]}
-{"kind":"shape","id":"sh/4jidg7y9","slide":12,"bbox":[58,364,520,50]}
-{"kind":"textbox","id":"sh/5kre9cfu","slide":12,"text":"Corrija","textPreview":"Corrija","textChars":7,"textLines":1,"bbox":[78,375,126,26]}
-{"kind":"textbox","id":"sh/ih0vexgj","slide":12,"text":"erro observado","textPreview":"erro observado","textChars":14,"textLines":1,"bbox":[212,375,338,26]}
-{"kind":"shape","id":"sh/ji9c72xo","slide":12,"bbox":[58,430,520,50]}
-{"kind":"textbox","id":"sh/sn2dkryl","slide":12,"text":"Repita","textPreview":"Repita","textChars":6,"textLines":1,"bbox":[78,441,126,26]}
-{"kind":"textbox","id":"sh/d8bedwf6","slide":12,"text":"até tolerância","textPreview":"até tolerância","textChars":14,"textLines":1,"bbox":[212,441,338,26]}
-{"kind":"shape","id":"sh/147uxc7a","slide":12,"bbox":[58,496,520,50]}
-{"kind":"textbox","id":"sh/03yd47qp","slide":12,"text":"Registre","textPreview":"Registre","textChars":8,"textLines":1,"bbox":[78,507,126,26]}
-{"kind":"textbox","id":"sh/z2pcvmp4","slide":12,"text":"combinação e resultado","textPreview":"combinação e resultado","textChars":22,"textLines":1,"bbox":[212,507,338,26]}
-{"kind":"textbox","id":"sh/e1gv2h8j","slide":12,"text":"Amostra didática","textPreview":"Amostra didática","textChars":16,"textLines":1,"bbox":[666,182,350,34]}
-{"kind":"shape","id":"sh/9sru1w76","slide":12,"bbox":[666,236,120,48]}
-{"kind":"textbox","id":"sh/o7yd8rql","slide":12,"text":"Ensaio","textPreview":"Ensaio","textChars":6,"textLines":1,"bbox":[674,248,104,24]}
-{"kind":"shape","id":"sh/n6pczmp0","slide":12,"bbox":[786,236,180,48]}
-{"kind":"textbox","id":"sh/m5gv6h8v","slide":12,"text":"Comando","textPreview":"Comando","textChars":7,"textLines":1,"bbox":[794,248,164,24]}
-{"kind":"shape","id":"sh/5cnups72","slide":12,"bbox":[966,236,180,48]}
-{"kind":"textbox","id":"sh/4bedwnqh","slide":12,"text":"Medido","textPreview":"Medido","textChars":6,"textLines":1,"bbox":[974,248,164,24]}
-{"kind":"shape","id":"sh/uhcrqtof","slide":12,"bbox":[666,294,120,48]}
-{"kind":"textbox","id":"sh/vilszy50","slide":12,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[674,306,104,24]}
-{"kind":"shape","id":"sh/g3u9s365","slide":12,"bbox":[786,294,180,48]}
-{"kind":"textbox","id":"sh/h43a18nq","slide":12,"text":"90,0°","textPreview":"90,0°","textChars":5,"textLines":1,"bbox":[794,306,164,24]}
-{"kind":"shape","id":"sh/i5crudob","slide":12,"bbox":[966,294,180,48]}
-{"kind":"textbox","id":"sh/36ls3i5w","slide":12,"text":"87,8°","textPreview":"87,8°","textChars":5,"textLines":1,"bbox":[974,306,164,24]}
-{"kind":"shape","id":"sh/47utwn6h","slide":12,"bbox":[666,352,120,48]}
-{"kind":"textbox","id":"sh/583a58n2","slide":12,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[674,364,104,24]}
-{"kind":"shape","id":"sh/y98ri9o7","slide":12,"bbox":[786,352,180,48]}
-{"kind":"textbox","id":"sh/ja1sre5s","slide":12,"text":"92,2°","textPreview":"92,2°","textChars":5,"textLines":1,"bbox":[794,364,164,24]}
-{"kind":"shape","id":"sh/zu9gz6d4","slide":12,"bbox":[966,352,180,48]}
-{"kind":"textbox","id":"sh/et0z61cj","slide":12,"text":"90,1°","textPreview":"90,1°","textChars":5,"textLines":1,"bbox":[974,364,164,24]}
-{"kind":"textbox","id":"sh/1wry1gva","slide":12,"text":"+2,2°","textPreview":"+2,2°","textChars":5,"textLines":1,"bbox":[700,448,400,58]}
-{"kind":"textbox","id":"sh/0vih8bup","slide":12,"text":"correção observada; compare com tolerância","textPreview":"correção observada; compare com tolerância","textChars":42,"textLines":1,"bbox":[700,506,400,54]}
-{"kind":"shape","id":"sh/ny9g3qdg","slide":12,"bbox":[58,584,1137,54]}
-{"kind":"textbox","id":"sh/mx0zalcv","slide":12,"text":"Requalifique quando mudar tubo, lote/condição, ferramenta, equipamento, raio, lubrificação ou método.","textPreview":"Requalifique quando mudar tubo, lote/condição, ferramenta, equipamento, raio, lubrificação ou método.","textChars":101,"textLines":1,"bbox":[80,597,1090,30]}
-{"kind":"notes","id":"nt/jgjao3","slide":12,"text":"Mostre que a correção é evidência de uma combinação específica, não um número universal.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
-{"kind":"slide","id":"sl/z4vcu1","slide":13,"title":"CONTROLE","textShapes":16}
-{"kind":"shape","id":"sh/3e5szqd8","slide":13,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/4fetsvut","slide":13,"text":"CONTROLE","textPreview":"CONTROLE","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/pgna10ve","slide":13,"text":"Dobras múltiplas: controle o erro acumulado","textPreview":"Dobras múltiplas: controle o erro acumulado","textChars":43,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/qhwbu5cz","slide":13,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/r2ps3qd4","slide":13,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/c3ytwvup","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/d47u50va","slide":13,"text":"5×","textPreview":"5×","textChars":2,"textLines":1,"bbox":[58,178,170,104]}
-{"kind":"textbox","id":"sh/e5gby5cv","slide":13,"text":"Antes de cada dobra: estação correta? plano correto? sentido correto? referência correta? curso livre?","textPreview":"Antes de cada dobra: estação correta? plano correto? sentido correto? referência correta? curso livre?","textChars":102,"textLines":1,"bbox":[245,184,900,86]}
-{"kind":"shape","id":"sh/z6pc7adg","slide":13,"bbox":[58,300,1137,2]}
-{"kind":"shape","id":"sh/rylo721c","slide":13,"bbox":[58,350,205,188]}
-{"kind":"textbox","id":"sh/qxcnyx0r","slide":13,"text":"Referência","textPreview":"Referência","textChars":10,"textLines":1,"bbox":[76,376,170,30]}
-{"kind":"textbox","id":"sh/d0n69sj2","slide":13,"text":"uma origem, sempre registrada","textPreview":"uma origem, sempre registrada","textChars":29,"textLines":1,"bbox":[76,428,170,78]}
-{"kind":"shape","id":"sh/szu50nix","slide":13,"bbox":[288,350,205,188]}
-{"kind":"textbox","id":"sh/3ulo3i10","slide":13,"text":"Rotação","textPreview":"Rotação","textChars":7,"textLines":1,"bbox":[306,376,170,30]}
-{"kind":"textbox","id":"sh/itcnud0f","slide":13,"text":"linha longitudinal ou gabarito","textPreview":"linha longitudinal ou gabarito","textChars":30,"textLines":1,"bbox":[306,428,170,78]}
-{"kind":"shape","id":"sh/5w365sj6","slide":13,"bbox":[518,350,205,188]}
-{"kind":"textbox","id":"sh/4vu5wnil","slide":13,"text":"Intermediária","textPreview":"Intermediária","textChars":13,"textLines":1,"bbox":[536,376,170,30]}
-{"kind":"textbox","id":"sh/nq5ofmhk","slide":13,"text":"meça após cada dobra crítica","textPreview":"meça após cada dobra crítica","textChars":28,"textLines":1,"bbox":[536,428,170,78]}
-{"kind":"shape","id":"sh/2pw76h0z","slide":13,"bbox":[748,350,205,188]}
-{"kind":"textbox","id":"sh/yxkzu5oj","slide":13,"text":"Interferência","textPreview":"Interferência","textChars":13,"textLines":1,"bbox":[766,376,170,30]}
-{"kind":"textbox","id":"sh/jyt0napo","slide":13,"text":"simule acesso e retirada","textPreview":"simule acesso e retirada","textChars":24,"textLines":1,"bbox":[766,428,170,78]}
-{"kind":"shape","id":"sh/kz2hwf69","slide":13,"bbox":[978,350,205,188]}
-{"kind":"textbox","id":"sh/l0bipk7u","slide":13,"text":"Disposição","textPreview":"Disposição","textChars":10,"textLines":1,"bbox":[996,376,170,30]}
-{"kind":"textbox","id":"sh/61kzypof","slide":13,"text":"não endireite sem autorização","textPreview":"não endireite sem autorização","textChars":29,"textLines":1,"bbox":[996,428,170,78]}
-{"kind":"notes","id":"nt/z4vcu1","slide":13,"text":"Faça uma pausa antes de revelar os cinco controles e peça que o grupo antecipe cada um.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
-{"kind":"slide","id":"sl/a3cvos","slide":14,"title":"CONTROLE","textShapes":24}
-{"kind":"shape","id":"sh/jqd472dc","slide":14,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/krm507ex","slide":14,"text":"CONTROLE","textPreview":"CONTROLE","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/lsvm9cvi","slide":14,"text":"Liberação é uma decisão medida","textPreview":"Liberação é uma decisão medida","textChars":30,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/6t4n2hw3","slide":14,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/7udobmdo","slide":14,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/8v654re9","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/twf6dwvu","slide":14,"text":"Critérios","textPreview":"Critérios","textChars":9,"textLines":1,"bbox":[58,182,280,34]}
-{"kind":"textbox","id":"sh/uxon61wz","slide":14,"text":"Identidade","textPreview":"Identidade","textChars":10,"textLines":1,"bbox":[58,230,170,26]}
-{"kind":"textbox","id":"sh/vyxofmdk","slide":14,"text":"tubo, item, revisão e rastreio","textPreview":"tubo, item, revisão e rastreio","textChars":30,"textLines":1,"bbox":[228,230,290,38]}
-{"kind":"textbox","id":"sh/zaxgzmh4","slide":14,"text":"Ângulo","textPreview":"Ângulo","textChars":6,"textLines":1,"bbox":[538,230,170,26]}
-{"kind":"textbox","id":"sh/e9of61gj","slide":14,"text":"instrumento e referência definidos","textPreview":"instrumento e referência definidos","textChars":34,"textLines":1,"bbox":[708,230,290,38]}
-{"kind":"textbox","id":"sh/1cfy1wza","slide":14,"text":"Pernas","textPreview":"Pernas","textChars":6,"textLines":1,"bbox":[58,300,170,26]}
-{"kind":"textbox","id":"sh/0b6x8ryp","slide":14,"text":"datum declarado","textPreview":"datum declarado","textChars":15,"textLines":1,"bbox":[228,300,290,38]}
-{"kind":"textbox","id":"sh/rmxgvmh8","slide":14,"text":"Parede/ovalização","textPreview":"Parede/ovalização","textChars":17,"textLines":1,"bbox":[538,300,170,26]}
-{"kind":"textbox","id":"sh/qlof2hgn","slide":14,"text":"quando o plano exigir","textPreview":"quando o plano exigir","textChars":21,"textLines":1,"bbox":[708,300,290,38]}
-{"kind":"textbox","id":"sh/d8fyxwzy","slide":14,"text":"Plano","textPreview":"Plano","textChars":5,"textLines":1,"bbox":[58,370,170,26]}
-{"kind":"textbox","id":"sh/c76x4ryd","slide":14,"text":"planicidade e rotação","textPreview":"planicidade e rotação","textChars":21,"textLines":1,"bbox":[228,370,290,38]}
-{"kind":"textbox","id":"sh/b2hg76hc","slide":14,"text":"Superfície","textPreview":"Superfície","textChars":10,"textLines":1,"bbox":[538,370,170,26]}
-{"kind":"textbox","id":"sh/ah8zelgr","slide":14,"text":"sem dano/contaminação","textPreview":"sem dano/contaminação","textChars":21,"textLines":1,"bbox":[708,370,290,38]}
-{"kind":"textbox","id":"sh/6xcj650z","slide":14,"text":"Extremidades","textPreview":"Extremidades","textChars":12,"textLines":1,"bbox":[58,440,170,26]}
-{"kind":"textbox","id":"sh/7yl0za1k","slide":14,"text":"corte, rebarba e limpeza","textPreview":"corte, rebarba e limpeza","textChars":24,"textLines":1,"bbox":[228,440,290,38]}
-{"kind":"textbox","id":"sh/8zu18fi5","slide":14,"text":"Disposição","textPreview":"Disposição","textChars":10,"textLines":1,"bbox":[1010,182,185,34]}
-{"kind":"shape","id":"sh/t03i1kjq","slide":14,"bbox":[992,246,203,64]}
-{"kind":"textbox","id":"sh/u1cjap0b","slide":14,"text":"LIBERAR","textPreview":"LIBERAR","textChars":7,"textLines":1,"bbox":[1004,264,178,28]}
-{"kind":"shape","id":"sh/v2l03u1g","slide":14,"bbox":[992,336,203,64]}
-{"kind":"textbox","id":"sh/g3e1czi1","slide":14,"text":"SEGREGAR","textPreview":"SEGREGAR","textChars":8,"textLines":1,"bbox":[1004,354,178,28]}
-{"kind":"shape","id":"sh/h4n254jm","slide":14,"bbox":[992,426,203,64]}
-{"kind":"textbox","id":"sh/a5szyl0r","slide":14,"text":"REJEITAR","textPreview":"REJEITAR","textChars":8,"textLines":1,"bbox":[1004,444,178,28]}
-{"kind":"shape","id":"sh/b610rq1c","slide":14,"bbox":[58,572,1137,64]}
-{"kind":"textbox","id":"sh/d07mx83u","slide":14,"text":"Para produção futura, libere a primeira peça antes de continuar a quantidade.","textPreview":"Para produção futura, libere a primeira peça antes de continuar a quantidade.","textChars":77,"textLines":1,"bbox":[82,589,1088,32]}
-{"kind":"notes","id":"nt/a3cvos","slide":14,"text":"Pergunte quem tem autoridade para cada disposição e onde ela é registrada. A inspeção precisa terminar em status.\n\n[Sources]\n- https://www.iso.org/standard/30444.html\n- https://www.asme.org/codes-standards/find-codes-standards/b313-2018-process-piping/2016"}
-{"kind":"slide","id":"sl/ca5mno","slide":15,"title":"LIBERAÇÃO","textShapes":15}
-{"kind":"shape","id":"sh/9s7ud0vq","slide":15,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/mpgb2lcz","slide":15,"text":"LIBERAÇÃO","textPreview":"LIBERAÇÃO","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/nqpsbqdk","slide":15,"text":"Defeito é sinal; medição fecha a decisão","textPreview":"Defeito é sinal; medição fecha a decisão","textChars":40,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/wfit8vu1","slide":15,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/xgruh0bm","slide":15,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/at0b65cb","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/cjetwbux","slide":15,"text":"Aceitável","textPreview":"Aceitável","textChars":9,"textLines":1,"bbox":[58,522,205,24]}
-{"kind":"textbox","id":"sh/dkna5gvi","slide":15,"text":"medir e registrar","textPreview":"medir e registrar","textChars":17,"textLines":1,"bbox":[58,554,205,42]}
-{"kind":"textbox","id":"sh/dknm58nm","slide":15,"text":"Enrugamento","textPreview":"Enrugamento","textChars":11,"textLines":1,"bbox":[288,522,205,24]}
-{"kind":"textbox","id":"sh/sje5c3m1","slide":15,"text":"parar; conferir raio/suporte","textPreview":"parar; conferir raio/suporte","textChars":28,"textLines":1,"bbox":[288,554,205,42]}
-{"kind":"textbox","id":"sh/ri543y5g","slide":15,"text":"Achatamento","textPreview":"Achatamento","textChars":11,"textLines":1,"bbox":[518,522,205,24]}
-{"kind":"textbox","id":"sh/qhw3at4v","slide":15,"text":"medir Dmáx/Dmín","textPreview":"medir Dmáx/Dmín","textChars":15,"textLines":1,"bbox":[518,554,205,42]}
-{"kind":"textbox","id":"sh/187m98ni","slide":15,"text":"Torção","textPreview":"Torção","textChars":6,"textLines":1,"bbox":[748,522,205,24]}
-{"kind":"textbox","id":"sh/07e5g3mx","slide":15,"text":"segregar; corrigir referência","textPreview":"segregar; corrigir referência","textChars":29,"textLines":1,"bbox":[748,554,205,42]}
-{"kind":"textbox","id":"sh/f6547y5s","slide":15,"text":"Risco","textPreview":"Risco","textChars":5,"textLines":1,"bbox":[978,522,205,24]}
-{"kind":"textbox","id":"sh/elwnet47","slide":15,"text":"limpar e inspecionar ferramenta","textPreview":"limpar e inspecionar ferramenta","textChars":31,"textLines":1,"bbox":[978,554,205,42]}
-{"kind":"textbox","id":"sh/pc7mdsnu","slide":15,"text":"Trinca, dano severo ou posição errada exigem segregação e análise técnica — não mascaramento.","textPreview":"Trinca, dano severo ou posição errada exigem segregação e análise técnica — não mascaramento.","textChars":93,"textLines":1,"bbox":[58,620,1137,30]}
-{"kind":"image","id":"im/qhcbyx03","slide":15,"name":"","geometry":"roundRect","alt":"Original comparison of acceptable, wrinkled, flattened, twisted and deeply scratched tube bends.","bbox":[58,178,1137,322]}
-{"kind":"notes","id":"nt/ca5mno","slide":15,"text":"Use a imagem para triagem visual, depois devolva a decisão às medições, aos dados da ordem e à autoridade definida.\n\n[Sources]\n- https://www.iso.org/standard/30444.html\n- Original SkidPower training visual generated for this material; no external asset source."}
-{"kind":"slide","id":"sl/puzmq2","slide":16,"title":"DIAGNÓSTICO","textShapes":16}
-{"kind":"shape","id":"sh/l47qh4fm","slide":16,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/y1wrm9wv","slide":16,"text":"DIAGNÓSTICO","textPreview":"DIAGNÓSTICO","textChars":11,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/z258fexg","slide":16,"text":"Exemplo trabalhado: 90°","textPreview":"Exemplo trabalhado: 90°","textChars":23,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/87y9sjex","slide":16,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/987qlovi","slide":16,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/m5grq9w7","slide":16,"text":"16","textPreview":"16","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"shape","id":"sh/n6p8jexs","slide":16,"bbox":[58,182,470,136]}
-{"kind":"textbox","id":"sh/wvi9w3e9","slide":16,"text":"ENTRADAS","textPreview":"ENTRADAS","textChars":8,"textLines":1,"bbox":[82,204,180,24]}
-{"kind":"textbox","id":"sh/xwrqpovu","slide":16,"text":"OD 12 mm · parede 1,5 mm · inox 316L\nR (CLR) = 38 mm · pernas 120 e 90 mm","textPreview":"OD 12 mm · parede 1,5 mm · inox 316L | R (CLR) = 38 mm · pernas 120 e 90 mm","textChars":73,"textLines":2,"bbox":[82,246,420,54]}
-{"kind":"shape","id":"sh/tcfi5c7y","slide":16,"bbox":[58,344,700,58]}
-{"kind":"shape","id":"sh/sb6hw76d","slide":16,"bbox":[70,358,54,30]}
-{"kind":"textbox","id":"sh/7ax032ps","slide":16,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[70,358,54,30]}
-{"kind":"textbox","id":"sh/69ozuxo7","slide":16,"text":"SB = 38 × tan(45°) = 38,0 mm","textPreview":"SB = 38 × tan(45°) = 38,0 mm","textChars":28,"textLines":1,"bbox":[142,358,596,26]}
-{"kind":"shape","id":"sh/10zi9c7u","slide":16,"bbox":[142,388,596,4]}
-{"kind":"shape","id":"sh/gzqh0769","slide":16,"bbox":[58,418,700,58]}
-{"kind":"shape","id":"sh/feh072po","slide":16,"bbox":[70,432,54,30]}
-{"kind":"textbox","id":"sh/udozyho3","slide":16,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[70,432,54,30]}
-{"kind":"textbox","id":"sh/x4vixs7q","slide":16,"text":"BA = π × 38 × 90 / 180 = 59,7 mm","textPreview":"BA = π × 38 × 90 / 180 = 59,7 mm","textChars":32,"textLines":1,"bbox":[142,432,596,26]}
-{"kind":"shape","id":"sh/wjmhonq5","slide":16,"bbox":[142,462,596,4]}
-{"kind":"shape","id":"sh/onqhkny1","slide":16,"bbox":[58,492,700,58]}
-{"kind":"shape","id":"sh/9ozidsfm","slide":16,"bbox":[70,506,54,30]}
-{"kind":"textbox","id":"sh/ml8zidgv","slide":16,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[70,506,54,30]}
-{"kind":"textbox","id":"sh/nmh0bixg","slide":16,"text":"Retas: 120−38 = 82,0 mm · 90−38 = 52,0 mm","textPreview":"Retas: 120−38 = 82,0 mm · 90−38 = 52,0 mm","textChars":41,"textLines":1,"bbox":[142,506,596,26]}
-{"kind":"shape","id":"sh/wrqhonyx","slide":16,"bbox":[142,536,596,4]}
-{"kind":"shape","id":"sh/xsjihsfi","slide":16,"bbox":[806,182,389,364]}
-{"kind":"textbox","id":"sh/ap8zmxgr","slide":16,"text":"RESULTADO","textPreview":"RESULTADO","textChars":9,"textLines":1,"bbox":[844,224,310,28]}
-{"kind":"textbox","id":"sh/bqh0f2xc","slide":16,"text":"193,7 mm","textPreview":"193,7 mm","textChars":8,"textLines":1,"bbox":[832,282,338,82]}
-{"kind":"textbox","id":"sh/kfa1s7y9","slide":16,"text":"comprimento desenvolvido estimado, antes da sobra de corte autorizada","textPreview":"comprimento desenvolvido estimado, antes da sobra de corte autorizada","textChars":69,"textLines":1,"bbox":[846,392,310,92]}
-{"kind":"shape","id":"sh/lgjilcfe","slide":16,"bbox":[58,590,1137,48]}
-{"kind":"textbox","id":"sh/falkb6hw","slide":16,"text":"O exemplo ensina o método; não publica capacidade nem tolerância SkidPower.","textPreview":"O exemplo ensina o método; não publica capacidade nem tolerância SkidPower.","textChars":75,"textLines":1,"bbox":[80,602,1090,26]}
-{"kind":"notes","id":"nt/puzmq2","slide":16,"text":"Resolva o exemplo com o grupo e faça cada pessoa declarar unidade e referência antes de calcular.\n\n[Sources]\n- SkidPower engineering derivation from plane geometry."}
-{"kind":"slide","id":"sl/908kxr","slide":17,"title":"EXEMPLO","textShapes":31}
-{"kind":"shape","id":"sh/cfilc7md","slide":17,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/be943m58","slide":17,"text":"EXEMPLO","textPreview":"EXEMPLO","textChars":7,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/at03ah4n","slide":17,"text":"Exercício prático e avaliação","textPreview":"Exercício prático e avaliação","textChars":29,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/lkbm9wna","slide":17,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/kj2lgrmp","slide":17,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/zit47m54","slide":17,"text":"17","textPreview":"17","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/yh03eh4j","slide":17,"text":"Tarefa","textPreview":"Tarefa","textChars":6,"textLines":1,"bbox":[58,180,530,28]}
-{"kind":"textbox","id":"sh/9obmdwn6","slide":17,"text":"1.","textPreview":"1.","textChars":2,"textLines":1,"bbox":[58,226,40,28]}
-{"kind":"textbox","id":"sh/8n25krml","slide":17,"text":"interpretar desenho e identificar dados ausentes","textPreview":"interpretar desenho e identificar dados ausentes","textChars":48,"textLines":1,"bbox":[106,226,500,32]}
-{"kind":"textbox","id":"sh/2dwzm5cj","slide":17,"text":"2.","textPreview":"2.","textChars":2,"textLines":1,"bbox":[58,279,40,28]}
-{"kind":"textbox","id":"sh/ny5gvad4","slide":17,"text":"realizar checagem de risco e ferramental","textPreview":"realizar checagem de risco e ferramental","textChars":40,"textLines":1,"bbox":[106,279,500,32]}
-{"kind":"textbox","id":"sh/ozehofu9","slide":17,"text":"3.","textPreview":"3.","textChars":2,"textLines":1,"bbox":[58,332,40,28]}
-{"kind":"textbox","id":"sh/p0nyxkvu","slide":17,"text":"calcular SB, BA e um offset","textPreview":"calcular SB, BA e um offset","textChars":27,"textLines":1,"bbox":[106,332,500,32]}
-{"kind":"textbox","id":"sh/a1wzqpcf","slide":17,"text":"4.","textPreview":"4.","textChars":2,"textLines":1,"bbox":[58,385,40,28]}
-{"kind":"textbox","id":"sh/b2p0zud0","slide":17,"text":"preparar e marcar a referência","textPreview":"preparar e marcar a referência","textChars":30,"textLines":1,"bbox":[106,385,500,32]}
-{"kind":"textbox","id":"sh/c3yhszul","slide":17,"text":"5.","textPreview":"5.","textChars":2,"textLines":1,"bbox":[58,438,40,28]}
-{"kind":"textbox","id":"sh/x47i1kv6","slide":17,"text":"executar dobra supervisionada","textPreview":"executar dobra supervisionada","textChars":29,"textLines":1,"bbox":[106,438,500,32]}
-{"kind":"textbox","id":"sh/65czelcb","slide":17,"text":"6.","textPreview":"6.","textChars":2,"textLines":1,"bbox":[58,491,40,28]}
-{"kind":"textbox","id":"sh/r6lgnqdw","slide":17,"text":"medir, registrar e emitir disposição","textPreview":"medir, registrar e emitir disposição","textChars":36,"textLines":1,"bbox":[106,491,500,32]}
-{"kind":"textbox","id":"sh/vyh4z2pc","slide":17,"text":"Peso sugerido","textPreview":"Peso sugerido","textChars":13,"textLines":1,"bbox":[676,180,430,28]}
-{"kind":"textbox","id":"sh/axon6xor","slide":17,"text":"Segurança","textPreview":"Segurança","textChars":9,"textLines":1,"bbox":[676,230,150,24]}
-{"kind":"shape","id":"sh/x0zm1c7i","slide":17,"bbox":[834,232,290,20]}
-{"kind":"shape","id":"sh/wzq5876x","slide":17,"bbox":[834,232,290,20]}
-{"kind":"textbox","id":"sh/nax4vip0","slide":17,"text":"25%","textPreview":"25%","textChars":3,"textLines":1,"bbox":[1138,229,58,26]}
-{"kind":"textbox","id":"sh/m9on2dov","slide":17,"text":"Dados","textPreview":"Dados","textChars":5,"textLines":1,"bbox":[676,284,150,24]}
-{"kind":"shape","id":"sh/9cfmxs76","slide":17,"bbox":[834,286,290,20]}
-{"kind":"shape","id":"sh/8b654n6l","slide":17,"bbox":[834,286,174,20]}
-{"kind":"textbox","id":"sh/761o7mpk","slide":17,"text":"15%","textPreview":"15%","textChars":3,"textLines":1,"bbox":[1138,283,58,26]}
-{"kind":"textbox","id":"sh/65snehoz","slide":17,"text":"Cálculo","textPreview":"Cálculo","textChars":7,"textLines":1,"bbox":[676,338,150,24]}
-{"kind":"shape","id":"sh/ob218jmh","slide":17,"bbox":[834,340,290,20]}
-{"kind":"shape","id":"sh/pcb21on2","slide":17,"bbox":[834,340,232,20]}
-{"kind":"textbox","id":"sh/29kj694b","slide":17,"text":"20%","textPreview":"20%","textChars":3,"textLines":1,"bbox":[1138,337,58,26]}
-{"kind":"textbox","id":"sh/3atkze5w","slide":17,"text":"Preparação","textPreview":"Preparação","textChars":10,"textLines":1,"bbox":[676,392,150,24]}
-{"kind":"shape","id":"sh/cfmlcjmd","slide":17,"bbox":[834,394,290,20]}
-{"kind":"shape","id":"sh/dgv25ony","slide":17,"bbox":[834,394,174,20]}
-{"kind":"textbox","id":"sh/qdkja94n","slide":17,"text":"15%","textPreview":"15%","textChars":3,"textLines":1,"bbox":[1138,391,58,26]}
-{"kind":"textbox","id":"sh/betk3e5s","slide":17,"text":"Execução","textPreview":"Execução","textChars":8,"textLines":1,"bbox":[676,446,150,24]}
-{"kind":"shape","id":"sh/03mlg3mp","slide":17,"bbox":[834,448,290,20]}
-{"kind":"shape","id":"sh/l4v298na","slide":17,"bbox":[834,448,116,20]}
-{"kind":"textbox","id":"sh/lcn2pora","slide":17,"text":"10%","textPreview":"10%","textChars":3,"textLines":1,"bbox":[1138,445,58,26]}
-{"kind":"textbox","id":"sh/kbelgjqp","slide":17,"text":"Inspeção","textPreview":"Inspeção","textChars":8,"textLines":1,"bbox":[676,500,150,24]}
-{"kind":"shape","id":"sh/ja5kne94","slide":17,"bbox":[834,502,290,20]}
-{"kind":"shape","id":"sh/ypw3e98z","slide":17,"bbox":[834,502,174,20]}
-{"kind":"textbox","id":"sh/xo32lore","slide":17,"text":"15%","textPreview":"15%","textChars":3,"textLines":1,"bbox":[1138,499,58,26]}
-{"kind":"shape","id":"sh/wnulcjqt","slide":17,"bbox":[58,580,1137,58]}
-{"kind":"textbox","id":"sh/bmlkje98","slide":17,"text":"Qualquer violação crítica de segurança interrompe o exercício e exige nova avaliação.","textPreview":"Qualquer violação crítica de segurança interrompe o exercício e exige nova avaliação.","textChars":85,"textLines":1,"bbox":[80,595,1090,30]}
-{"kind":"notes","id":"nt/908kxr","slide":17,"text":"Use a rubrica como contrato de evidência. Defina nota, reciclagem e autoridade antes da prática.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12"}
-{"kind":"slide","id":"sl/a2gv59","slide":18,"title":"AVALIAÇÃO","textShapes":9}
-{"kind":"shape","id":"sh/m1g76dcz","slide":18,"bbox":[58,34,7,24]}
-{"kind":"textbox","id":"sh/94r618vq","slide":18,"text":"AVALIAÇÃO","textPreview":"AVALIAÇÃO","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
-{"kind":"textbox","id":"sh/83ip83u5","slide":18,"text":"A dobra termina quando a evidência fecha","textPreview":"A dobra termina quando a evidência fecha","textChars":40,"textLines":1,"bbox":[58,76,1080,66]}
-{"kind":"shape","id":"sh/v69o3idw","slide":18,"bbox":[58,151,1164,4]}
-{"kind":"textbox","id":"sh/a507adcb","slide":18,"text":"SP-SRV-TB-001 · Rev. 0","textPreview":"SP-SRV-TB-001 · Rev. 0","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
-{"kind":"textbox","id":"sh/x8r65svm","slide":18,"text":"18","textPreview":"18","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
-{"kind":"textbox","id":"sh/w7ipcnu1","slide":18,"text":"Produzir é transformar uma referência aprovada em uma geometria medida — com segurança, rastreabilidade e autoridade de liberação.","textPreview":"Produzir é transformar uma referência aprovada em uma geometria medida — com segurança, rastreabilidade e autoridade de liberação.","textChars":130,"textLines":1,"bbox":[58,182,1110,110]}
-{"kind":"shape","id":"sh/ba5orydc","slide":18,"bbox":[58,350,352,120]}
-{"kind":"textbox","id":"sh/q9wnytcr","slide":18,"text":"O que foi pedido?","textPreview":"O que foi pedido?","textChars":17,"textLines":1,"bbox":[82,380,304,58]}
-{"kind":"shape","id":"sh/srep8ri9","slide":18,"bbox":[448,350,352,120]}
-{"kind":"textbox","id":"sh/dsn6hwju","slide":18,"text":"O que foi medido?","textPreview":"O que foi medido?","textChars":17,"textLines":1,"bbox":[472,380,304,58]}
-{"kind":"shape","id":"sh/qpw76hkj","slide":18,"bbox":[838,350,352,120]}
-{"kind":"textbox","id":"sh/rq5ofm14","slide":18,"text":"Quem pode liberar?","textPreview":"Quem pode liberar?","textChars":18,"textLines":1,"bbox":[862,380,304,58]}
-{"kind":"shape","id":"sh/0vypcril","slide":18,"bbox":[338,538,604,80]}
-{"kind":"textbox","id":"sh/1w76lwj6","slide":18,"text":"Manual técnico + treinamento\nskidpower.com · Skid Services","textPreview":"Manual técnico + treinamento | skidpower.com · Skid Services","textChars":58,"textLines":2,"bbox":[362,555,556,50]}
-{"kind":"notes","id":"nt/a2gv59","slide":18,"text":"Feche pedindo que cada participante responda às três perguntas para a peça do exercício.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1\n- https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/equipamentos-de-protecao-individual\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12\n- https://store.astm.org/a0269_a0269m-24.html\n- https://www.iso.org/standard/30444.html\n- https://www.asme.org/codes-standards/find-codes-standards/b313-2018-process-piping/2016"}
+{"kind":"deck","id":"pr/p8f2a6","name":"Deck"}
+{"kind":"layout","layoutId":"87b96260-6c2a-4d65-a300-ad46b4e8d144","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"ae109cee-dd4a-455e-9189-dfd88d97aecf","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/b3ch2m","slide":1,"title":"TREINAMENTO TÉCNICO · PT-BR","textShapes":5}
+{"kind":"shape","id":"sh/6lcjuh8b","slide":1,"bbox":[0,0,650,720]}
+{"kind":"shape","id":"sh/7ml0nmpw","slide":1,"bbox":[58,48,10,110]}
+{"kind":"textbox","id":"sh/hcnitw7y","slide":1,"text":"TREINAMENTO TÉCNICO · PT-BR","textPreview":"TREINAMENTO TÉCNICO · PT-BR","textChars":27,"textLines":1,"bbox":[88,152,430,28]}
+{"kind":"textbox","id":"sh/u9wjyh87","slide":1,"text":"Precisão começa antes da dobra","textPreview":"Precisão começa antes da dobra","textChars":30,"textLines":1,"bbox":[58,238,545,150]}
+{"kind":"textbox","id":"sh/va50rmps","slide":1,"text":"Da ordem de serviço à peça medida, inspecionada e rastreável.","textPreview":"Da ordem de serviço à peça medida, inspecionada e rastreável.","textChars":61,"textLines":1,"bbox":[58,405,480,84]}
+{"kind":"shape","id":"sh/4fe14bqp","slide":1,"bbox":[58,544,490,36]}
+{"kind":"textbox","id":"sh/5g7ixw7u","slide":1,"text":"Dobra de tubos · método independente de fabricante","textPreview":"Dobra de tubos · método independente de fabricante","textChars":50,"textLines":1,"bbox":[68,549,470,26]}
+{"kind":"textbox","id":"sh/l8nm5g7m","slide":1,"text":"SP-SRV-TB-001 · Rev. 1 · 2026-08-19","textPreview":"SP-SRV-TB-001 · Rev. 1 · 2026-08-19","textChars":35,"textLines":1,"bbox":[58,660,430,18]}
+{"kind":"image","id":"im/k3et0na5","slide":1,"name":"","geometry":"rect","alt":"Original SkidPower visual: precision-bent stainless tube on a black industrial workbench.","bbox":[590,0,690,720]}
+{"kind":"image","id":"im/9s7axsb2","slide":1,"name":"","geometry":"rect","alt":"Official Skid Power logo in white and gold.","bbox":[84,42,250,106]}
+{"kind":"notes","id":"nt/b3ch2m","slide":1,"text":"Abra posicionando o treinamento como método de decisão e não como instrução de uma máquina específica.\n\n[Sources]\n- Original SkidPower training visual generated for this material; no external asset source."}
+{"kind":"slide","id":"sl/dj8p2d","slide":2,"title":"ABERTURA","textShapes":15}
+{"kind":"shape","id":"sh/a5gbatcj","slide":2,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/x87u5ovu","slide":2,"text":"ABERTURA","textPreview":"ABERTURA","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/w7ytcju9","slide":2,"text":"O que você precisa dominar","textPreview":"O que você precisa dominar","textChars":26,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/n25szeds","slide":2,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/m1wb69c7","slide":2,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/94na1ovy","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/83et8jud","slide":2,"text":"Treinar não é decorar uma escala. É aprender a tomar decisões com dados, referências e limites claros.","textPreview":"Treinar não é decorar uma escala. É aprender a tomar decisões com dados, referências e limites claros.","textChars":102,"textLines":1,"bbox":[58,178,1110,54]}
+{"kind":"shape","id":"sh/7y9cbidw","slide":2,"bbox":[58,272,263,180]}
+{"kind":"textbox","id":"sh/6x0bidcr","slide":2,"text":"Ler","textPreview":"Ler","textChars":3,"textLines":1,"bbox":[80,296,218,44]}
+{"kind":"textbox","id":"sh/wzi1kjuh","slide":2,"text":"desenho, material, revisão e critérios","textPreview":"desenho, material, revisão e critérios","textChars":38,"textLines":1,"bbox":[80,354,218,66]}
+{"kind":"shape","id":"sh/h0rit4v2","slide":2,"bbox":[349,272,263,180]}
+{"kind":"textbox","id":"sh/ux0zi9cb","slide":2,"text":"Preparar","textPreview":"Preparar","textChars":8,"textLines":1,"bbox":[371,296,218,44]}
+{"kind":"textbox","id":"sh/vy90redw","slide":2,"text":"tubo, ferramenta, datum e marcação","textPreview":"tubo, ferramenta, datum e marcação","textChars":34,"textLines":1,"bbox":[371,354,218,66]}
+{"kind":"shape","id":"sh/8vihgzul","slide":2,"bbox":[640,272,263,180]}
+{"kind":"textbox","id":"sh/9wrip4vq","slide":2,"text":"Executar","textPreview":"Executar","textChars":8,"textLines":1,"bbox":[662,296,218,44]}
+{"kind":"textbox","id":"sh/mtgzepcf","slide":2,"text":"com zona segura e sequência aprovada","textPreview":"com zona segura e sequência aprovada","textChars":36,"textLines":1,"bbox":[662,354,218,66]}
+{"kind":"shape","id":"sh/7u90nud0","slide":2,"bbox":[931,272,263,180]}
+{"kind":"textbox","id":"sh/kryhczu9","slide":2,"text":"Liberar","textPreview":"Liberar","textChars":7,"textLines":1,"bbox":[953,296,218,44]}
+{"kind":"textbox","id":"sh/ls7ilkvu","slide":2,"text":"somente depois de medir e registrar","textPreview":"somente depois de medir e registrar","textChars":35,"textLines":1,"bbox":[953,354,218,66]}
+{"kind":"shape","id":"sh/1cf6twjm","slide":2,"bbox":[58,500,1137,126]}
+{"kind":"textbox","id":"sh/0b6p0ri1","slide":2,"text":"LIMITE DE USO","textPreview":"LIMITE DE USO","textChars":13,"textLines":1,"bbox":[82,520,220,24]}
+{"kind":"textbox","id":"sh/faxorm1g","slide":2,"text":"O treinamento não autoriza operação nem substitui PGR, procedimento SST, manual do equipamento, desenho ou plano de inspeção.","textPreview":"O treinamento não autoriza operação nem substitui PGR, procedimento SST, manual do equipamento, desenho ou plano de inspeção.","textChars":125,"textLines":1,"bbox":[82,554,1078,48]}
+{"kind":"notes","id":"nt/dj8p2d","slide":2,"text":"Peça aos participantes para explicarem a diferença entre compreender o método e estar autorizado a operar.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12"}
+{"kind":"slide","id":"sl/r1wzeq","slide":3,"title":"MÉTODO","textShapes":21}
+{"kind":"shape","id":"sh/kb6psn25","slide":3,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/jaxojil0","slide":3,"text":"MÉTODO","textPreview":"MÉTODO","textChars":6,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/y9o7qxkf","slide":3,"text":"A cadeia que protege a peça","textPreview":"A cadeia que protege a peça","textChars":27,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/t0z6pc32","slide":3,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/8fqpw72h","slide":3,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/7exon2lw","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/6do7uxkb","slide":3,"text":"Uma peça confiável nasce de uma sequência confiável.","textPreview":"Uma peça confiável nasce de uma sequência confiável.","textChars":52,"textLines":1,"bbox":[58,180,900,42]}
+{"kind":"shape","id":"sh/94v6d83i","slide":3,"bbox":[106,274,94,94]}
+{"kind":"textbox","id":"sh/ojm5k32x","slide":3,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[106,274,94,94]}
+{"kind":"shape","id":"sh/qlkz21on","slide":3,"bbox":[203,317,80,8]}
+{"kind":"textbox","id":"sh/b6t0vmps","slide":3,"text":"Planejar","textPreview":"Planejar","textChars":8,"textLines":1,"bbox":[58,392,190,34]}
+{"kind":"textbox","id":"sh/c7mh4r6d","slide":3,"text":"sinais e critérios","textPreview":"sinais e critérios","textChars":18,"textLines":1,"bbox":[58,438,190,54]}
+{"kind":"shape","id":"sh/d8vixw7y","slide":3,"bbox":[336,274,94,94]}
+{"kind":"textbox","id":"sh/y94z61oj","slide":3,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[336,274,94,94]}
+{"kind":"shape","id":"sh/zad0z6p4","slide":3,"bbox":[433,317,80,8]}
+{"kind":"textbox","id":"sh/0bmh8b6p","slide":3,"text":"Preparar","textPreview":"Preparar","textChars":8,"textLines":1,"bbox":[288,392,190,34]}
+{"kind":"textbox","id":"sh/lcvi1g7a","slide":3,"text":"tubo e referência","textPreview":"tubo e referência","textChars":17,"textLines":1,"bbox":[288,438,190,54]}
+{"kind":"shape","id":"sh/md4jalov","slide":3,"bbox":[566,274,94,94]}
+{"kind":"textbox","id":"sh/nex036p0","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[566,274,94,94]}
+{"kind":"shape","id":"sh/jixgrql8","slide":3,"bbox":[663,317,80,8]}
+{"kind":"textbox","id":"sh/ihozyl4n","slide":3,"text":"Dobrar","textPreview":"Dobrar","textChars":6,"textLines":1,"bbox":[518,392,190,34]}
+{"kind":"textbox","id":"sh/54fytg3e","slide":3,"text":"sequência controlada","textPreview":"sequência controlada","textChars":20,"textLines":1,"bbox":[518,438,190,54]}
+{"kind":"shape","id":"sh/4j6h0bmt","slide":3,"bbox":[796,274,94,94]}
+{"kind":"textbox","id":"sh/vexgn65c","slide":3,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[796,274,94,94]}
+{"kind":"shape","id":"sh/ud4zu14r","slide":3,"bbox":[893,317,80,8]}
+{"kind":"textbox","id":"sh/hgfypgn2","slide":3,"text":"Inspecionar","textPreview":"Inspecionar","textChars":11,"textLines":1,"bbox":[748,392,190,34]}
+{"kind":"textbox","id":"sh/wf6hwbmx","slide":3,"text":"medidas e defeitos","textPreview":"medidas e defeitos","textChars":18,"textLines":1,"bbox":[748,438,190,54]}
+{"kind":"shape","id":"sh/nadgj650","slide":3,"bbox":[1026,274,94,94]}
+{"kind":"textbox","id":"sh/m94zq14f","slide":3,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1026,274,94,94]}
+{"kind":"textbox","id":"sh/c3i543y1","slide":3,"text":"Liberar","textPreview":"Liberar","textChars":7,"textLines":1,"bbox":[978,392,190,34]}
+{"kind":"textbox","id":"sh/d4rmd8fm","slide":3,"text":"status e registro","textPreview":"status e registro","textChars":17,"textLines":1,"bbox":[978,438,190,54]}
+{"kind":"textbox","id":"sh/qh0n2tgb","slide":3,"text":"Se uma etapa não deixa evidência, a próxima não deve começar.","textPreview":"Se uma etapa não deixa evidência, a próxima não deve começar.","textChars":61,"textLines":1,"bbox":[58,570,1110,48]}
+{"kind":"notes","id":"nt/r1wzeq","slide":3,"text":"Use a cadeia para localizar a origem de um desvio: o defeito visível pode ter começado várias etapas antes.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
+{"kind":"slide","id":"sl/c7axub","slide":4,"title":"SEGURANÇA","textShapes":11}
+{"kind":"shape","id":"sh/6hoj2l8v","slide":4,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/tkzix0rm","slide":4,"text":"SEGURANÇA","textPreview":"SEGURANÇA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/sj614vq1","slide":4,"text":"Primeiro portão: segurança","textPreview":"Primeiro portão: segurança","textChars":26,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/fmh0zq9s","slide":4,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/el8j6587","slide":4,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/18zi10ri","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/3ah03a9o","slide":4,"text":"A dobra concentra energia mecânica e cria pontos de esmagamento, projeção e esforço.","textPreview":"A dobra concentra energia mecânica e cria pontos de esmagamento, projeção e esforço.","textChars":84,"textLines":1,"bbox":[748,182,440,66]}
+{"kind":"shape","id":"sh/298ja583","slide":4,"bbox":[748,272,380,34]}
+{"kind":"textbox","id":"sh/c365gr2d","slide":4,"text":"PARE O TRABALHO QUANDO","textPreview":"PARE O TRABALHO QUANDO","textChars":22,"textLines":1,"bbox":[758,277,360,24]}
+{"kind":"shape","id":"sh/d4f6pwji","slide":4,"bbox":[748,332,22,22]}
+{"kind":"textbox","id":"sh/q1one1k7","slide":4,"text":"peça, especificação ou ferramental não conferem","textPreview":"peça, especificação ou ferramental não conferem","textChars":47,"textLines":1,"bbox":[786,325,410,42]}
+{"kind":"shape","id":"sh/b2xon61s","slide":4,"bbox":[748,386,22,22]}
+{"kind":"textbox","id":"sh/07q5kb29","slide":4,"text":"proteção, fixação ou curso livre não estão assegurados","textPreview":"proteção, fixação ou curso livre não estão assegurados","textChars":54,"textLines":1,"bbox":[786,379,410,42]}
+{"kind":"shape","id":"sh/lsz6tgju","slide":4,"bbox":[748,440,22,22]}
+{"kind":"textbox","id":"sh/y5oni1k3","slide":4,"text":"mãos ou instrumentos entram na zona de movimento","textPreview":"mãos ou instrumentos entram na zona de movimento","textChars":48,"textLines":1,"bbox":[786,433,410,42]}
+{"kind":"shape","id":"sh/z6xor61o","slide":4,"bbox":[748,494,22,22]}
+{"kind":"textbox","id":"sh/8vqpob25","slide":4,"text":"há ruído, deformação ou resposta anormal","textPreview":"há ruído, deformação ou resposta anormal","textChars":40,"textLines":1,"bbox":[786,487,410,42]}
+{"kind":"shape","id":"sh/9wz6xgjq","slide":4,"bbox":[748,562,448,68]}
+{"kind":"textbox","id":"sh/hcv6hgbu","slide":4,"text":"Antes de tocar na alavanca: área livre, fixação estável, EPI aplicável, postura e resposta de parada.","textPreview":"Antes de tocar na alavanca: área livre, fixação estável, EPI aplicável, postura e resposta de parada.","textChars":101,"textLines":1,"bbox":[764,577,416,40]}
+{"kind":"image","id":"im/9wzql4va","slide":4,"name":"","geometry":"roundRect","alt":"Original generic training workstation with a manual tube bender, guarded hand position, eyewear, tape and marker.","bbox":[58,184,650,420]}
+{"kind":"notes","id":"nt/c7axub","slide":4,"text":"Faça o grupo apontar zona de esmagamento, linha de esforço e posição segura das mãos na imagem. Reforce que a imagem é genérica.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1\n- https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/equipamentos-de-protecao-individual\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12\n- Original SkidPower training visual generated for this material; no external asset source."}
+{"kind":"slide","id":"sl/k7y6j8","slide":5,"title":"ENTRADAS","textShapes":23}
+{"kind":"shape","id":"sh/vedgvi18","slide":5,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/wfmxonit","slide":5,"text":"ENTRADAS","textPreview":"ENTRADAS","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/hgvyxsje","slide":5,"text":"Seis entradas liberam a ordem","textPreview":"Seis entradas liberam a ordem","textChars":29,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/ih4fqx0z","slide":5,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/jidgzi1k","slide":5,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/4jmxsnip","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"shape","id":"sh/5kfy1sja","slide":5,"bbox":[58,186,546,98]}
+{"kind":"shape","id":"sh/65ofux0v","slide":5,"bbox":[70,200,54,70]}
+{"kind":"textbox","id":"sh/r6xg321g","slide":5,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[70,200,54,70]}
+{"kind":"textbox","id":"sh/z29o7uxc","slide":5,"text":"Peça","textPreview":"Peça","textChars":4,"textLines":1,"bbox":[142,200,442,26]}
+{"kind":"textbox","id":"sh/e107ypgr","slide":5,"text":"desenho · revisão · quantidade","textPreview":"desenho · revisão · quantidade","textChars":30,"textLines":1,"bbox":[142,230,442,44]}
+{"kind":"shape","id":"sh/14r694fi","slide":5,"bbox":[636,186,546,98]}
+{"kind":"shape","id":"sh/03ip0zyx","slide":5,"bbox":[648,200,54,70]}
+{"kind":"textbox","id":"sh/re9o3uxg","slide":5,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[648,200,54,70]}
+{"kind":"textbox","id":"sh/qdg7upgv","slide":5,"text":"Tubo","textPreview":"Tubo","textChars":4,"textLines":1,"bbox":[720,200,442,26]}
+{"kind":"textbox","id":"sh/d0r654fm","slide":5,"text":"material · norma · OD · parede","textPreview":"material · norma · OD · parede","textChars":30,"textLines":1,"bbox":[720,230,442,44]}
+{"kind":"shape","id":"sh/czipwzy1","slide":5,"bbox":[58,308,546,98]}
+{"kind":"shape","id":"sh/but8fexk","slide":5,"bbox":[70,322,54,70]}
+{"kind":"textbox","id":"sh/a9k769wz","slide":5,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[70,322,54,70]}
+{"kind":"textbox","id":"sh/61ojuh4j","slide":5,"text":"Geometria","textPreview":"Geometria","textChars":9,"textLines":1,"bbox":[142,322,442,26]}
+{"kind":"textbox","id":"sh/r2h0nml4","slide":5,"text":"ângulos · CLR · pernas · planos","textPreview":"ângulos · CLR · pernas · planos","textChars":31,"textLines":1,"bbox":[142,352,442,44]}
+{"kind":"shape","id":"sh/s3q1wrmp","slide":5,"bbox":[636,308,546,98]}
+{"kind":"shape","id":"sh/t4zipw3a","slide":5,"bbox":[648,322,54,70]}
+{"kind":"textbox","id":"sh/e58jyhkf","slide":5,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[648,322,54,70]}
+{"kind":"textbox","id":"sh/f6h0rml0","slide":5,"text":"Extremidades","textPreview":"Extremidades","textChars":12,"textLines":1,"bbox":[720,322,442,26]}
+{"kind":"textbox","id":"sh/g7q10r2l","slide":5,"text":"corte · faceamento · rebarba","textPreview":"corte · faceamento · rebarba","textChars":28,"textLines":1,"bbox":[720,352,442,44]}
+{"kind":"shape","id":"sh/18z2tw36","slide":5,"bbox":[58,430,546,98]}
+{"kind":"shape","id":"sh/a94jmx4b","slide":5,"bbox":[70,444,54,70]}
+{"kind":"textbox","id":"sh/vax0f2lw","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[70,444,54,70]}
+{"kind":"textbox","id":"sh/d43m10ne","slide":5,"text":"Processo","textPreview":"Processo","textChars":8,"textLines":1,"bbox":[142,444,442,26]}
+{"kind":"textbox","id":"sh/c3ulsv6t","slide":5,"text":"equipamento · ferramenta · sequência","textPreview":"equipamento · ferramenta · sequência","textChars":36,"textLines":1,"bbox":[142,474,442,44]}
+{"kind":"shape","id":"sh/b2l4zq58","slide":5,"bbox":[636,430,546,98]}
+{"kind":"shape","id":"sh/q1c3qlon","slide":5,"bbox":[648,444,54,70]}
+{"kind":"textbox","id":"sh/lsnm50nq","slide":5,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[648,444,54,70]}
+{"kind":"textbox","id":"sh/0rulwfm5","slide":5,"text":"Aceitação","textPreview":"Aceitação","textChars":9,"textLines":1,"bbox":[720,444,442,26]}
+{"kind":"textbox","id":"sh/zql43a5k","slide":5,"text":"tolerâncias · inspeção · registros","textPreview":"tolerâncias · inspeção · registros","textChars":34,"textLines":1,"bbox":[720,474,442,44]}
+{"kind":"shape","id":"sh/ypc3u54z","slide":5,"bbox":[58,570,1137,68]}
+{"kind":"textbox","id":"sh/1wjmtgn6","slide":5,"text":"Falta de informação é um risco de processo — registre a pendência, não invente o requisito.","textPreview":"Falta de informação é um risco de processo — registre a pendência, não invente o requisito.","textChars":91,"textLines":1,"bbox":[84,587,1088,38]}
+{"kind":"notes","id":"nt/k7y6j8","slide":5,"text":"Peça um exemplo de pendência em cada grupo de entrada. Mostre que registrar a lacuna é parte do controle.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
+{"kind":"slide","id":"sl/zjobjw","slide":6,"title":"GEOMETRIA","textShapes":17}
+{"kind":"shape","id":"sh/snuts76h","slide":6,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/rm1sj25w","slide":6,"text":"GEOMETRIA","textPreview":"GEOMETRIA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/6lsbqxob","slide":6,"text":"Tubo e ferramental são um sistema","textPreview":"Tubo e ferramental são um sistema","textChars":33,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/5kjahcnq","slide":6,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/4jato765","slide":6,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/ji1sf2pk","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/ihsbmxoz","slide":6,"text":"OD, parede, material, raio, ângulo, apoio e método trabalham juntos.","textPreview":"OD, parede, material, raio, ângulo, apoio e método trabalham juntos.","textChars":68,"textLines":1,"bbox":[58,180,1080,38]}
+{"kind":"shape","id":"sh/hgjads7u","slide":6,"bbox":[58,250,210,50]}
+{"kind":"textbox","id":"sh/wfatkn69","slide":6,"text":"Material","textPreview":"Material","textChars":8,"textLines":1,"bbox":[76,262,174,28]}
+{"kind":"shape","id":"sh/epcj2lwz","slide":6,"bbox":[268,250,614,50]}
+{"kind":"textbox","id":"sh/fql0bqdk","slide":6,"text":"liga, condição e rastreabilidade","textPreview":"liga, condição e rastreabilidade","textChars":32,"textLines":1,"bbox":[290,262,570,28]}
+{"kind":"shape","id":"sh/gbu14bep","slide":6,"bbox":[908,270,240,10]}
+{"kind":"shape","id":"sh/1c3idgva","slide":6,"bbox":[58,316,210,50]}
+{"kind":"textbox","id":"sh/6lsjy1wn","slide":6,"text":"Dimensão","textPreview":"Dimensão","textChars":8,"textLines":1,"bbox":[76,328,174,28]}
+{"kind":"shape","id":"sh/7ml076x8","slide":6,"bbox":[268,316,614,50]}
+{"kind":"textbox","id":"sh/snu10bet","slide":6,"text":"OD e parede dentro da faixa aprovada","textPreview":"OD e parede dentro da faixa aprovada","textChars":36,"textLines":1,"bbox":[290,328,570,28]}
+{"kind":"shape","id":"sh/to3i9gve","slide":6,"bbox":[908,336,240,10]}
+{"kind":"shape","id":"sh/ihszu1wr","slide":6,"bbox":[58,382,210,50]}
+{"kind":"textbox","id":"sh/ji1036xc","slide":6,"text":"Raio","textPreview":"Raio","textChars":4,"textLines":1,"bbox":[76,394,174,28]}
+{"kind":"shape","id":"sh/naxofy9s","slide":6,"bbox":[268,382,614,50]}
+{"kind":"textbox","id":"sh/mp47mt87","slide":6,"text":"matriz/bitola compatível com o CLR","textPreview":"matriz/bitola compatível com o CLR","textChars":34,"textLines":1,"bbox":[290,394,570,28]}
+{"kind":"shape","id":"sh/9cf6h87y","slide":6,"bbox":[908,402,240,10]}
+{"kind":"shape","id":"sh/ob6po3qd","slide":6,"bbox":[58,448,210,50]}
+{"kind":"textbox","id":"sh/bexojipo","slide":6,"text":"Suporte","textPreview":"Suporte","textChars":7,"textLines":1,"bbox":[76,460,174,28]}
+{"kind":"shape","id":"sh/ado7qd83","slide":6,"bbox":[268,448,614,50]}
+{"kind":"textbox","id":"sh/xgf6l87u","slide":6,"text":"canal, roletes, sapata ou mandril conforme método","textPreview":"canal, roletes, sapata ou mandril conforme método","textChars":49,"textLines":1,"bbox":[290,460,570,28]}
+{"kind":"shape","id":"sh/wf6psnq9","slide":6,"bbox":[908,468,240,10]}
+{"kind":"shape","id":"sh/rido7e9k","slide":6,"bbox":[58,514,210,50]}
+{"kind":"textbox","id":"sh/qhkne98z","slide":6,"text":"Condição","textPreview":"Condição","textChars":8,"textLines":1,"bbox":[76,526,174,28]}
+{"kind":"shape","id":"sh/gnilof6x","slide":6,"bbox":[268,514,614,50]}
+{"kind":"textbox","id":"sh/hormhk7i","slide":6,"text":"limpo, sem amassados, contaminação ou arestas","textPreview":"limpo, sem amassados, contaminação ou arestas","textChars":45,"textLines":1,"bbox":[290,526,570,28]}
+{"kind":"shape","id":"sh/ul03m5or","slide":6,"bbox":[908,534,240,10]}
+{"kind":"shape","id":"sh/fm94fapc","slide":6,"bbox":[915,250,280,314]}
+{"kind":"textbox","id":"sh/szilkf6l","slide":6,"text":"PONTO-CHAVE","textPreview":"PONTO-CHAVE","textChars":11,"textLines":1,"bbox":[942,280,220,26]}
+{"kind":"textbox","id":"sh/tkrmd076","slide":6,"text":"Uma norma de material não publica capacidade de dobra da máquina. Capacidade e aceitação vêm da combinação aprovada.","textPreview":"Uma norma de material não publica capacidade de dobra da máquina. Capacidade e aceitação vêm da combinação aprovada.","textChars":116,"textLines":1,"bbox":[942,326,220,178]}
+{"kind":"notes","id":"nt/zjobjw","slide":6,"text":"Explore a ideia de combinação: um único dado correto não torna o conjunto adequado.\n\n[Sources]\n- https://store.astm.org/a0269_a0269m-24.html"}
+{"kind":"slide","id":"sl/qdko08","slide":7,"title":"GEOMETRIA","textShapes":15}
+{"kind":"shape","id":"sh/7u5cfm50","slide":7,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/8vet8rml","slide":7,"text":"GEOMETRIA","textPreview":"GEOMETRIA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/twnuhwn6","slide":7,"text":"Fale a língua da geometria","textPreview":"Fale a língua da geometria","textChars":26,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/uxwba14r","slide":7,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/vypcj65w","slide":7,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/gzytcbmh","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/ilgbel4n","slide":7,"text":"CLR","textPreview":"CLR","textChars":3,"textLines":1,"bbox":[58,190,135,30]}
+{"kind":"textbox","id":"sh/3mpcn658","slide":7,"text":"raio da linha de centro","textPreview":"raio da linha de centro","textChars":23,"textLines":1,"bbox":[190,190,300,42]}
+{"kind":"textbox","id":"sh/z6h4fqpo","slide":7,"text":"Tangente","textPreview":"Tangente","textChars":8,"textLines":1,"bbox":[58,260,135,30]}
+{"kind":"textbox","id":"sh/y58nmlo3","slide":7,"text":"início/fim geométrico da curva","textPreview":"início/fim geométrico da curva","textChars":30,"textLines":1,"bbox":[190,260,300,42]}
+{"kind":"textbox","id":"sh/lszmhg7u","slide":7,"text":"Vértice","textPreview":"Vértice","textChars":7,"textLines":1,"bbox":[58,330,135,30]}
+{"kind":"textbox","id":"sh/krq5ob69","slide":7,"text":"encontro teórico das retas","textPreview":"encontro teórico das retas","textChars":26,"textLines":1,"bbox":[190,330,300,42]}
+{"kind":"textbox","id":"sh/b2x4b6pc","slide":7,"text":"Plano","textPreview":"Plano","textChars":5,"textLines":1,"bbox":[58,400,135,30]}
+{"kind":"textbox","id":"sh/a1o3i1or","slide":7,"text":"orientação espacial da dobra","textPreview":"orientação espacial da dobra","textChars":28,"textLines":1,"bbox":[190,400,300,42]}
+{"kind":"textbox","id":"sh/x4zmdg7i","slide":7,"text":"Rotação","textPreview":"Rotação","textChars":7,"textLines":1,"bbox":[58,470,135,30]}
+{"kind":"textbox","id":"sh/c365kb6x","slide":7,"text":"mudança angular entre planos","textPreview":"mudança angular entre planos","textChars":28,"textLines":1,"bbox":[190,470,300,42]}
+{"kind":"shape","id":"sh/vy14napw","slide":7,"bbox":[58,566,1137,70]}
+{"kind":"textbox","id":"sh/uxsnu5ob","slide":7,"text":"Declare a referência: centro–centro, tangente–tangente e canto–centro não são intercambiáveis.","textPreview":"Declare a referência: centro–centro, tangente–tangente e canto–centro não são intercambiáveis.","textChars":94,"textLines":1,"bbox":[84,585,1084,36]}
+{"kind":"image","id":"im/gjy1wvel","slide":7,"name":"","geometry":"roundRect","alt":"Original technical illustration of a tube bend with centerlines, tangent points, radius and angle.","bbox":[520,182,675,400]}
+{"kind":"notes","id":"nt/qdko08","slide":7,"text":"Peça para o grupo nomear cada referência antes de mostrar os termos. A ambiguidade de referência é uma causa frequente de posição errada.\n\n[Sources]\n- SkidPower engineering derivation from plane geometry.\n- Original SkidPower training visual generated for this material; no external asset source."}
+{"kind":"slide","id":"sl/typ0ae","slide":8,"title":"GEOMETRIA","textShapes":17}
+{"kind":"shape","id":"sh/l4nilg7a","slide":8,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/y1czal8j","slide":8,"text":"GEOMETRIA","textPreview":"GEOMETRIA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/z2l0j6p4","slide":8,"text":"Quatro relações essenciais","textPreview":"Quatro relações essenciais","textChars":26,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/8re1gvql","slide":8,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/9snip076","slide":8,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/mpwzel8v","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/nq50nqp0","slide":8,"text":"Setback","textPreview":"Setback","textChars":7,"textLines":1,"bbox":[58,188,196,34]}
+{"kind":"textbox","id":"sh/wve1kvqx","slide":8,"text":"SB = R × tan(θ/2)","textPreview":"SB = R × tan(θ/2)","textChars":17,"textLines":1,"bbox":[270,186,490,40]}
+{"kind":"textbox","id":"sh/hw7it07i","slide":8,"text":"vértice → tangência","textPreview":"vértice → tangência","textChars":19,"textLines":1,"bbox":[800,190,360,30]}
+{"kind":"shape","id":"sh/5onil83i","slide":8,"bbox":[58,242,1105,1]}
+{"kind":"textbox","id":"sh/4nehs32x","slide":8,"text":"Arco","textPreview":"Arco","textChars":4,"textLines":1,"bbox":[58,280,196,34]}
+{"kind":"textbox","id":"sh/jm50jylc","slide":8,"text":"BA = π × R × θ / 180","textPreview":"BA = π × R × θ / 180","textChars":20,"textLines":1,"bbox":[270,278,490,40]}
+{"kind":"textbox","id":"sh/ilwzqtkr","slide":8,"text":"linha de centro na curva","textPreview":"linha de centro na curva","textChars":24,"textLines":1,"bbox":[800,282,360,30]}
+{"kind":"shape","id":"sh/ds7ip8je","slide":8,"bbox":[58,334,1105,1]}
+{"kind":"textbox","id":"sh/sryhw32t","slide":8,"text":"Offset","textPreview":"Offset","textChars":6,"textLines":1,"bbox":[58,372,196,34]}
+{"kind":"textbox","id":"sh/rq50ny18","slide":8,"text":"L = O / sin(θ)","textPreview":"L = O / sin(θ)","textChars":14,"textLines":1,"bbox":[270,370,490,40]}
+{"kind":"textbox","id":"sh/6pwzudk3","slide":8,"text":"centro → centro","textPreview":"centro → centro","textChars":15,"textLines":1,"bbox":[800,374,360,30]}
+{"kind":"shape","id":"sh/9w3ido3a","slide":8,"bbox":[58,426,1105,1]}
+{"kind":"textbox","id":"sh/8vuhkj2p","slide":8,"text":"Ovalização","textPreview":"Ovalização","textChars":10,"textLines":1,"bbox":[58,464,196,34]}
+{"kind":"textbox","id":"sh/kbi9gnex","slide":8,"text":"Ov = 100 × (Dmáx − Dmín) / Dnom","textPreview":"Ov = 100 × (Dmáx − Dmín) / Dnom","textChars":31,"textLines":1,"bbox":[270,462,490,40]}
+{"kind":"textbox","id":"sh/lcrqp8f2","slide":8,"text":"comparar ao critério","textPreview":"comparar ao critério","textChars":20,"textLines":1,"bbox":[800,466,360,30]}
+{"kind":"shape","id":"sh/ypgredwr","slide":8,"bbox":[58,518,1105,1]}
+{"kind":"shape","id":"sh/zap8nixc","slide":8,"bbox":[58,568,1137,66]}
+{"kind":"textbox","id":"sh/8fi9knet","slide":8,"text":"Cálculo geométrico prepara o trabalho. A dedução da máquina e a compensação elástica precisam ser qualificadas separadamente.","textPreview":"Cálculo geométrico prepara o trabalho. A dedução da máquina e a compensação elástica precisam ser qualificadas separadamente.","textChars":125,"textLines":1,"bbox":[82,585,1090,36]}
+{"kind":"notes","id":"nt/typ0ae","slide":8,"text":"Faça um exemplo rápido com unidades. Insista em registrar arredondamentos e a referência usada.\n\n[Sources]\n- SkidPower engineering derivation from plane geometry."}
+{"kind":"slide","id":"sl/lz1ufm","slide":9,"title":"GEOMETRIA","textShapes":10}
+{"kind":"shape","id":"sh/twrat0na","slide":9,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/690ry54z","slide":9,"text":"GEOMETRIA","textPreview":"GEOMETRIA","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/7u9srq5k","slide":9,"text":"Offset com duas dobras","textPreview":"Offset com duas dobras","textChars":22,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/k7i9wvmt","slide":9,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/l8rap0ne","slide":9,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/y5grul4n","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/w3y9sbmx","slide":9,"text":"L = O / sin(θ)","textPreview":"L = O / sin(θ)","textChars":14,"textLines":1,"bbox":[770,198,385,58]}
+{"kind":"shape","id":"sh/x47algni","slide":9,"bbox":[770,278,385,118]}
+{"kind":"textbox","id":"sh/l4bypob6","slide":9,"text":"O = 60 mm · θ = 45°\nL = 60 / 0,7071 = 84,9 mm","textPreview":"O = 60 mm · θ = 45° | L = 60 / 0,7071 = 84,9 mm","textChars":45,"textLines":2,"bbox":[792,304,340,74]}
+{"kind":"shape","id":"sh/032hwja1","slide":9,"bbox":[770,422,385,34]}
+{"kind":"textbox","id":"sh/z2tgnetg","slide":9,"text":"1  mesmo ângulo","textPreview":"1  mesmo ângulo","textChars":15,"textLines":1,"bbox":[780,427,365,24]}
+{"kind":"shape","id":"sh/y1kzu9sv","slide":9,"bbox":[770,467,385,34]}
+{"kind":"textbox","id":"sh/d0byl4ba","slide":9,"text":"2  sentidos opostos","textPreview":"2  sentidos opostos","textChars":19,"textLines":1,"bbox":[780,472,365,24]}
+{"kind":"shape","id":"sh/czihszap","slide":9,"bbox":[770,512,385,34]}
+{"kind":"textbox","id":"sh/be9gjet4","slide":9,"text":"3  mesmo plano","textPreview":"3  mesmo plano","textChars":14,"textLines":1,"bbox":[780,517,365,24]}
+{"kind":"shape","id":"sh/qd0fq9sj","slide":9,"bbox":[770,557,385,34]}
+{"kind":"textbox","id":"sh/pcryh4by","slide":9,"text":"4  centros marcados da mesma referência","textPreview":"4  centros marcados da mesma referência","textChars":39,"textLines":1,"bbox":[780,562,365,24]}
+{"kind":"image","id":"im/ih8vip4z","slide":9,"name":"","geometry":"roundRect","alt":"Original technical illustration of a two-bend 45-degree offset with parallel centerlines and dimensions.","bbox":[58,184,662,385]}
+{"kind":"notes","id":"nt/lz1ufm","slide":9,"text":"Demonstre que o espaçamento é centro a centro e que as duas curvas precisam manter direção final paralela.\n\n[Sources]\n- SkidPower engineering derivation from plane geometry.\n- Original SkidPower training visual generated for this material; no external asset source."}
+{"kind":"slide","id":"sl/ex409k","slide":10,"title":"PREPARAÇÃO","textShapes":17}
+{"kind":"shape","id":"sh/5gzyd87u","slide":10,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/it8f2do3","slide":10,"text":"PREPARAÇÃO","textPreview":"PREPARAÇÃO","textChars":10,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/3uhwbipo","slide":10,"text":"Preparação: quatro controles","textPreview":"Preparação: quatro controles","textChars":28,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/gr6x036x","slide":10,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/hsze987i","slide":10,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/upofyto7","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"shape","id":"sh/vqxw7yps","slide":10,"bbox":[94,226,1040,8]}
+{"kind":"shape","id":"sh/0naxcn6h","slide":10,"bbox":[142,184,92,92]}
+{"kind":"textbox","id":"sh/1ojylsn2","slide":10,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[142,184,92,92]}
+{"kind":"textbox","id":"sh/d43e1kvm","slide":10,"text":"Confirmar","textPreview":"Confirmar","textChars":9,"textLines":1,"bbox":[66,314,245,36]}
+{"kind":"textbox","id":"sh/sjux8fe1","slide":10,"text":"desenho, revisão, tubo e ferramental","textPreview":"desenho, revisão, tubo e ferramental","textChars":36,"textLines":1,"bbox":[66,370,245,74]}
+{"kind":"shape","id":"sh/rilwzadg","slide":10,"bbox":[433,184,92,92]}
+{"kind":"textbox","id":"sh/qhcf65wb","slide":10,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[433,184,92,92]}
+{"kind":"textbox","id":"sh/5g3ex0vq","slide":10,"text":"Cortar e rebarbar","textPreview":"Cortar e rebarbar","textChars":17,"textLines":1,"bbox":[357,314,245,36]}
+{"kind":"textbox","id":"sh/4fax4ve5","slide":10,"text":"face quadrada; sem reduzir parede","textPreview":"face quadrada; sem reduzir parede","textChars":33,"textLines":1,"bbox":[357,370,245,74]}
+{"kind":"shape","id":"sh/3e1wvadk","slide":10,"bbox":[724,184,92,92]}
+{"kind":"textbox","id":"sh/idsf25wz","slide":10,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[724,184,92,92]}
+{"kind":"textbox","id":"sh/pcny94vu","slide":10,"text":"Definir o datum","textPreview":"Definir o datum","textChars":15,"textLines":1,"bbox":[648,314,245,36]}
+{"kind":"textbox","id":"sh/obexgze9","slide":10,"text":"uma extremidade zero que não muda","textPreview":"uma extremidade zero que não muda","textChars":33,"textLines":1,"bbox":[648,370,245,74]}
+{"kind":"shape","id":"sh/8fmhc32l","slide":10,"bbox":[1015,184,92,92]}
+{"kind":"textbox","id":"sh/9gvil836","slide":10,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1015,184,92,92]}
+{"kind":"textbox","id":"sh/md4zatkf","slide":10,"text":"Marcar e simular","textPreview":"Marcar e simular","textChars":16,"textLines":1,"bbox":[939,314,245,36]}
+{"kind":"textbox","id":"sh/7ed0jyl0","slide":10,"text":"centros, direção, plano e interferência","textPreview":"centros, direção, plano e interferência","textChars":39,"textLines":1,"bbox":[939,370,245,74]}
+{"kind":"shape","id":"sh/0bmh8329","slide":10,"bbox":[58,512,1137,100]}
+{"kind":"textbox","id":"sh/lcvyh83u","slide":10,"text":"A marcação deve ser compatível com o material e os requisitos de limpeza/corrosão do projeto.","textPreview":"A marcação deve ser compatível com o material e os requisitos de limpeza/corrosão do projeto.","textChars":93,"textLines":1,"bbox":[86,537,1080,52]}
+{"kind":"notes","id":"nt/ex409k","slide":10,"text":"Peça para cada pessoa apontar onde nasce o datum e como ele é preservado durante a sequência.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
+{"kind":"slide","id":"sl/lrp9wh","slide":11,"title":"EXECUÇÃO","textShapes":21}
+{"kind":"shape","id":"sh/sbepcji5","slide":11,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/7a5oje10","slide":11,"text":"EXECUÇÃO","textPreview":"EXECUÇÃO","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/6pw7a90f","slide":11,"text":"Sequência genérica de operação","textPreview":"Sequência genérica de operação","textChars":30,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/5on6h4ju","slide":11,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/knep8zi9","slide":11,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/jm5ofu1o","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"shape","id":"sh/ilw76p03","slide":11,"bbox":[58,188,546,64]}
+{"kind":"textbox","id":"sh/xkn6dkji","slide":11,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[74,202,46,30]}
+{"kind":"textbox","id":"sh/wjup4fid","slide":11,"text":"inspecionar fixação e curso livre","textPreview":"inspecionar fixação e curso livre","textChars":33,"textLines":1,"bbox":[132,200,448,38]}
+{"kind":"shape","id":"sh/25cbu5gv","slide":11,"bbox":[636,188,546,64]}
+{"kind":"textbox","id":"sh/36lsnaxg","slide":11,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[652,202,46,30]}
+{"kind":"textbox","id":"sh/47utwfy1","slide":11,"text":"instalar o conjunto aprovado","textPreview":"instalar o conjunto aprovado","textChars":28,"textLines":1,"bbox":[710,200,448,38]}
+{"kind":"shape","id":"sh/p83apkfm","slide":11,"bbox":[58,272,546,64]}
+{"kind":"textbox","id":"sh/uhsrqlgz","slide":11,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[74,286,46,30]}
+{"kind":"textbox","id":"sh/f21sjqxk","slide":11,"text":"carregar pela referência definida","textPreview":"carregar pela referência definida","textChars":33,"textLines":1,"bbox":[132,284,448,38]}
+{"kind":"shape","id":"sh/g3utsvyp","slide":11,"bbox":[636,272,546,64]}
+{"kind":"textbox","id":"sh/h43al0fa","slide":11,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[652,286,46,30]}
+{"kind":"textbox","id":"sh/6dsrmlgn","slide":11,"text":"alinhar a marca ao datum real","textPreview":"alinhar a marca ao datum real","textChars":29,"textLines":1,"bbox":[710,284,448,38]}
+{"kind":"shape","id":"sh/7e1sfqx8","slide":11,"bbox":[58,356,546,64]}
+{"kind":"textbox","id":"sh/vix8nmd0","slide":11,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[74,370,46,30]}
+{"kind":"textbox","id":"sh/aho7uhwf","slide":11,"text":"confirmar plano e direção","textPreview":"confirmar plano e direção","textChars":25,"textLines":1,"bbox":[132,368,448,38]}
+{"kind":"shape","id":"sh/xkzqpwv6","slide":11,"bbox":[636,356,546,64]}
+{"kind":"textbox","id":"sh/wj6pwrel","slide":11,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[652,370,46,30]}
+{"kind":"textbox","id":"sh/jmh8rmdc","slide":11,"text":"operar de forma contínua e controlada","textPreview":"operar de forma contínua e controlada","textChars":37,"textLines":1,"bbox":[710,368,448,38]}
+{"kind":"shape","id":"sh/il87y1wr","slide":11,"bbox":[58,440,546,64]}
+{"kind":"textbox","id":"sh/5ozqtwv2","slide":11,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[74,454,46,30]}
+{"kind":"textbox","id":"sh/knqp0reh","slide":11,"text":"aplicar compensação qualificada","textPreview":"aplicar compensação qualificada","textChars":31,"textLines":1,"bbox":[132,452,448,38]}
+{"kind":"shape","id":"sh/zqdof2xs","slide":11,"bbox":[636,440,546,64]}
+{"kind":"textbox","id":"sh/ep47mxw7","slide":11,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[652,454,46,30]}
+{"kind":"textbox","id":"sh/4v25w3u5","slide":11,"text":"aliviar força, descarregar e medir","textPreview":"aliviar força, descarregar e medir","textChars":34,"textLines":1,"bbox":[710,452,448,38]}
+{"kind":"shape","id":"sh/pwbmp8bq","slide":11,"bbox":[58,558,1137,76]}
+{"kind":"textbox","id":"sh/2tknutcz","slide":11,"text":"O datum, a leitura e o procedimento para ângulos além da faixa direta variam por equipamento. O manual real governa.","textPreview":"O datum, a leitura e o procedimento para ângulos além da faixa direta variam por equipamento. O manual real governa.","textChars":116,"textLines":1,"bbox":[82,577,1090,42]}
+{"kind":"notes","id":"nt/lrp9wh","slide":11,"text":"Apresente a sequência como um esqueleto comum. Em operação real, o manual do equipamento e o procedimento aprovado acrescentam detalhes.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12"}
+{"kind":"slide","id":"sl/xhjjz6","slide":12,"title":"EXECUÇÃO","textShapes":28}
+{"kind":"shape","id":"sh/ip83y1o3","slide":12,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/5sjmtg7u","slide":12,"text":"EXECUÇÃO","textPreview":"EXECUÇÃO","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/4ral0b69","slide":12,"text":"Compensação elástica: qualifique, não adivinhe","textPreview":"Compensação elástica: qualifique, não adivinhe","textChars":46,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/v2h4n6pc","slide":12,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/u183u1o7","slide":12,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/h4zmpw7i","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/w3qlwb6x","slide":12,"text":"Ciclo de qualificação","textPreview":"Ciclo de qualificação","textChars":21,"textLines":1,"bbox":[58,182,350,34]}
+{"kind":"shape","id":"sh/fyl4zqpw","slide":12,"bbox":[58,232,520,50]}
+{"kind":"textbox","id":"sh/excn6lob","slide":12,"text":"Comande","textPreview":"Comande","textChars":7,"textLines":1,"bbox":[78,243,126,26]}
+{"kind":"textbox","id":"sh/8b2xsny1","slide":12,"text":"valor inicial seguro","textPreview":"valor inicial seguro","textChars":20,"textLines":1,"bbox":[212,243,338,26]}
+{"kind":"shape","id":"sh/9cbylsz6","slide":12,"bbox":[58,298,520,50]}
+{"kind":"textbox","id":"sh/m9kfqdgv","slide":12,"text":"Meça","textPreview":"Meça","textChars":4,"textLines":1,"bbox":[78,309,126,26]}
+{"kind":"textbox","id":"sh/natgjihg","slide":12,"text":"ângulo com instrumento verificado","textPreview":"ângulo com instrumento verificado","textChars":33,"textLines":1,"bbox":[212,309,338,26]}
+{"kind":"shape","id":"sh/0nixo3yp","slide":12,"bbox":[58,364,520,50]}
+{"kind":"textbox","id":"sh/lobyh8za","slide":12,"text":"Corrija","textPreview":"Corrija","textChars":7,"textLines":1,"bbox":[78,375,126,26]}
+{"kind":"textbox","id":"sh/yl0fmdgj","slide":12,"text":"erro observado","textPreview":"erro observado","textChars":14,"textLines":1,"bbox":[212,375,338,26]}
+{"kind":"shape","id":"sh/zm9gfyh4","slide":12,"bbox":[58,430,520,50]}
+{"kind":"textbox","id":"sh/cjixk3it","slide":12,"text":"Repita","textPreview":"Repita","textChars":6,"textLines":1,"bbox":[78,441,126,26]}
+{"kind":"textbox","id":"sh/dkred8ze","slide":12,"text":"até tolerância","textPreview":"até tolerância","textChars":14,"textLines":1,"bbox":[212,441,338,26]}
+{"kind":"shape","id":"sh/dgjehkr2","slide":12,"bbox":[58,496,520,50]}
+{"kind":"textbox","id":"sh/sfadofah","slide":12,"text":"Registre","textPreview":"Registre","textChars":8,"textLines":1,"bbox":[78,507,126,26]}
+{"kind":"textbox","id":"sh/re1cfu9w","slide":12,"text":"combinação e resultado","textPreview":"combinação e resultado","textChars":22,"textLines":1,"bbox":[212,507,338,26]}
+{"kind":"textbox","id":"sh/qdsvmpsb","slide":12,"text":"Amostra didática","textPreview":"Amostra didática","textChars":16,"textLines":1,"bbox":[666,182,350,34]}
+{"kind":"shape","id":"sh/5czudkrq","slide":12,"bbox":[666,236,120,48]}
+{"kind":"textbox","id":"sh/4bqdkfal","slide":12,"text":"Ensaio","textPreview":"Ensaio","textChars":6,"textLines":1,"bbox":[674,248,104,24]}
+{"kind":"shape","id":"sh/3ahcba90","slide":12,"bbox":[786,236,180,48]}
+{"kind":"textbox","id":"sh/i98vi5sf","slide":12,"text":"Comando","textPreview":"Comando","textChars":7,"textLines":1,"bbox":[794,248,164,24]}
+{"kind":"shape","id":"sh/p83ep4ra","slide":12,"bbox":[966,236,180,48]}
+{"kind":"textbox","id":"sh/o7udwjap","slide":12,"text":"Medido","textPreview":"Medido","textChars":6,"textLines":1,"bbox":[974,248,164,24]}
+{"kind":"shape","id":"sh/mdobq187","slide":12,"bbox":[666,294,120,48]}
+{"kind":"textbox","id":"sh/7exsj6ps","slide":12,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[674,306,104,24]}
+{"kind":"shape","id":"sh/8f6tsbqd","slide":12,"bbox":[786,294,180,48]}
+{"kind":"textbox","id":"sh/9gfalg7i","slide":12,"text":"90,0°","textPreview":"90,0°","textChars":5,"textLines":1,"bbox":[794,306,164,24]}
+{"kind":"shape","id":"sh/yp4rm18v","slide":12,"bbox":[966,294,180,48]}
+{"kind":"textbox","id":"sh/zqdsf6pg","slide":12,"text":"87,8°","textPreview":"87,8°","textChars":5,"textLines":1,"bbox":[974,306,164,24]}
+{"kind":"shape","id":"sh/krm9obq1","slide":12,"bbox":[666,352,120,48]}
+{"kind":"textbox","id":"sh/lsvahw7m","slide":12,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[674,364,104,24]}
+{"kind":"shape","id":"sh/il8bil8f","slide":12,"bbox":[786,352,180,48]}
+{"kind":"textbox","id":"sh/jmhsrqp0","slide":12,"text":"92,2°","textPreview":"92,2°","textChars":5,"textLines":1,"bbox":[794,364,164,24]}
+{"kind":"shape","id":"sh/3edon2t0","slide":12,"bbox":[966,352,180,48]}
+{"kind":"textbox","id":"sh/2d47excv","slide":12,"text":"90,1°","textPreview":"90,1°","textChars":5,"textLines":1,"bbox":[974,364,164,24]}
+{"kind":"textbox","id":"sh/p0f6psb6","slide":12,"text":"+2,2°","textPreview":"+2,2°","textChars":5,"textLines":1,"bbox":[700,448,400,58]}
+{"kind":"textbox","id":"sh/of6pg7ul","slide":12,"text":"correção observada; compare com tolerância","textPreview":"correção observada; compare com tolerância","textChars":42,"textLines":1,"bbox":[700,506,400,54]}
+{"kind":"shape","id":"sh/fadojit4","slide":12,"bbox":[58,584,1137,54]}
+{"kind":"textbox","id":"sh/e947adcj","slide":12,"text":"Requalifique quando mudar tubo, lote/condição, ferramenta, equipamento, raio, lubrificação ou método.","textPreview":"Requalifique quando mudar tubo, lote/condição, ferramenta, equipamento, raio, lubrificação ou método.","textChars":101,"textLines":1,"bbox":[80,597,1090,30]}
+{"kind":"notes","id":"nt/xhjjz6","slide":12,"text":"Mostre que a correção é evidência de uma combinação específica, não um número universal.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
+{"kind":"slide","id":"sl/k0f9qj","slide":13,"title":"CONTROLE","textShapes":16}
+{"kind":"shape","id":"sh/18bqpwzi","slide":13,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/el07uh0r","slide":13,"text":"CONTROLE","textPreview":"CONTROLE","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/f69onmhc","slide":13,"text":"Dobras múltiplas: controle o erro acumulado","textPreview":"Dobras múltiplas: controle o erro acumulado","textChars":43,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/sjips7il","slide":13,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/tkr6lcz6","slide":13,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/6h07qh0v","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/ri9oj2hg","slide":13,"text":"5×","textPreview":"5×","textChars":2,"textLines":1,"bbox":[58,178,170,104]}
+{"kind":"textbox","id":"sh/cf2p4by5","slide":13,"text":"Antes de cada dobra: estação correta? plano correto? sentido correto? referência correta? curso livre?","textPreview":"Antes de cada dobra: estação correta? plano correto? sentido correto? referência correta? curso livre?","textChars":102,"textLines":1,"bbox":[245,184,900,86]}
+{"kind":"shape","id":"sh/dgvqxgzq","slide":13,"bbox":[58,300,1137,2]}
+{"kind":"shape","id":"sh/t4729sna","slide":13,"bbox":[58,350,205,188]}
+{"kind":"textbox","id":"sh/s3yl0nmp","slide":13,"text":"Referência","textPreview":"Referência","textChars":10,"textLines":1,"bbox":[76,376,170,30]}
+{"kind":"textbox","id":"sh/72pk7i54","slide":13,"text":"uma origem, sempre registrada","textPreview":"uma origem, sempre registrada","textChars":29,"textLines":1,"bbox":[76,428,170,78]}
+{"kind":"shape","id":"sh/61g3yd4j","slide":13,"bbox":[288,350,205,188]}
+{"kind":"textbox","id":"sh/507258ny","slide":13,"text":"Rotação","textPreview":"Rotação","textChars":7,"textLines":1,"bbox":[306,376,170,30]}
+{"kind":"textbox","id":"sh/kzelw3md","slide":13,"text":"linha longitudinal ou gabarito","textPreview":"linha longitudinal ou gabarito","textChars":30,"textLines":1,"bbox":[306,428,170,78]}
+{"kind":"shape","id":"sh/jy5k3y5s","slide":13,"bbox":[518,350,205,188]}
+{"kind":"textbox","id":"sh/ixw3ut4n","slide":13,"text":"Intermediária","textPreview":"Intermediária","textChars":13,"textLines":1,"bbox":[536,376,170,30]}
+{"kind":"textbox","id":"sh/pwrmhcni","slide":13,"text":"meça após cada dobra crítica","textPreview":"meça após cada dobra crítica","textChars":28,"textLines":1,"bbox":[536,428,170,78]}
+{"kind":"shape","id":"sh/4vil87mx","slide":13,"bbox":[748,350,205,188]}
+{"kind":"textbox","id":"sh/ozq54but","slide":13,"text":"Interferência","textPreview":"Interferência","textChars":13,"textLines":1,"bbox":[766,376,170,30]}
+{"kind":"textbox","id":"sh/90z6dgve","slide":13,"text":"simule acesso e retirada","textPreview":"simule acesso e retirada","textChars":24,"textLines":1,"bbox":[766,428,170,78]}
+{"kind":"shape","id":"sh/md8n21c3","slide":13,"bbox":[978,350,205,188]}
+{"kind":"textbox","id":"sh/neh4b6d8","slide":13,"text":"Disposição","textPreview":"Disposição","textChars":10,"textLines":1,"bbox":[996,376,170,30]}
+{"kind":"textbox","id":"sh/0b650rux","slide":13,"text":"não endireite sem autorização","textPreview":"não endireite sem autorização","textChars":29,"textLines":1,"bbox":[996,428,170,78]}
+{"kind":"notes","id":"nt/k0f9qj","slide":13,"text":"Faça uma pausa antes de revelar os cinco controles e peça que o grupo antecipe cada um.\n\n[Sources]\nSkidPower original training synthesis; no external slide asset source."}
+{"kind":"slide","id":"sl/gzsojm","slide":14,"title":"CONTROLE","textShapes":24}
+{"kind":"shape","id":"sh/0ra10ryt","slide":14,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/zq1krmh8","slide":14,"text":"CONTROLE","textPreview":"CONTROLE","textChars":8,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/ypsjyhgn","slide":14,"text":"Liberação é uma decisão medida","textPreview":"Liberação é uma decisão medida","textChars":30,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/9g32xwza","slide":14,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/8fu14ryp","slide":14,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/nelkvmhk","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/mtcj2hgz","slide":14,"text":"Critérios","textPreview":"Critérios","textChars":9,"textLines":1,"bbox":[58,182,280,34]}
+{"kind":"textbox","id":"sh/xk321gzm","slide":14,"text":"Identidade","textPreview":"Identidade","textChars":10,"textLines":1,"bbox":[58,230,170,26]}
+{"kind":"textbox","id":"sh/wju18by1","slide":14,"text":"tubo, item, revisão e rastreio","textPreview":"tubo, item, revisão e rastreio","textChars":30,"textLines":1,"bbox":[228,230,290,38]}
+{"kind":"textbox","id":"sh/y1gj2ho7","slide":14,"text":"Ângulo","textPreview":"Ângulo","textChars":6,"textLines":1,"bbox":[538,230,170,26]}
+{"kind":"textbox","id":"sh/z2p0vmpc","slide":14,"text":"instrumento e referência definidos","textPreview":"instrumento e referência definidos","textChars":34,"textLines":1,"bbox":[708,230,290,38]}
+{"kind":"textbox","id":"sh/03i14r6x","slide":14,"text":"Pernas","textPreview":"Pernas","textChars":6,"textLines":1,"bbox":[58,300,170,26]}
+{"kind":"textbox","id":"sh/lorixw7i","slide":14,"text":"datum declarado","textPreview":"datum declarado","textChars":15,"textLines":1,"bbox":[228,300,290,38]}
+{"kind":"textbox","id":"sh/mp0j61o3","slide":14,"text":"Parede/ovalização","textPreview":"Parede/ovalização","textChars":17,"textLines":1,"bbox":[538,300,170,26]}
+{"kind":"textbox","id":"sh/nq90z6po","slide":14,"text":"quando o plano exigir","textPreview":"quando o plano exigir","textChars":21,"textLines":1,"bbox":[708,300,290,38]}
+{"kind":"textbox","id":"sh/8ri18b69","slide":14,"text":"Plano","textPreview":"Plano","textChars":5,"textLines":1,"bbox":[58,370,170,26]}
+{"kind":"textbox","id":"sh/9sri1g7u","slide":14,"text":"planicidade e rotação","textPreview":"planicidade e rotação","textChars":21,"textLines":1,"bbox":[228,370,290,38]}
+{"kind":"textbox","id":"sh/2twzuxoz","slide":14,"text":"Superfície","textPreview":"Superfície","textChars":10,"textLines":1,"bbox":[538,370,170,26]}
+{"kind":"textbox","id":"sh/3u50n2pk","slide":14,"text":"sem dano/contaminação","textPreview":"sem dano/contaminação","textChars":21,"textLines":1,"bbox":[708,370,290,38]}
+{"kind":"textbox","id":"sh/relgvy5c","slide":14,"text":"Extremidades","textPreview":"Extremidades","textChars":12,"textLines":1,"bbox":[58,440,170,26]}
+{"kind":"textbox","id":"sh/6dcfmt4r","slide":14,"text":"corte, rebarba e limpeza","textPreview":"corte, rebarba e limpeza","textChars":24,"textLines":1,"bbox":[228,440,290,38]}
+{"kind":"textbox","id":"sh/t03yx8n2","slide":14,"text":"Disposição","textPreview":"Disposição","textChars":10,"textLines":1,"bbox":[1010,182,185,34]}
+{"kind":"shape","id":"sh/szuxo3mh","slide":14,"bbox":[992,246,203,64]}
+{"kind":"textbox","id":"sh/ja1gry50","slide":14,"text":"LIBERAR","textPreview":"LIBERAR","textChars":7,"textLines":1,"bbox":[1004,264,178,28]}
+{"kind":"shape","id":"sh/i9sfit4f","slide":14,"bbox":[992,336,203,64]}
+{"kind":"textbox","id":"sh/5c3yt8n6","slide":14,"text":"SEGREGAR","textPreview":"SEGREGAR","textChars":8,"textLines":1,"bbox":[1004,354,178,28]}
+{"kind":"shape","id":"sh/kbaxk3ml","slide":14,"bbox":[992,426,203,64]}
+{"kind":"textbox","id":"sh/365g3i54","slide":14,"text":"REJEITAR","textPreview":"REJEITAR","textChars":8,"textLines":1,"bbox":[1004,444,178,28]}
+{"kind":"shape","id":"sh/25wfud4z","slide":14,"bbox":[58,572,1137,64]}
+{"kind":"textbox","id":"sh/0zml8vy5","slide":14,"text":"Para produção futura, libere a primeira peça antes de continuar a quantidade.","textPreview":"Para produção futura, libere a primeira peça antes de continuar a quantidade.","textChars":77,"textLines":1,"bbox":[82,589,1088,32]}
+{"kind":"notes","id":"nt/gzsojm","slide":14,"text":"Pergunte quem tem autoridade para cada disposição e onde ela é registrada. A inspeção precisa terminar em status.\n\n[Sources]\n- https://www.iso.org/standard/30444.html\n- https://www.asme.org/codes-standards/find-codes-standards/b313-2018-process-piping/2016"}
+{"kind":"slide","id":"sl/lge9wl","slide":15,"title":"LIBERAÇÃO","textShapes":15}
+{"kind":"shape","id":"sh/e1ojixoz","slide":15,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/14fidcnq","slide":15,"text":"LIBERAÇÃO","textPreview":"LIBERAÇÃO","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/g361k765","slide":15,"text":"Defeito é sinal; medição fecha a decisão","textPreview":"Defeito é sinal; medição fecha a decisão","textChars":40,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/red07i5o","slide":15,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/6d4jedo3","slide":15,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/t0fi9sne","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/jad03i5c","slide":15,"text":"Aceitável","textPreview":"Aceitável","textChars":9,"textLines":1,"bbox":[58,522,205,24]}
+{"kind":"textbox","id":"sh/i94jador","slide":15,"text":"medir e registrar","textPreview":"medir e registrar","textChars":17,"textLines":1,"bbox":[58,554,205,42]}
+{"kind":"textbox","id":"sh/0rytoz2p","slide":15,"text":"Enrugamento","textPreview":"Enrugamento","textChars":11,"textLines":1,"bbox":[288,522,205,24]}
+{"kind":"textbox","id":"sh/1s7ah43a","slide":15,"text":"parar; conferir raio/suporte","textPreview":"parar; conferir raio/suporte","textChars":28,"textLines":1,"bbox":[288,554,205,42]}
+{"kind":"textbox","id":"sh/epgbmpkj","slide":15,"text":"Achatamento","textPreview":"Achatamento","textChars":11,"textLines":1,"bbox":[518,522,205,24]}
+{"kind":"textbox","id":"sh/fqpsful4","slide":15,"text":"medir Dmáx/Dmín","textPreview":"medir Dmáx/Dmín","textChars":15,"textLines":1,"bbox":[518,554,205,42]}
+{"kind":"textbox","id":"sh/snytkf2t","slide":15,"text":"Torção","textPreview":"Torção","textChars":6,"textLines":1,"bbox":[748,522,205,24]}
+{"kind":"textbox","id":"sh/do7adk3y","slide":15,"text":"segregar; corrigir referência","textPreview":"segregar; corrigir referência","textChars":29,"textLines":1,"bbox":[748,554,205,42]}
+{"kind":"textbox","id":"sh/q1wripkn","slide":15,"text":"Risco","textPreview":"Risco","textChars":5,"textLines":1,"bbox":[978,522,205,24]}
+{"kind":"textbox","id":"sh/r2psbul8","slide":15,"text":"limpar e inspecionar ferramenta","textPreview":"limpar e inspecionar ferramenta","textChars":31,"textLines":1,"bbox":[978,554,205,42]}
+{"kind":"textbox","id":"sh/cjitwj2x","slide":15,"text":"Trinca, dano severo ou posição errada exigem segregação e análise técnica — não mascaramento.","textPreview":"Trinca, dano severo ou posição errada exigem segregação e análise técnica — não mascaramento.","textChars":93,"textLines":1,"bbox":[58,620,1137,30]}
+{"kind":"image","id":"im/hcbixgry","slide":15,"name":"","geometry":"roundRect","alt":"Original comparison of acceptable, wrinkled, flattened, twisted and deeply scratched tube bends.","bbox":[58,178,1137,322]}
+{"kind":"notes","id":"nt/lge9wl","slide":15,"text":"Use a imagem para triagem visual, depois devolva a decisão às medições, aos dados da ordem e à autoridade definida.\n\n[Sources]\n- https://www.iso.org/standard/30444.html\n- Original SkidPower training visual generated for this material; no external asset source."}
+{"kind":"slide","id":"sl/9pvae8","slide":16,"title":"DIAGNÓSTICO","textShapes":16}
+{"kind":"shape","id":"sh/d4ja5o36","slide":16,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/qh8ra9kf","slide":16,"text":"DIAGNÓSTICO","textPreview":"DIAGNÓSTICO","textChars":11,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/rihs3el0","slide":16,"text":"Exemplo trabalhado: 90°","textPreview":"Exemplo trabalhado: 90°","textChars":23,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/4fq98j29","slide":16,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/pgza1o3u","slide":16,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/2d8r694j","slide":16,"text":"16","textPreview":"16","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"shape","id":"sh/3ehszelo","slide":16,"bbox":[58,182,470,136]}
+{"kind":"textbox","id":"sh/gb694zmd","slide":16,"text":"ENTRADAS","textPreview":"ENTRADAS","textChars":8,"textLines":1,"bbox":[82,204,180,24]}
+{"kind":"textbox","id":"sh/hczax43y","slide":16,"text":"OD 12 mm · parede 1,5 mm · inox 316L\nR (CLR) = 38 mm · pernas 120 e 90 mm","textPreview":"OD 12 mm · parede 1,5 mm · inox 316L | R (CLR) = 38 mm · pernas 120 e 90 mm","textChars":73,"textLines":2,"bbox":[82,246,420,54]}
+{"kind":"shape","id":"sh/h47itsr2","slide":16,"bbox":[58,344,700,58]}
+{"kind":"shape","id":"sh/g3yhknqh","slide":16,"bbox":[70,358,54,30]}
+{"kind":"textbox","id":"sh/f2p0ri9w","slide":16,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[70,358,54,30]}
+{"kind":"textbox","id":"sh/u1gzid8b","slide":16,"text":"SB = 38 × tan(45°) = 38,0 mm","textPreview":"SB = 38 × tan(45°) = 38,0 mm","textChars":28,"textLines":1,"bbox":[142,358,596,26]}
+{"kind":"shape","id":"sh/t0nip8r6","slide":16,"bbox":[142,388,596,4]}
+{"kind":"shape","id":"sh/szehgnql","slide":16,"bbox":[58,418,700,58]}
+{"kind":"shape","id":"sh/7y50ni90","slide":16,"bbox":[70,432,54,30]}
+{"kind":"textbox","id":"sh/6dwzed8f","slide":16,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[70,432,54,30]}
+{"kind":"textbox","id":"sh/5cnil8ru","slide":16,"text":"BA = π × 38 × 90 / 180 = 59,7 mm","textPreview":"BA = π × 38 × 90 / 180 = 59,7 mm","textChars":32,"textLines":1,"bbox":[142,432,596,26]}
+{"kind":"shape","id":"sh/kbehc3q9","slide":16,"bbox":[142,462,596,4]}
+{"kind":"shape","id":"sh/wfi1s3y5","slide":16,"bbox":[58,492,700,58]}
+{"kind":"shape","id":"sh/xgri18zq","slide":16,"bbox":[70,506,54,30]}
+{"kind":"textbox","id":"sh/adgzqtgz","slide":16,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[70,506,54,30]}
+{"kind":"textbox","id":"sh/bep0zyhk","slide":16,"text":"Retas: 120−38 = 82,0 mm · 90−38 = 52,0 mm","textPreview":"Retas: 120−38 = 82,0 mm · 90−38 = 52,0 mm","textChars":41,"textLines":1,"bbox":[142,506,596,26]}
+{"kind":"shape","id":"sh/oryho3i9","slide":16,"bbox":[142,536,596,4]}
+{"kind":"shape","id":"sh/9s7ix8zu","slide":16,"bbox":[806,182,389,364]}
+{"kind":"textbox","id":"sh/mpgzmt03","slide":16,"text":"RESULTADO","textPreview":"RESULTADO","textChars":9,"textLines":1,"bbox":[844,224,310,28]}
+{"kind":"textbox","id":"sh/nqp0vyho","slide":16,"text":"193,7 mm","textPreview":"193,7 mm","textChars":8,"textLines":1,"bbox":[832,282,338,82]}
+{"kind":"textbox","id":"sh/8n210nyd","slide":16,"text":"comprimento desenvolvido estimado, antes da sobra de corte autorizada","textPreview":"comprimento desenvolvido estimado, antes da sobra de corte autorizada","textChars":69,"textLines":1,"bbox":[846,392,310,92]}
+{"kind":"shape","id":"sh/tobi9szy","slide":16,"bbox":[58,590,1137,48]}
+{"kind":"textbox","id":"sh/3id4zm10","slide":16,"text":"O exemplo ensina o método; não publica capacidade nem tolerância SkidPower.","textPreview":"O exemplo ensina o método; não publica capacidade nem tolerância SkidPower.","textChars":75,"textLines":1,"bbox":[80,602,1090,26]}
+{"kind":"notes","id":"nt/9pvae8","slide":16,"text":"Resolva o exemplo com o grupo e faça cada pessoa declarar unidade e referência antes de calcular.\n\n[Sources]\n- SkidPower engineering derivation from plane geometry."}
+{"kind":"slide","id":"sl/neckq1","slide":17,"title":"EXEMPLO","textShapes":31}
+{"kind":"shape","id":"sh/tsne94ry","slide":17,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/6pwvyps7","slide":17,"text":"EXEMPLO","textPreview":"EXEMPLO","textChars":7,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/rq5w7u9s","slide":17,"text":"Exercício prático e avaliação","textPreview":"Exercício prático e avaliação","textChars":29,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/gved4jap","slide":17,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/1wned4ru","slide":17,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/etwv29sj","slide":17,"text":"17","textPreview":"17","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/fu5wbe94","slide":17,"text":"Tarefa","textPreview":"Tarefa","textChars":6,"textLines":1,"bbox":[58,180,530,28]}
+{"kind":"textbox","id":"sh/ozyx8jal","slide":17,"text":"1.","textPreview":"1.","textChars":2,"textLines":1,"bbox":[58,226,40,28]}
+{"kind":"textbox","id":"sh/pk7ehor6","slide":17,"text":"interpretar desenho e identificar dados ausentes","textPreview":"interpretar desenho e identificar dados ausentes","textChars":48,"textLines":1,"bbox":[106,226,500,32]}
+{"kind":"textbox","id":"sh/pob6lgvq","slide":17,"text":"2.","textPreview":"2.","textChars":2,"textLines":1,"bbox":[58,279,40,28]}
+{"kind":"textbox","id":"sh/o325cbul","slide":17,"text":"realizar checagem de risco e ferramental","textPreview":"realizar checagem de risco e ferramental","textChars":40,"textLines":1,"bbox":[106,279,500,32]}
+{"kind":"textbox","id":"sh/n2toj6d0","slide":17,"text":"3.","textPreview":"3.","textChars":2,"textLines":1,"bbox":[58,332,40,28]}
+{"kind":"textbox","id":"sh/210na1cf","slide":17,"text":"calcular SB, BA e um offset","textPreview":"calcular SB, BA e um offset","textChars":27,"textLines":1,"bbox":[106,332,500,32]}
+{"kind":"textbox","id":"sh/xsb6p0v2","slide":17,"text":"4.","textPreview":"4.","textChars":2,"textLines":1,"bbox":[58,385,40,28]}
+{"kind":"textbox","id":"sh/cr25gvuh","slide":17,"text":"preparar e marcar a referência","textPreview":"preparar e marcar a referência","textChars":30,"textLines":1,"bbox":[106,385,500,32]}
+{"kind":"textbox","id":"sh/bqtonqdw","slide":17,"text":"5.","textPreview":"5.","textChars":2,"textLines":1,"bbox":[58,438,40,28]}
+{"kind":"textbox","id":"sh/apknelcb","slide":17,"text":"executar dobra supervisionada","textPreview":"executar dobra supervisionada","textChars":29,"textLines":1,"bbox":[106,438,500,32]}
+{"kind":"textbox","id":"sh/twrmdwvy","slide":17,"text":"6.","textPreview":"6.","textChars":2,"textLines":1,"bbox":[58,491,40,28]}
+{"kind":"textbox","id":"sh/svi54rud","slide":17,"text":"medir, registrar e emitir disposição","textPreview":"medir, registrar e emitir disposição","textChars":36,"textLines":1,"bbox":[106,491,500,32]}
+{"kind":"textbox","id":"sh/kf25kr29","slide":17,"text":"Peso sugerido","textPreview":"Peso sugerido","textChars":13,"textLines":1,"bbox":[676,180,430,28]}
+{"kind":"textbox","id":"sh/5gv6tw3e","slide":17,"text":"Segurança","textPreview":"Segurança","textChars":9,"textLines":1,"bbox":[676,230,150,24]}
+{"kind":"shape","id":"sh/idkni143","slide":17,"bbox":[834,232,290,20]}
+{"kind":"shape","id":"sh/jetormlo","slide":17,"bbox":[834,232,290,20]}
+{"kind":"textbox","id":"sh/s3m5ob25","slide":17,"text":"25%","textPreview":"25%","textChars":3,"textLines":1,"bbox":[1138,229,58,26]}
+{"kind":"textbox","id":"sh/t4v6xg3q","slide":17,"text":"Dados","textPreview":"Dados","textChars":5,"textLines":1,"bbox":[676,284,150,24]}
+{"kind":"shape","id":"sh/6h4nm1kz","slide":17,"bbox":[834,286,290,20]}
+{"kind":"shape","id":"sh/7idov6lk","slide":17,"bbox":[834,286,174,20]}
+{"kind":"textbox","id":"sh/g765sb21","slide":17,"text":"15%","textPreview":"15%","textChars":3,"textLines":1,"bbox":[1138,283,58,26]}
+{"kind":"textbox","id":"sh/18f61g3m","slide":17,"text":"Cálculo","textPreview":"Cálculo","textChars":7,"textLines":1,"bbox":[676,338,150,24]}
+{"kind":"shape","id":"sh/b2h8ra54","slide":17,"bbox":[834,340,290,20]}
+{"kind":"shape","id":"sh/q18rip4j","slide":17,"bbox":[834,340,232,20]}
+{"kind":"textbox","id":"sh/d4zqtknu","slide":17,"text":"20%","textPreview":"20%","textChars":3,"textLines":1,"bbox":[1138,337,58,26]}
+{"kind":"textbox","id":"sh/c3q9kfm9","slide":17,"text":"Preparação","textPreview":"Preparação","textChars":10,"textLines":1,"bbox":[676,392,150,24]}
+{"kind":"shape","id":"sh/3yx8na5s","slide":17,"bbox":[834,394,290,20]}
+{"kind":"shape","id":"sh/2xo7e5o7","slide":17,"bbox":[834,394,174,20]}
+{"kind":"textbox","id":"sh/p0zqpkny","slide":17,"text":"15%","textPreview":"15%","textChars":3,"textLines":1,"bbox":[1138,391,58,26]}
+{"kind":"textbox","id":"sh/ozq9gfmd","slide":17,"text":"Execução","textPreview":"Execução","textChars":8,"textLines":1,"bbox":[676,446,150,24]}
+{"kind":"shape","id":"sh/nu18zu5c","slide":17,"bbox":[834,448,290,20]}
+{"kind":"shape","id":"sh/mtsrq94r","slide":17,"bbox":[834,448,116,20]}
+{"kind":"textbox","id":"sh/uh8butkv","slide":17,"text":"10%","textPreview":"10%","textChars":3,"textLines":1,"bbox":[1138,445,58,26]}
+{"kind":"textbox","id":"sh/vihcny1g","slide":17,"text":"Inspeção","textPreview":"Inspeção","textChars":8,"textLines":1,"bbox":[676,500,150,24]}
+{"kind":"shape","id":"sh/wjqdw321","slide":17,"bbox":[834,502,290,20]}
+{"kind":"shape","id":"sh/hkzup8jm","slide":17,"bbox":[834,502,174,20]}
+{"kind":"textbox","id":"sh/mdobqtkz","slide":17,"text":"15%","textPreview":"15%","textChars":3,"textLines":1,"bbox":[1138,499,58,26]}
+{"kind":"shape","id":"sh/7ehcje14","slide":17,"bbox":[58,580,1137,58]}
+{"kind":"textbox","id":"sh/8fqtsj2p","slide":17,"text":"Qualquer violação crítica de segurança interrompe o exercício e exige nova avaliação.","textPreview":"Qualquer violação crítica de segurança interrompe o exercício e exige nova avaliação.","textChars":85,"textLines":1,"bbox":[80,595,1090,30]}
+{"kind":"notes","id":"nt/neckq1","slide":17,"text":"Use a rubrica como contrato de evidência. Defina nota, reciclagem e autoridade antes da prática.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12"}
+{"kind":"slide","id":"sl/iw8ol0","slide":18,"title":"AVALIAÇÃO","textShapes":9}
+{"kind":"shape","id":"sh/1kr2d4bu","slide":18,"bbox":[58,34,7,24]}
+{"kind":"textbox","id":"sh/ex03ips3","slide":18,"text":"AVALIAÇÃO","textPreview":"AVALIAÇÃO","textChars":9,"textLines":1,"bbox":[78,36,310,22]}
+{"kind":"textbox","id":"sh/fy9kbuto","slide":18,"text":"A dobra termina quando a evidência fecha","textPreview":"A dobra termina quando a evidência fecha","textChars":40,"textLines":1,"bbox":[58,76,1080,66]}
+{"kind":"shape","id":"sh/on2loja5","slide":18,"bbox":[58,151,1164,4]}
+{"kind":"textbox","id":"sh/pobmh4bq","slide":18,"text":"SP-SRV-TB-001 · Rev. 1","textPreview":"SP-SRV-TB-001 · Rev. 1","textChars":22,"textLines":1,"bbox":[58,684,260,16]}
+{"kind":"textbox","id":"sh/2l03m9sf","slide":18,"text":"18","textPreview":"18","textChars":2,"textLines":1,"bbox":[1160,681,62,20]}
+{"kind":"textbox","id":"sh/3mtkfetk","slide":18,"text":"Produzir é transformar uma referência aprovada em uma geometria medida — com segurança, rastreabilidade e autoridade de liberação.","textPreview":"Produzir é transformar uma referência aprovada em uma geometria medida — com segurança, rastreabilidade e autoridade de liberação.","textChars":130,"textLines":1,"bbox":[58,182,1110,110]}
+{"kind":"shape","id":"sh/4rylcfa1","slide":18,"bbox":[58,350,352,120]}
+{"kind":"textbox","id":"sh/5s725kbm","slide":18,"text":"O que foi pedido?","textPreview":"O que foi pedido?","textChars":17,"textLines":1,"bbox":[82,380,304,58]}
+{"kind":"shape","id":"sh/5sn6d83y","slide":18,"bbox":[448,350,352,120]}
+{"kind":"textbox","id":"sh/krepkn2d","slide":18,"text":"O que foi medido?","textPreview":"O que foi medido?","textChars":17,"textLines":1,"bbox":[472,380,304,58]}
+{"kind":"shape","id":"sh/jq5obils","slide":18,"bbox":[838,350,352,120]}
+{"kind":"textbox","id":"sh/ipw7idk7","slide":18,"text":"Quem pode liberar?","textPreview":"Quem pode liberar?","textChars":18,"textLines":1,"bbox":[862,380,304,58]}
+{"kind":"shape","id":"sh/tw76hs3u","slide":18,"bbox":[338,538,604,80]}
+{"kind":"textbox","id":"sh/svypon29","slide":18,"text":"Manual técnico + treinamento\nskidpower.com · Skid Services","textPreview":"Manual técnico + treinamento | skidpower.com · Skid Services","textChars":58,"textLines":2,"bbox":[362,555,556,50]}
+{"kind":"notes","id":"nt/iw8ol0","slide":18,"text":"Feche pedindo que cada participante responda às três perguntas para a peça do exercício.\n\n[Sources]\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1\n- https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/equipamentos-de-protecao-individual\n- https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-12-nr-12\n- https://store.astm.org/a0269_a0269m-24.html\n- https://www.iso.org/standard/30444.html\n- https://www.asme.org/codes-standards/find-codes-standards/b313-2018-process-piping/2016"}

@@ -65,7 +65,7 @@ const printImage = (
   quality = 82,
 ) => `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality}`;
 
-const sharedCopy = {
+export const sharedCopy = {
   pt: {
     catalog: "Catálogo técnico",
     revision: "REV 01 · 2026",
@@ -318,7 +318,7 @@ function valveDimensionTables(
   });
 }
 
-const lineProfiles: Record<TechnicalCatalogId, Omit<CatalogProfile, "products">> = {
+export const lineProfiles: Record<TechnicalCatalogId, Omit<CatalogProfile, "products">> = {
   "pipe-fittings": {
     id: "pipe-fittings",
     line: lt("CONEXÕES ROSCADAS", "PIPE FITTINGS", "CONEXIONES ROSCADAS"),
@@ -528,7 +528,7 @@ const lineProfiles: Record<TechnicalCatalogId, Omit<CatalogProfile, "products">>
   },
 };
 
-function getProfile(catalog: TechnicalCatalogId): CatalogProfile {
+export function getProfile(catalog: TechnicalCatalogId): CatalogProfile {
   const base = lineProfiles[catalog];
   const products =
     catalog === "pipe-fittings"
