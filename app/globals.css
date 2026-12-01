@@ -320,46 +320,48 @@ body {
   color: #111111;
 }
 
-.home-background-video {
+.home-background-video,
+.home-stage-media {
   object-position: 100% 50%;
   transform: none;
   transform-origin: center;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgb(0 0 0 / 0.5) 5%,
-    #000 13%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgb(0 0 0 / 0.5) 5%,
-    #000 13%
-  );
+  transition:
+    opacity 500ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* The film dissolves into the plate through a gradient of the plate colour
+   painted on top (::after), not through mask-image. Visually identical, but a
+   CSS mask forces an offscreen pass over the whole viewport on every video
+   frame; without GPU acceleration that alone drops the page to ~30 fps.
+   Fade stops are variables so each panel/breakpoint only retunes them. The
+   colour hint (middle stop) marks where the plate colour is 50 % opaque. */
 .home-video-frame {
+  --fade-start: 31%;
+  --fade-hint: 39%;
+  --fade-end: 49%;
   position: absolute;
   top: -96px;
   right: 0;
   bottom: 0;
   width: calc(100vw - 32px);
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    transparent 31%,
-    rgb(0 0 0 / 0.5) 39%,
-    #000 49%,
-    #000 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    transparent 31%,
-    rgb(0 0 0 / 0.5) 39%,
-    #000 49%,
-    #000 100%
-  );
+}
+
+.home-video-frame::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--color-surface-card) 0%, 5%, transparent 13%),
+    linear-gradient(
+      to right,
+      var(--color-surface-card) var(--fade-start),
+      var(--fade-hint),
+      transparent var(--fade-end)
+    );
+  content: "";
+  pointer-events: none;
 }
 
 .home-product-grid {
@@ -746,22 +748,9 @@ body {
   }
 
   .home-video-frame {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      transparent 35%,
-      rgb(0 0 0 / 0.42) 46%,
-      #000 58%,
-      #000 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      transparent 35%,
-      rgb(0 0 0 / 0.42) 46%,
-      #000 58%,
-      #000 100%
-    );
+    --fade-start: 35%;
+    --fade-hint: 47.7%;
+    --fade-end: 58%;
   }
 
   .home-hero-actions {
@@ -1185,22 +1174,9 @@ body {
   }
 
   .home-plate[data-slide="linha"] .home-video-frame {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      transparent 41%,
-      rgb(0 0 0 / 0.42) 50%,
-      #000 59%,
-      #000 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      transparent 41%,
-      rgb(0 0 0 / 0.42) 50%,
-      #000 59%,
-      #000 100%
-    );
+    --fade-start: 41%;
+    --fade-hint: 51.2%;
+    --fade-end: 59%;
   }
 
   .home-plate[data-slide="funcao"] .home-stage-grid {
@@ -2127,46 +2103,28 @@ body {
   width: 100%;
 }
 
-.home-video-frame {
-  transition:
-    filter 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 240ms ease;
-}
-
-/* Slight scale pushes the blur's soft edges outside the plate. */
-.home-plate[data-slide="iso"] .home-video-frame {
+/* The blur lives on the film/still itself (not the frame) so the plate-colour
+   fade on top stays exact. Slight scale pushes the blur's soft edges outside
+   the plate. */
+.home-plate[data-slide="iso"] .home-stage-media {
   filter: blur(12px) saturate(1.05) brightness(1.04) opacity(0.78);
   transform: scale(1.06);
 }
 
-:root[data-theme="dark"] .home-plate[data-slide="iso"] .home-video-frame {
+:root[data-theme="dark"] .home-plate[data-slide="iso"] .home-stage-media {
   filter: blur(12px) saturate(1.05) brightness(0.6);
 }
 
 /* Light plate: a softer, more transparent film that starts further right, so
    the copy column stays on clean white and captions keep their contrast. */
-:root[data-theme="light"] .home-plate[data-slide="iso"] .home-video-frame {
+:root[data-theme="light"] .home-plate[data-slide="iso"] .home-stage-media {
   filter: blur(14px) saturate(0.95) brightness(1.06) opacity(0.7);
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    transparent 46%,
-    rgb(0 0 0 / 0.45) 55%,
-    #000 66%,
-    #000 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    transparent 46%,
-    rgb(0 0 0 / 0.45) 55%,
-    #000 66%,
-    #000 100%
-  );
+}
+
+:root[data-theme="light"] .home-plate[data-slide="iso"] .home-video-frame {
+  --fade-start: 46%;
+  --fade-hint: 56%;
+  --fade-end: 66%;
 }
 
 /* No box behind the captions: a soft white halo keeps them legible over the
