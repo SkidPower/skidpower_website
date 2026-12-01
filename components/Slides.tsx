@@ -27,23 +27,25 @@ interface SlidesProps {
 const whatsappHref =
   "https://wa.me/551145222237?text=Ol%C3%A1%2C%20quero%20falar%20com%20a%20engenharia%20da%20Skid%20Power.";
 
+// Panel swap: ~0.16 s out, ~0.5 s in (was ~0.28 s out, ~1.1 s in). Only
+// opacity/transform animate, so the compositor handles it off the main thread.
 const container: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 14 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.055 },
+    transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.03 },
   },
   exit: {
     opacity: 0,
-    y: -14,
-    transition: { duration: 0.28, ease: [0.4, 0, 1, 1] },
+    y: -8,
+    transition: { duration: 0.16, ease: [0.4, 0, 1, 1] },
   },
 };
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] } },
 };
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -91,10 +93,10 @@ function PrimaryCta({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-2 rounded-full bg-strong px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-gold ${className}`}
+      className={`group inline-flex items-center gap-2 rounded-full bg-strong px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-gold ${className}`}
     >
       {children}
-      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
     </a>
   );
 }
@@ -131,10 +133,10 @@ function HeroSlide({
         <button
           type="button"
           onClick={() => onNavigate("funcao")}
-          className="hero-products-link group inline-flex items-center gap-2 rounded-full border border-ink/20 bg-surface-card px-7 py-3.5 text-sm font-semibold text-ink transition-all duration-300 hover:border-gold hover:text-gold-deep"
+          className="hero-products-link group inline-flex items-center gap-2 rounded-full border border-ink/20 bg-surface-card px-7 py-3.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-gold hover:text-gold-deep"
         >
           {dict.hero.datasheet}
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
         </button>
       </motion.div>
 
@@ -364,7 +366,7 @@ function LinhaSlide({ dict }: { dict: Dictionary }) {
               href={location.map.replace("&output=embed", "")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface-card px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-ink transition-all duration-200 hover:border-gold hover:text-gold-deep"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface-card px-4 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-ink transition-colors duration-200 hover:border-gold hover:text-gold-deep"
             >
               {dict.linha.mapTitle}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -465,10 +467,10 @@ function IsoSlide({ dict }: { dict: Dictionary }) {
         <button
           type="button"
           onClick={() => openCertificate(0)}
-          className="group inline-flex items-center gap-2 rounded-full bg-strong px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-gold"
+          className="group inline-flex items-center gap-2 rounded-full bg-strong px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-gold"
         >
           {dict.iso.viewCta}
-          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
         </button>
         <a
           href={ISO_VERIFY_URL}
