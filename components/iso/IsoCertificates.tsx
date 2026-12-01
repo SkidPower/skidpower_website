@@ -132,7 +132,7 @@ export function IsoCertificateStage({ dict }: { dict: Dictionary }) {
                   className="object-contain"
                 />
                 <span className="absolute inset-x-0 bottom-0 h-[2px] bg-gold" />
-                <span className="iso-sheet-hint pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-strong/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-white opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="iso-sheet-hint pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-strong/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" strokeWidth={2} />
                   {dict.iso.expand}
                 </span>

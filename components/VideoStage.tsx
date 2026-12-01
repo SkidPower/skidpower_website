@@ -41,8 +41,9 @@ export default function VideoStage() {
     const previous = theme === "dark" ? lightRef.current : darkRef.current;
     if (!target) return;
 
+    // The "ratechange"/"play" listeners above already pin the rate, so no
+    // polling timer is needed here (it used to run every 250 ms).
     let pauseTimer: number | undefined;
-    let rateGuard: number | undefined;
     const reveal = () => {
       const expectedRate = playbackRateFor(theme);
       target.defaultPlaybackRate = expectedRate;
@@ -50,12 +51,6 @@ export default function VideoStage() {
       target
         .play()
         .then(() => {
-          target.defaultPlaybackRate = expectedRate;
-          target.playbackRate = expectedRate;
-          rateGuard = window.setInterval(() => {
-            target.defaultPlaybackRate = expectedRate;
-            target.playbackRate = expectedRate;
-          }, 250);
           setVisibleTheme(theme);
           pauseTimer = window.setTimeout(() => previous?.pause(), 520);
         })
@@ -69,10 +64,17 @@ export default function VideoStage() {
       target.load();
     }
 
+    // Stop decoding while the tab is in the background.
+    const onVisibility = () => {
+      if (document.hidden) target.pause();
+      else target.play().catch(() => {});
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
       target.removeEventListener("canplay", reveal);
+      document.removeEventListener("visibilitychange", onVisibility);
       if (pauseTimer) window.clearTimeout(pauseTimer);
-      if (rateGuard) window.clearInterval(rateGuard);
     };
   }, [theme]);
 
@@ -89,7 +91,7 @@ export default function VideoStage() {
           loop
           muted
           playsInline
-          preload={theme === videoTheme ? "auto" : "metadata"}
+          preload={theme === videoTheme ? "auto" : "none"}
           disablePictureInPicture
           controls={false}
           controlsList="nodownload noplaybackrate noremoteplayback"

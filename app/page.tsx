@@ -26,9 +26,29 @@ const SLIDE_BY_HASH = Object.fromEntries(
   Object.entries(HASH_BY_SLIDE).map(([slide, hash]) => [hash, slide]),
 ) as Record<string, SlideId>;
 
+/**
+ * The film only exists on the desktop plate (the stage is `hidden` below lg).
+ * Mounting it there alone keeps phones from downloading and decoding a video
+ * nobody sees.
+ */
+function useDesktopStage() {
+  const [desktop, setDesktop] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setDesktop(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  return desktop;
+}
+
 export default function Page() {
   const { locale, setLocale, homeDictionary: dict } = useLocale();
   const [active, setActive] = useState<SlideId>("hero");
+  const desktopStage = useDesktopStage();
 
   const navigate = useCallback((slide: SlideId) => {
     setActive(slide);
@@ -130,9 +150,11 @@ export default function Page() {
             </section>
 
             <section className="home-video-stage relative hidden min-h-0 lg:block">
-              <VideoStage />
+              {desktopStage && <VideoStage />}
               <AnimatePresence>
-                {active === "iso" && <IsoCertificateStage key="iso-stage" dict={dict} />}
+                {desktopStage && active === "iso" && (
+                <IsoCertificateStage key="iso-stage" dict={dict} />
+              )}
               </AnimatePresence>
             </section>
           </div>
@@ -149,7 +171,7 @@ export default function Page() {
                   key={id}
                   onClick={() => navigate(id)}
                   aria-label={`Ir para ${id}`}
-                  className="pointer-events-auto h-1.5 rounded-full transition-all duration-300"
+                  className="pointer-events-auto h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out"
                   style={{
                     width: isActive ? 26 : 8,
                     background: isActive ? "var(--color-gold)" : "var(--color-line)",

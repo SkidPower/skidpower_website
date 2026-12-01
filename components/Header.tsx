@@ -279,7 +279,7 @@ export default function Header({
       <div className="flex items-center gap-2 sm:gap-5">
         <ThemeToggle locale={locale} />
 
-        <div className="flex items-center rounded-full border border-line bg-surface-card/60 p-0.5 backdrop-blur">
+        <div className="flex items-center rounded-full border border-line bg-surface-card/85 p-0.5">
           {LOCALES.map(({ code, label }) => {
             const isActive = locale === code;
             return (
@@ -312,7 +312,7 @@ export default function Header({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={dict.social[key]}
-              className="flex h-7 w-7 items-center justify-center rounded-lg text-ink transition-all duration-200 hover:bg-gold/10 hover:text-gold-deep sm:h-8 sm:w-8"
+              className="flex h-7 w-7 items-center justify-center rounded-lg text-ink transition-colors duration-200 hover:bg-gold/10 hover:text-gold-deep sm:h-8 sm:w-8"
             >
               <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
             </a>
