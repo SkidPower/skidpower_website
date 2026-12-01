@@ -17,17 +17,19 @@ const HOME_HREF: Record<SlideId, string> = {
   hero: "/#home",
   funcao: "/#products",
   linha: "/#company",
+  iso: "/#iso9001",
   vantagens: "/#solutions",
   specs: "/#inpro",
 };
 
 const NAV_ITEMS: {
-  key: "valvula" | "funcao" | "linha" | "vantagens" | "specs";
+  key: "valvula" | "funcao" | "linha" | "iso" | "vantagens" | "specs";
   href: string;
 }[] = [
   { key: "valvula", href: HOME_HREF.hero },
   { key: "funcao", href: HOME_HREF.funcao },
   { key: "linha", href: HOME_HREF.linha },
+  { key: "iso", href: HOME_HREF.iso },
   { key: "vantagens", href: HOME_HREF.vantagens },
   { key: "specs", href: HOME_HREF.specs },
 ];
@@ -160,7 +162,7 @@ export default function RouteHeader() {
         />
       </Link>
 
-      <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 lg:flex xl:gap-7">
+      <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-4 lg:flex xl:gap-5 min-[1400px]:gap-7">
         {NAV_ITEMS.map(({ key, href }) => {
           if (key === "funcao") {
             return (
@@ -175,7 +177,7 @@ export default function RouteHeader() {
                   onClick={() => setProductsOpen(false)}
                   aria-haspopup="menu"
                   aria-expanded={productsOpen}
-                  className={`relative flex h-9 items-center gap-1.5 py-1 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative flex h-9 items-center gap-1.5 py-1 text-[13px] font-medium min-[1400px]:text-sm transition-colors duration-200 ${
                     productRouteActive ? "text-ink" : "text-ink-soft hover:text-ink"
                   }`}
                 >
@@ -220,7 +222,7 @@ export default function RouteHeader() {
             <Link
               key={key}
               href={href}
-              className="relative flex h-9 items-center py-1 text-sm font-medium text-ink-soft transition-colors duration-200 hover:text-ink"
+              className="relative flex h-9 items-center py-1 text-[13px] font-medium min-[1400px]:text-sm text-ink-soft transition-colors duration-200 hover:text-ink"
             >
               {homeDictionary.nav[key]}
             </Link>
@@ -231,7 +233,7 @@ export default function RouteHeader() {
       <div className="flex min-w-0 items-center gap-2 sm:gap-4">
         <div className="hidden items-center gap-0.5 xl:flex">
           <a
-            href="https://www.youtube.com/@skidpower7054"
+            href="https://www.youtube.com/@skidpower"
             target="_blank"
             rel="noreferrer"
             aria-label={homeDictionary.social.youtube}

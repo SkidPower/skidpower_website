@@ -28,6 +28,7 @@ const NAV: { id: SlideId; key: keyof Dictionary["nav"] }[] = [
   { id: "hero", key: "valvula" },
   { id: "funcao", key: "funcao" },
   { id: "linha", key: "linha" },
+  { id: "iso", key: "iso" },
   { id: "vantagens", key: "vantagens" },
   { id: "specs", key: "specs" },
 ];
@@ -35,7 +36,7 @@ const NAV: { id: SlideId; key: keyof Dictionary["nav"] }[] = [
 const SOCIALS = [
   {
     Icon: YoutubeIcon,
-    href: "https://www.youtube.com/@skidpower7054",
+    href: "https://www.youtube.com/@skidpower",
     key: "youtube" as const,
   },
   {
@@ -185,7 +186,7 @@ export default function Header({
         />
       </button>
 
-      <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-5 lg:flex xl:gap-7">
+      <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-4 lg:flex xl:gap-5 min-[1400px]:gap-7">
         {NAV.map(({ id, key }) => {
           const isActive = active === id;
 
@@ -206,7 +207,7 @@ export default function Header({
                   }}
                   aria-haspopup="menu"
                   aria-expanded={productsOpen}
-                  className={`relative flex h-9 items-center gap-1.5 py-1 text-sm font-medium transition-colors duration-200 ${
+                  className={`relative flex h-9 items-center gap-1.5 py-1 text-[13px] font-medium min-[1400px]:text-sm transition-colors duration-200 ${
                     isActive ? "text-ink" : "text-ink-soft hover:text-ink"
                   }`}
                 >
@@ -258,7 +259,7 @@ export default function Header({
               key={id}
               type="button"
               onClick={() => navigate(id)}
-              className={`relative flex h-9 items-center py-1 text-sm font-medium transition-colors duration-200 ${
+              className={`relative flex h-9 items-center py-1 text-[13px] font-medium min-[1400px]:text-sm transition-colors duration-200 ${
                 isActive ? "text-ink" : "text-ink-soft hover:text-ink"
               }`}
             >
@@ -303,7 +304,7 @@ export default function Header({
           })}
         </div>
 
-        <div className="hidden items-center gap-1 sm:flex sm:gap-1.5">
+        <div className="hidden items-center gap-1 sm:flex sm:gap-1.5 lg:hidden xl:flex">
           {SOCIALS.map(({ Icon, href, key }) => (
             <a
               key={key}

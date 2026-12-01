@@ -15,7 +15,9 @@ const fittingsCatalogFiles: Record<Locale, string> = {
 export const fittingsCatalogPdf = (locale: Locale) =>
   `/assets/catalogs/${fittingsCatalogFiles[locale]}`;
 
-export type SlideId = "hero" | "funcao" | "linha" | "vantagens" | "specs";
+export type SlideId = "hero" | "funcao" | "linha" | "iso" | "vantagens" | "specs";
+
+export type IsoCertificateId = "rina" | "iqnet";
 
 export interface ProductLine {
   label: string;
@@ -69,11 +71,18 @@ export interface SpecRow {
   value: string;
 }
 
+export interface IsoCertificateCopy {
+  title: string;
+  language: string;
+  number: string;
+}
+
 export interface Dictionary {
   nav: {
     valvula: string;
     funcao: string;
     linha: string;
+    iso: string;
     vantagens: string;
     specs: string;
   };
@@ -110,6 +119,25 @@ export interface Dictionary {
     phoneLabel: string;
     clientsTitle: string;
     clients: ClientLogo[];
+  };
+  iso: {
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    body: string;
+    facts: SpecRow[];
+    details: SpecRow[];
+    certificates: Record<IsoCertificateId, IsoCertificateCopy>;
+    viewCta: string;
+    verifyCta: string;
+    stageLabel: string;
+    stageMeta: string;
+    expand: string;
+    openPdf: string;
+    close: string;
+    previous: string;
+    next: string;
+    badgeLabel: string;
   };
   vantagens: {
     eyebrow: string;
@@ -178,6 +206,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       valvula: "Início",
       funcao: "Produtos",
       linha: "Empresa",
+      iso: "ISO 9001",
       vantagens: "Soluções",
       specs: "Inpro/Seal",
     },
@@ -331,6 +360,60 @@ export const dictionary: Record<Locale, Dictionary> = {
         { name: "Outros clientes", text: "+421 outros clientes" },
       ],
     },
+    iso: {
+      eyebrow: "Certificação ISO 9001:2015",
+      titleLead: "Qualidade",
+      titleAccent: "certificada.",
+      body:
+        "Desde 2019, o Sistema de Gestão da Qualidade da Skid Power é certificado pela RINA conforme a ISO 9001:2015, com reconhecimento internacional IQNet. Processos documentados, auditados periodicamente e orientados à melhoria contínua.",
+      facts: [
+        { label: "Norma", value: "ISO 9001:2015" },
+        { label: "Certificado RINA", value: "39037/19/I" },
+        { label: "Registro IQNet", value: "IT-124001" },
+        { label: "Válido até", value: "08/12/2028" },
+      ],
+      details: [
+        {
+          label: "Escopo certificado",
+          value:
+            "Comercialização de conexões dupla anilha, válvulas, tubos, mangueiras, protetores de mancais, peças e acessórios.",
+        },
+        {
+          label: "Unidade certificada",
+          value: "Av. Prefeito Luis Latorre, 4001 · Vila das Hortências · Jundiaí (SP)",
+        },
+        {
+          label: "Ciclo de certificação",
+          value: "Primeira emissão em 09/12/2019 · Recertificação em 01/04/2026",
+        },
+        {
+          label: "Organismo certificador",
+          value: "RINA Brasil Serviços Técnicos · Acreditação CGCRE OCS 0052",
+        },
+      ],
+      certificates: {
+        rina: {
+          title: "Certificado ISO 9001:2015",
+          language: "Português · English",
+          number: "Nº 39037/19/I",
+        },
+        iqnet: {
+          title: "Certificado IQNet",
+          language: "Internacional · English",
+          number: "IT-124001",
+        },
+      },
+      viewCta: "Ver certificados",
+      verifyCta: "Verificar validade",
+      stageLabel: "Certificados vigentes",
+      stageMeta: "Válidos até 08/12/2028",
+      expand: "Ampliar",
+      openPdf: "PDF",
+      close: "Fechar",
+      previous: "Certificado anterior",
+      next: "Próximo certificado",
+      badgeLabel: "Conheça a certificação ISO 9001 da Skid Power",
+    },
     vantagens: {
       eyebrow: "Soluções",
       titleLead: "Do componente ao",
@@ -395,6 +478,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       valvula: "Home",
       funcao: "Products",
       linha: "Company",
+      iso: "ISO 9001",
       vantagens: "Solutions",
       specs: "Inpro/Seal",
     },
@@ -460,6 +544,60 @@ export const dictionary: Record<Locale, Dictionary> = {
         { name: "Other clients", text: "+421 other clients" },
       ],
     },
+    iso: {
+      eyebrow: "ISO 9001:2015 certification",
+      titleLead: "Certified",
+      titleAccent: "quality.",
+      body:
+        "Since 2019, the Skid Power Quality Management System has been certified by RINA to ISO 9001:2015, with international IQNet recognition. Documented processes, periodically audited and driven by continual improvement.",
+      facts: [
+        { label: "Standard", value: "ISO 9001:2015" },
+        { label: "RINA certificate", value: "39037/19/I" },
+        { label: "IQNet number", value: "IT-124001" },
+        { label: "Valid until", value: "Dec 8, 2028" },
+      ],
+      details: [
+        {
+          label: "Certified scope",
+          value:
+            "Trade of double ring connections, valves, tubes, hoses, bearing protectors, parts and accessories.",
+        },
+        {
+          label: "Certified site",
+          value: "Av. Prefeito Luis Latorre, 4001 · Vila das Hortências · Jundiaí (SP), Brazil",
+        },
+        {
+          label: "Certification cycle",
+          value: "First issued on Dec 9, 2019 · Renewed on Apr 1, 2026",
+        },
+        {
+          label: "Certification body",
+          value: "RINA Brasil Serviços Técnicos · CGCRE accreditation OCS 0052",
+        },
+      ],
+      certificates: {
+        rina: {
+          title: "ISO 9001:2015 Certificate",
+          language: "Português · English",
+          number: "No. 39037/19/I",
+        },
+        iqnet: {
+          title: "IQNet Certificate",
+          language: "International · English",
+          number: "IT-124001",
+        },
+      },
+      viewCta: "View certificates",
+      verifyCta: "Verify validity",
+      stageLabel: "Current certificates",
+      stageMeta: "Valid until Dec 8, 2028",
+      expand: "Enlarge",
+      openPdf: "PDF",
+      close: "Close",
+      previous: "Previous certificate",
+      next: "Next certificate",
+      badgeLabel: "Explore Skid Power's ISO 9001 certification",
+    },
     vantagens: {
       eyebrow: "Solutions",
       titleLead: "From component to",
@@ -506,6 +644,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       valvula: "Inicio",
       funcao: "Productos",
       linha: "Empresa",
+      iso: "ISO 9001",
       vantagens: "Soluciones",
       specs: "Inpro/Seal",
     },
@@ -570,6 +709,60 @@ export const dictionary: Record<Locale, Dictionary> = {
         { name: "Nitrotec", image: productImages.clients.nitrotec },
         { name: "Otros clientes", text: "+421 otros clientes" },
       ],
+    },
+    iso: {
+      eyebrow: "Certificación ISO 9001:2015",
+      titleLead: "Calidad",
+      titleAccent: "certificada.",
+      body:
+        "Desde 2019, el Sistema de Gestión de la Calidad de Skid Power está certificado por RINA según ISO 9001:2015, con reconocimiento internacional IQNet. Procesos documentados, auditados periódicamente y orientados a la mejora continua.",
+      facts: [
+        { label: "Norma", value: "ISO 9001:2015" },
+        { label: "Certificado RINA", value: "39037/19/I" },
+        { label: "Registro IQNet", value: "IT-124001" },
+        { label: "Válido hasta", value: "08/12/2028" },
+      ],
+      details: [
+        {
+          label: "Alcance certificado",
+          value:
+            "Comercialización de conexiones de doble férula, válvulas, tubos, mangueras, protectores de rodamientos, piezas y accesorios.",
+        },
+        {
+          label: "Unidad certificada",
+          value: "Av. Prefeito Luis Latorre, 4001 · Vila das Hortências · Jundiaí (SP), Brasil",
+        },
+        {
+          label: "Ciclo de certificación",
+          value: "Primera emisión el 09/12/2019 · Recertificación el 01/04/2026",
+        },
+        {
+          label: "Organismo certificador",
+          value: "RINA Brasil Serviços Técnicos · Acreditación CGCRE OCS 0052",
+        },
+      ],
+      certificates: {
+        rina: {
+          title: "Certificado ISO 9001:2015",
+          language: "Português · English",
+          number: "N.º 39037/19/I",
+        },
+        iqnet: {
+          title: "Certificado IQNet",
+          language: "Internacional · English",
+          number: "IT-124001",
+        },
+      },
+      viewCta: "Ver certificados",
+      verifyCta: "Verificar vigencia",
+      stageLabel: "Certificados vigentes",
+      stageMeta: "Válidos hasta 08/12/2028",
+      expand: "Ampliar",
+      openPdf: "PDF",
+      close: "Cerrar",
+      previous: "Certificado anterior",
+      next: "Certificado siguiente",
+      badgeLabel: "Conozca la certificación ISO 9001 de Skid Power",
     },
     vantagens: {
       eyebrow: "Soluciones",
