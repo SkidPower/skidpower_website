@@ -48,7 +48,7 @@ import { EMPTY_QUOTE_DRAFT, type QuoteDraft } from "@/lib/quote-types";
 
 const DRAFT_KEY = "skidpower-quote-draft";
 const TO_EMAIL = "vendas@skidpower.com";
-const YOUTUBE_URL = "https://www.youtube.com/@skidpower7054";
+const YOUTUBE_URL = "https://www.youtube.com/@skidpower";
 const LINKEDIN_URL = "https://br.linkedin.com/company/skid-power";
 const WHATSAPP_URL =
   "https://wa.me/551145222237?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Skid%20Power.";

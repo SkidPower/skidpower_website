@@ -2117,6 +2117,314 @@ body {
   }
 }
 
+/* ===========================================================================
+   ISO 9001 panel
+   Copy column follows the Empresa panel; on desktop the film keeps running
+   behind the right plane, softened by a blur so the two certificates (paper
+   sheets) stay crisp on top of it.
+   ======================================================================== */
+.home-iso-content {
+  width: 100%;
+}
+
+.home-video-frame {
+  transition:
+    filter 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms ease;
+}
+
+/* Slight scale pushes the blur's soft edges outside the plate. */
+.home-plate[data-slide="iso"] .home-video-frame {
+  filter: blur(12px) saturate(1.05) brightness(1.04) opacity(0.78);
+  transform: scale(1.06);
+}
+
+:root[data-theme="dark"] .home-plate[data-slide="iso"] .home-video-frame {
+  filter: blur(12px) saturate(1.05) brightness(0.6);
+}
+
+/* Light plate: a softer, more transparent film that starts further right, so
+   the copy column stays on clean white and captions keep their contrast. */
+:root[data-theme="light"] .home-plate[data-slide="iso"] .home-video-frame {
+  filter: blur(14px) saturate(0.95) brightness(1.06) opacity(0.7);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 46%,
+    rgb(0 0 0 / 0.45) 55%,
+    #000 66%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent 46%,
+    rgb(0 0 0 / 0.45) 55%,
+    #000 66%,
+    #000 100%
+  );
+}
+
+/* No box behind the captions: a soft white halo keeps them legible over the
+   blurred film without drawing an outline. */
+:root[data-theme="light"] .iso-sheet-caption > span:not(:first-child),
+:root[data-theme="light"] .iso-stage-header > span {
+  text-shadow:
+    0 0 2px rgb(255 255 255 / 0.95),
+    0 0 10px rgb(255 255 255 / 0.9),
+    0 0 18px rgb(255 255 255 / 0.7);
+}
+
+:root[data-theme="light"] .iso-sheet-caption > span:last-child {
+  color: var(--color-ink);
+}
+
+:root[data-theme="light"] .iso-stage-header {
+  border-color: rgb(21 21 23 / 0.12);
+}
+
+/* Facts read as a 4-up strip when the column allows, otherwise 2 × 2. */
+.iso-facts-frame {
+  container-type: inline-size;
+}
+
+.iso-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.iso-fact {
+  padding-right: 12px;
+}
+
+.iso-fact:nth-child(even) {
+  border-left: 1px solid var(--color-line);
+  padding-left: 14px;
+}
+
+.iso-fact:nth-child(n + 3) {
+  border-top: 1px solid var(--color-line);
+}
+
+@container (min-width: 540px) {
+  .iso-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .iso-fact:nth-child(n + 3) {
+    border-top: 0;
+  }
+
+  .iso-fact + .iso-fact {
+    border-left: 1px solid var(--color-line);
+    padding-left: 16px;
+  }
+}
+
+.iso-badge-link img {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.iso-badge-link:hover img,
+.iso-badge-link:focus-visible img {
+  transform: scale(1.05);
+}
+
+.iso-stage {
+  padding: 22px clamp(32px, 3.4vw, 60px) 100px clamp(4px, 1vw, 20px);
+}
+
+.iso-stage-sheets {
+  --iso-gap: clamp(18px, 2.2vw, 36px);
+  --iso-caption: 98px;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--iso-gap);
+  padding-top: 22px;
+}
+
+.iso-sheet {
+  margin: 0;
+  width: min(
+    calc((100cqw - var(--iso-gap)) / 2),
+    calc((100cqh - var(--iso-caption)) * 0.7064)
+  );
+}
+
+.iso-sheet-paper {
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 2px 6px rgb(0 0 0 / 0.06),
+    0 26px 52px -20px rgb(0 0 0 / 0.34);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iso-sheet-paper:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 4px 10px rgb(0 0 0 / 0.08),
+    0 36px 64px -22px rgb(0 0 0 / 0.42);
+}
+
+:root[data-theme="dark"] .iso-sheet-paper {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 30px 64px -20px rgb(0 0 0 / 0.85);
+}
+
+:root[data-theme="dark"] .iso-sheet-paper:hover {
+  box-shadow:
+    0 0 0 1px rgb(240 181 26 / 0.45),
+    0 38px 72px -22px rgb(0 0 0 / 0.9);
+}
+
+.iso-sheet-caption {
+  display: block;
+  height: calc(var(--iso-caption) - 12px);
+  margin-top: 12px;
+}
+
+.iso-viewer-sheet {
+  max-width: min(100%, calc((100dvh - 150px) * 0.7064));
+}
+
+@media (min-width: 640px) {
+  .iso-detail {
+    grid-template-columns: 172px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-plate[data-slide="iso"] .home-stage-grid {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-plate[data-slide="iso"] .home-stage-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .iso-detail {
+    grid-template-columns: 124px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .iso-stage {
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 840px) {
+  .iso-intro {
+    display: none;
+  }
+
+  .iso-fact {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 840px) {
+  .home-iso-content > span:first-child {
+    margin-bottom: 10px;
+  }
+
+  .home-iso-content h1 {
+    font-size: clamp(30px, 3.2vw, 42px);
+  }
+
+  .iso-intro {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .iso-facts {
+    margin-top: 14px;
+  }
+
+  .iso-fact {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .iso-detail {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .iso-actions {
+    margin-top: 14px;
+  }
+
+  .iso-actions a,
+  .iso-actions button {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  .iso-stage {
+    padding-top: 12px;
+    padding-bottom: 92px;
+  }
+
+  .iso-stage-sheets {
+    padding-top: 16px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 720px) {
+  .iso-intro {
+    display: none;
+  }
+
+  .iso-detail:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .home-iso-content {
+    max-height: calc(100dvh - 172px);
+    overflow-y: auto;
+    padding-bottom: 18px;
+    scrollbar-width: none;
+  }
+
+  .home-iso-content::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .home-iso-content h1 {
+    font-size: 34px;
+  }
+
+  .iso-intro {
+    font-size: 13px;
+  }
+
+  .iso-actions a,
+  .iso-actions button {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;

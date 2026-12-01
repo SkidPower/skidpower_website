@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactElement } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { Mail, MessageCircle } from "lucide-react";
+import { ExternalLink, Mail, MessageCircle } from "lucide-react";
 import { type CatalogLine, type ClientLogo, type Dictionary, type SlideId } from "@/lib/i18n";
+import { ISO_VERIFY_URL } from "@/lib/iso-certification";
+import { IsoCertificateList, useIsoViewer } from "@/components/iso/IsoCertificates";
 import {
   ArrowRight,
   FlowIcon,
@@ -410,6 +412,78 @@ function LinhaSlide({ dict }: { dict: Dictionary }) {
   );
 }
 
+function IsoSlide({ dict }: { dict: Dictionary }) {
+  const { openCertificate } = useIsoViewer();
+
+  return (
+    <div className="home-iso-content" data-internal-scroll>
+      <Eyebrow>{dict.iso.eyebrow}</Eyebrow>
+      <Title compact>
+        {dict.iso.titleLead} <span className="text-gold-gradient">{dict.iso.titleAccent}</span>
+      </Title>
+      <motion.p
+        variants={item}
+        className="iso-intro mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-ink-soft sm:text-base"
+      >
+        {dict.iso.body}
+      </motion.p>
+
+      <motion.div variants={item} className="iso-facts-frame mt-5 max-w-2xl">
+        <dl className="iso-facts grid border-y border-line">
+          {dict.iso.facts.map((fact) => (
+            <div key={fact.label} className="iso-fact min-w-0 py-3">
+              <dt className="truncate text-[9px] font-bold uppercase tracking-[0.1em] text-ink-faint">
+                {fact.label}
+              </dt>
+              <dd className="mt-1 truncate text-[14px] font-bold leading-tight text-ink sm:text-[15px]">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </motion.div>
+
+      <motion.div variants={item} className="iso-mobile-certificates mt-4 max-w-2xl lg:hidden">
+        <IsoCertificateList dict={dict} />
+      </motion.div>
+
+      <motion.dl variants={item} className="iso-details mt-3 max-w-2xl divide-y divide-line border-b border-line">
+        {dict.iso.details.map((row) => (
+          <div
+            key={row.label}
+            className="iso-detail grid gap-1 py-2.5"
+          >
+            <dt className="text-[10px] font-bold uppercase tracking-[0.1em] text-gold-deep sm:pt-px">
+              {row.label}
+            </dt>
+            <dd className="text-[13px] font-semibold leading-snug text-ink">{row.value}</dd>
+          </div>
+        ))}
+      </motion.dl>
+
+      <motion.div variants={item} className="iso-actions mt-5 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={() => openCertificate(0)}
+          className="group inline-flex items-center gap-2 rounded-full bg-strong px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-gold"
+        >
+          {dict.iso.viewCta}
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </button>
+        <a
+          href={ISO_VERIFY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface-card px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-gold hover:text-gold-deep"
+        >
+          {dict.iso.verifyCta}
+          <ExternalLink className="h-4 w-4" strokeWidth={1.8} />
+        </a>
+      </motion.div>
+    </div>
+  );
+}
+
 const solutionIcons = [FlowIcon, ValveIcon, ShieldIcon, SealIcon];
 
 function VantagensSlide({
@@ -605,6 +679,7 @@ const SLIDE_MAP: Record<
   hero: HeroSlide,
   funcao: FuncaoSlide,
   linha: LinhaSlide,
+  iso: IsoSlide,
   vantagens: VantagensSlide,
   specs: SpecsSlide,
 };
